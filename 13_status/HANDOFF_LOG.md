@@ -79,3 +79,24 @@ Known unfinished work: None for Phase 1. No Phase 2 implementation was started.
 Recommended next action: Stop. Begin `TASK-010` / Phase 2 only after separate explicit approval and after reading the Phase 2 instructions and approved Phase 1 outputs.
 Next exact action: Create the required foundation Git checkpoint and `checkpoint/foundation-complete` tag, verify both point to the same commit, then stop.
 Git checkpoint: Commit message `chore: establish production foundation`; tag `checkpoint/foundation-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 2 — Charto Design System
+Task: TASK-010
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `phase-2-design-system`
+Allowed paths: `packages/design-system/**`; `docs/design-system/**`; the design-system importer in `pnpm-lock.yaml`; `13_status/tasks.json`; generated `13_status/PLAN_STATUS.md`; append-only `13_status/HANDOFF_LOG.md`; Git checkpoint metadata.
+Changed files: Production design tokens, component source, styles, package configuration, tests and build asset copier under `packages/design-system`; deterministic static showcase under `packages/design-system/showcase`; token, component and visual-approval documentation plus desktop/mobile captures under `docs/design-system`; the design-system lockfile importer; task status and this handoff.
+Completed behavior: Converted the audited Charto visual language into an exported React/TypeScript package. Preserved the exact required palette, reference-aligned type stacks, spacing, radii, blue-biased shadows, motion, breakpoints, the segmented Charto mark and two-color wordmark. Added buttons, cards, labelled text/select/textarea fields, an accessible focus-trapping modal, keyboard-operated tabs, responsive sidebars, semantic toolbars, and empty/loading/error/success states. Added package-wide focus-visible and reduced-motion behavior. Added a responsive showcase preserving the brand-led visual balance and workspace concepts without implementing product behavior. Rendered and visually approved desktop and mobile compositions; no data, API, upload, chart-engine or later-phase code was changed.
+Validation commands: `corepack pnpm install --frozen-lockfile`; package `lint`, `typecheck`, `test`, and `build`; direct Prettier check for `packages/design-system` and `docs/design-system`; full `corepack pnpm check` with the existing local pnpm shim and Python virtual environment on `PATH`; headless Chrome desktop/mobile rendering followed by image inspection; `python scripts/validate_plan.py` through the full gate; Git filtered-blob comparison and `git diff --quiet` for both protected references; allowed-path/status review; secret-pattern scan; `git diff --check`.
+Validation results: PASS — frozen dependency graph; design-system lint and strict source/test TypeScript checks; 9/9 design-system component tests; package build with declarations and exported CSS; all seven workspace lint/typecheck/build tasks; 1/1 web test and 4/4 backend tests; plan package valid with 14 tasks; direct and root formatting checks; desktop 1600 × 3100 and mobile 500 × 5400 visual captures inspected and approved with no responsive clipping; protected reference filtered blobs match `checkpoint/foundation-complete` and have no diff; no secret-pattern matches; changed paths remain inside the Phase 2 allowance. The known upstream Starlette/httpx deprecation warning remains non-failing.
+Screenshots or output evidence: `docs/design-system/screenshots/showcase-desktop.png`; `docs/design-system/screenshots/showcase-mobile.png`; `docs/design-system/VISUAL_APPROVAL.md`.
+Contract changes requested: None. The package exposes reusable visual primitives only and does not redefine shared data, chart, export or API contracts.
+Known risks: The package deliberately uses the audited system font fallbacks and does not bundle Inter font files; a later approved application phase may load licensed/approved font assets. The showcase is a deterministic static review surface rather than a deployed Storybook. Application-level Lighthouse measurement belongs to the first composed application page; component semantics, focus behavior and reduced motion are covered now.
+Known unfinished work: None for Phase 2. Landing pages, authentication, brand setup, data processing, chart behavior and every Phase 3+ feature remain unstarted.
+Recommended next action: After separate explicit approval, execute only Phase 3 / `TASK-020` — Landing and Authentication. Consume `@charto/design-system`, preserve the approved hero balance and chart concept, implement the landing/auth scope defined by its task file, and do not expand into Brand Pack Setup or later phases.
+Next exact action: Stop. Await explicit Phase 3 authorization before reading its task as active work or editing application code.
+Git checkpoint: Commit message `feat: establish Charto design system`; tag `checkpoint/design-system-complete`.

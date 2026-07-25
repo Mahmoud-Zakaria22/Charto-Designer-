@@ -19,9 +19,9 @@
     "id": "TASK-010",
     "title": "Charto Design System",
     "owner": "Design-system agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-25T23:29:09+00:00",
+    "notes": "Reusable Charto tokens, accessible components, responsive showcase, tests, and desktop/mobile visual approval completed"
   },
   {
     "id": "TASK-020",

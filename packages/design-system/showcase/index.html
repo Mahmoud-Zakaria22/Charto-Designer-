@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charto Design System — Phase 2 Showcase</title>
+    <link rel="stylesheet" href="../src/styles.css" />
+    <link rel="stylesheet" href="./showcase.css" />
+  </head>
+  <body class="charto-theme showcase">
+    <header class="showcase-hero">
+      <div
+        aria-label="Charto Designer"
+        class="charto-logo charto-logo--lg"
+        role="img"
+      >
+        <svg aria-hidden="true" class="charto-logo__mark" viewBox="0 0 64 64">
+          <path
+            class="charto-logo__arc charto-logo__arc--navy"
+            d="M46 13A24 24 0 1 0 46 51"
+          />
+          <path
+            class="charto-logo__separator"
+            d="M17 18 9 11M12 34H2M17 48l-8 7"
+          />
+          <path
+            class="charto-logo__arc charto-logo__arc--aqua"
+            d="M46 13a24 24 0 0 1 7 10"
+          />
+          <circle
+            class="charto-logo__dot charto-logo__dot--gold"
+            cx="49"
+            cy="12"
+            r="8"
+          />
+          <circle
+            class="charto-logo__dot charto-logo__dot--teal"
+            cx="50"
+            cy="50"
+            r="9"
+          />
+        </svg>
+        <span aria-hidden="true" class="charto-logo__wordmark">
+          <span class="charto-logo__name">Charto</span>
+          <span class="charto-logo__descriptor">Designer</span>
+        </span>
+      </div>
+      <div class="showcase-hero__copy">
+        <span class="charto-eyebrow">Phase 2 · Production foundations</span>
+        <h1>A visual language built for clear data stories.</h1>
+        <p>
+          Accessible, responsive components preserving the confidence, color,
+          and warmth of the approved Charto reference.
+        </p>
+      </div>
+      <button class="charto-button charto-button--gold" type="button">
+        Create a chart
+      </button>
+    </header>
+
+    <main class="showcase-main">
+      <section aria-labelledby="palette-heading" class="showcase-section">
+        <header class="showcase-section__header">
+          <div>
+            <span class="charto-eyebrow">Foundations</span>
+            <h2 id="palette-heading">Brand palette</h2>
+          </div>
+          <p>Exact values extracted from the protected reference.</p>
+        </header>
+        <div class="showcase-palette">
+          <article class="swatch swatch--navy">
+            <strong>Deep navy</strong><span>#014b63</span>
+          </article>
+          <article class="swatch swatch--teal">
+            <strong>Teal</strong><span>#087f86</span>
+          </article>
+          <article class="swatch swatch--aqua">
+            <strong>Aqua</strong><span>#2ed0bf</span>
+          </article>
+          <article class="swatch swatch--gold">
+            <strong>Gold</strong><span>#ffcb1e</span>
+          </article>
+          <article class="swatch swatch--coral">
+            <strong>Coral</strong><span>#cc2f67</span>
+          </article>
+          <article class="swatch swatch--ink">
+            <strong>Ink</strong><span>#102033</span>
+          </article>
+          <article class="swatch swatch--muted">
+            <strong>Muted</strong><span>#6b7890</span>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="components-heading" class="showcase-section">
+        <header class="showcase-section__header">
+          <div>
+            <span class="charto-eyebrow">Components</span>
+            <h2 id="components-heading">Controls and surfaces</h2>
+          </div>
+          <p>
+            Reusable states for future landing pages and the authenticated
+            workspace.
+          </p>
+        </header>
+
+        <div class="showcase-grid">
+          <article
+            class="charto-card charto-card--surface charto-card--accent-aqua"
+          >
+            <div class="charto-card-header">
+              <div class="charto-card-header__copy">
+                <span class="charto-eyebrow">Actions</span>
+                <h3 class="charto-card-header__title">Button variants</h3>
+                <p class="charto-card-header__description">
+                  Clear hierarchy for primary, supporting, and destructive
+                  actions.
+                </p>
+              </div>
+            </div>
+            <div class="showcase-actions">
+              <button
+                class="charto-button charto-button--primary"
+                type="button"
+              >
+                Save chart
+              </button>
+              <button
+                class="charto-button charto-button--secondary"
+                type="button"
+              >
+                Preview
+              </button>
+              <button class="charto-button charto-button--ghost" type="button">
+                Cancel
+              </button>
+              <button class="charto-button charto-button--danger" type="button">
+                Delete
+              </button>
+              <button
+                class="charto-button charto-button--primary"
+                disabled
+                type="button"
+              >
+                Disabled
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="charto-card charto-card--surface charto-card--accent-coral"
+          >
+            <div class="charto-card-header">
+              <div class="charto-card-header__copy">
+                <span class="charto-eyebrow">Inputs</span>
+                <h3 class="charto-card-header__title">Fields and validation</h3>
+                <p class="charto-card-header__description">
+                  Labels and messages stay attached to every control.
+                </p>
+              </div>
+            </div>
+            <div class="showcase-fields">
+              <div class="charto-field">
+                <div class="charto-field__label-row">
+                  <label class="charto-field__label" for="chart-title"
+                    >Chart title</label
+                  >
+                </div>
+                <input
+                  class="charto-control"
+                  id="chart-title"
+                  value="Quarterly revenue"
+                />
+                <p class="charto-field__message">Shown above the chart.</p>
+              </div>
+              <div class="charto-field">
+                <div class="charto-field__label-row">
+                  <label class="charto-field__label" for="chart-type"
+                    >Chart type</label
+                  >
+                </div>
+                <select class="charto-control charto-select" id="chart-type">
+                  <option>Column chart</option>
+                  <option>Line chart</option>
+                </select>
+              </div>
+              <div class="charto-field has-error">
+                <div class="charto-field__label-row">
+                  <label class="charto-field__label" for="series">Series</label>
+                </div>
+                <input
+                  aria-invalid="true"
+                  class="charto-control"
+                  id="series"
+                  placeholder="Select a column"
+                />
+                <p class="charto-field__message charto-field__message--error">
+                  Choose at least one value column.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="workspace-heading" class="showcase-section">
+        <header class="showcase-section__header">
+          <div>
+            <span class="charto-eyebrow">Workspace shell</span>
+            <h2 id="workspace-heading">Chart editing primitives</h2>
+          </div>
+          <p>Sidebar, tabs, toolbar, and chart canvas remain composable.</p>
+        </header>
+
+        <div class="workspace-preview">
+          <aside class="charto-sidebar charto-sidebar--left">
+            <div class="charto-sidebar__header">
+              <strong>Chart settings</strong>
+            </div>
+            <div class="charto-sidebar__body">
+              <section class="charto-sidebar-section">
+                <header class="charto-sidebar-section__header">
+                  <h3>Chart type</h3>
+                </header>
+                <div class="chart-type-grid" aria-label="Chart type examples">
+                  <button class="chart-type-card is-selected" type="button">
+                    ▥<span>Column</span>
+                  </button>
+                  <button class="chart-type-card" type="button">
+                    ⌁<span>Line</span>
+                  </button>
+                  <button class="chart-type-card" type="button">
+                    ◔<span>Donut</span>
+                  </button>
+                  <button class="chart-type-card" type="button">
+                    ▦<span>Table</span>
+                  </button>
+                </div>
+              </section>
+              <section class="charto-sidebar-section">
+                <header class="charto-sidebar-section__header">
+                  <h3>Data mapping</h3>
+                </header>
+                <div class="charto-field">
+                  <div class="charto-field__label-row">
+                    <label class="charto-field__label" for="category"
+                      >Category</label
+                    >
+                  </div>
+                  <select class="charto-control charto-select" id="category">
+                    <option>Quarter</option>
+                  </select>
+                </div>
+              </section>
+            </div>
+          </aside>
+
+          <div class="workspace-preview__canvas">
+            <div
+              aria-label="Chart actions"
+              class="charto-toolbar charto-toolbar--horizontal"
+              role="toolbar"
+            >
+              <div class="charto-toolbar__group">
+                <button class="charto-toolbar-button" type="button">
+                  ↶ <span>Undo</span>
+                </button>
+                <button class="charto-toolbar-button" disabled type="button">
+                  ↷ <span>Redo</span>
+                </button>
+              </div>
+              <div class="charto-toolbar__group">
+                <button
+                  aria-pressed="true"
+                  class="charto-toolbar-button is-pressed"
+                  type="button"
+                >
+                  ✦ <span>Auto Design</span>
+                </button>
+                <button class="charto-toolbar-button" type="button">
+                  ? <span>Help</span>
+                </button>
+              </div>
+            </div>
+            <article class="chart-canvas-card">
+              <div class="chart-canvas-card__heading">
+                <div>
+                  <span>REVENUE OVERVIEW</span>
+                  <h3>Quarterly performance</h3>
+                </div>
+                <strong>2026</strong>
+              </div>
+              <div class="bar-chart" aria-label="Decorative column chart">
+                <div style="--bar-size: 47%"><span>$42k</span></div>
+                <div style="--bar-size: 68%"><span>$61k</span></div>
+                <div style="--bar-size: 56%"><span>$51k</span></div>
+                <div style="--bar-size: 86%"><span>$78k</span></div>
+              </div>
+              <div class="bar-chart__labels">
+                <span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="states-heading" class="showcase-section">
+        <header class="showcase-section__header">
+          <div>
+            <span class="charto-eyebrow">Feedback</span>
+            <h2 id="states-heading">System states</h2>
+          </div>
+          <p>
+            Every asynchronous surface has a deliberate empty, loading, success,
+            and error state.
+          </p>
+        </header>
+        <div class="showcase-states">
+          <div class="charto-state charto-state--empty" role="status">
+            <span aria-hidden="true" class="charto-state__icon">◇</span>
+            <div>
+              <h3 class="charto-state__title">No saved charts yet</h3>
+              <p class="charto-state__description">
+                Your saved work will appear here.
+              </p>
+            </div>
+            <div class="charto-state__action">
+              <button
+                class="charto-button charto-button--secondary"
+                type="button"
+              >
+                Create chart
+              </button>
+            </div>
+          </div>
+          <div class="charto-loading-state" role="status">
+            <span class="charto-sr-only">Loading charts</span>
+            <span
+              aria-hidden="true"
+              class="charto-loading-state__header"
+            ></span>
+            <span aria-hidden="true" class="charto-loading-state__line"></span>
+            <span aria-hidden="true" class="charto-loading-state__line"></span>
+            <span aria-hidden="true" class="charto-loading-state__line"></span>
+          </div>
+          <div class="charto-state charto-state--success" role="status">
+            <span aria-hidden="true" class="charto-state__icon">✓</span>
+            <div>
+              <h3 class="charto-state__title">Chart saved</h3>
+              <p class="charto-state__description">
+                Your latest changes are secure.
+              </p>
+            </div>
+          </div>
+          <div class="charto-state charto-state--error" role="alert">
+            <span aria-hidden="true" class="charto-state__icon">!</span>
+            <div>
+              <h3 class="charto-state__title">Upload failed</h3>
+              <p class="charto-state__description">
+                Check the file and try again.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="dialog-heading" class="showcase-section">
+        <header class="showcase-section__header">
+          <div>
+            <span class="charto-eyebrow">Overlays</span>
+            <h2 id="dialog-heading">Modal and tab patterns</h2>
+          </div>
+          <p>Keyboard-friendly help and settings structures.</p>
+        </header>
+        <div class="showcase-overlay-grid">
+          <div class="showcase-modal-stage">
+            <div
+              aria-labelledby="modal-title"
+              aria-modal="true"
+              class="charto-modal showcase-modal"
+              role="dialog"
+            >
+              <header class="charto-modal__header">
+                <div>
+                  <h2 class="charto-modal__title" id="modal-title">
+                    Chart help
+                  </h2>
+                  <p class="charto-modal__description">
+                    Choose a goal to see practical chart guidance.
+                  </p>
+                </div>
+                <button
+                  aria-label="Close dialog"
+                  class="charto-icon-button"
+                  type="button"
+                >
+                  ×
+                </button>
+              </header>
+              <div class="charto-modal__body">
+                <div class="help-options">
+                  <button type="button">Compare values <span>→</span></button
+                  ><button type="button">Show a trend <span>→</span></button
+                  ><button type="button">
+                    Explain composition <span>→</span>
+                  </button>
+                </div>
+              </div>
+              <footer class="charto-modal__footer">
+                <button
+                  class="charto-button charto-button--primary"
+                  type="button"
+                >
+                  View recommendation
+                </button>
+              </footer>
+            </div>
+          </div>
+          <div class="charto-card charto-card--surface">
+            <div class="charto-tabs">
+              <div
+                aria-label="Chart settings"
+                class="charto-tabs__list"
+                role="tablist"
+              >
+                <button
+                  aria-selected="true"
+                  class="charto-tabs__tab"
+                  role="tab"
+                  type="button"
+                >
+                  Design
+                </button>
+                <button
+                  aria-selected="false"
+                  class="charto-tabs__tab"
+                  role="tab"
+                  type="button"
+                >
+                  Data
+                </button>
+                <button
+                  aria-selected="false"
+                  class="charto-tabs__tab"
+                  role="tab"
+                  type="button"
+                >
+                  Elements
+                </button>
+              </div>
+              <div class="charto-tabs__panel" role="tabpanel">
+                <span class="charto-eyebrow">Preset</span>
+                <h3>Confident contrast</h3>
+                <p>
+                  Deep navy framing, aqua data marks, and restrained gold
+                  highlights.
+                </p>
+                <div class="mini-presets">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="showcase-footer">
+      <span>Charto Design System</span>
+      <span>Phase 2 visual approval surface · 2026</span>
+    </footer>
+  </body>
+</html>

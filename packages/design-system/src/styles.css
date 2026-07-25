@@ -1,0 +1,912 @@
+:root,
+.charto-theme {
+  color-scheme: light;
+  --charto-color-deep-navy: #014b63;
+  --charto-color-teal: #087f86;
+  --charto-color-aqua: #2ed0bf;
+  --charto-color-gold: #ffcb1e;
+  --charto-color-coral: #cc2f67;
+  --charto-color-orange: #ff8707;
+  --charto-color-ink: #102033;
+  --charto-color-muted: #6b7890;
+  --charto-color-page: #f4f4f2;
+  --charto-color-surface: #ffffff;
+  --charto-color-surface-soft: #eef3fa;
+  --charto-color-surface-glass: rgba(255, 255, 255, 0.78);
+  --charto-color-border: rgba(16, 32, 51, 0.12);
+  --charto-color-border-strong: rgba(1, 75, 99, 0.28);
+  --charto-gradient-brand: linear-gradient(
+    135deg,
+    var(--charto-color-deep-navy),
+    var(--charto-color-teal) 56%,
+    var(--charto-color-aqua)
+  );
+  --charto-gradient-highlight: linear-gradient(
+    100deg,
+    var(--charto-color-coral),
+    var(--charto-color-orange),
+    var(--charto-color-gold)
+  );
+
+  --charto-font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --charto-font-display: "Inter Tight", "Inter", "Segoe UI", Arial, sans-serif;
+  --charto-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --charto-space-0: 0;
+  --charto-space-1: 0.125rem;
+  --charto-space-2: 0.25rem;
+  --charto-space-3: 0.375rem;
+  --charto-space-4: 0.5rem;
+  --charto-space-6: 0.75rem;
+  --charto-space-8: 1rem;
+  --charto-space-10: 1.25rem;
+  --charto-space-12: 1.5rem;
+  --charto-space-16: 2rem;
+  --charto-space-20: 2.5rem;
+  --charto-space-24: 3rem;
+  --charto-space-32: 4rem;
+  --charto-space-40: 5rem;
+
+  --charto-radius-xs: 0.375rem;
+  --charto-radius-sm: 0.625rem;
+  --charto-radius-md: 0.875rem;
+  --charto-radius-lg: 1.25rem;
+  --charto-radius-xl: 1.75rem;
+  --charto-radius-hero: 2.125rem;
+  --charto-radius-pill: 999px;
+
+  --charto-shadow-xs: 0 2px 8px rgba(20, 40, 80, 0.08);
+  --charto-shadow-sm: 0 8px 20px rgba(20, 40, 80, 0.1);
+  --charto-shadow-md: 0 14px 34px rgba(20, 40, 80, 0.12);
+  --charto-shadow-lg: 0 24px 70px rgba(20, 40, 80, 0.14);
+  --charto-shadow-coral: 0 14px 34px rgba(204, 47, 103, 0.2);
+  --charto-focus-ring: 0 0 0 4px rgba(46, 208, 191, 0.28);
+
+  --charto-motion-fast: 120ms;
+  --charto-motion-standard: 180ms;
+  --charto-motion-deliberate: 350ms;
+  --charto-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --charto-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color: var(--charto-color-ink);
+  font-family: var(--charto-font-sans);
+}
+
+.charto-theme *,
+.charto-theme *::before,
+.charto-theme *::after,
+.charto-modal-backdrop *,
+.charto-modal-backdrop *::before,
+.charto-modal-backdrop *::after {
+  box-sizing: border-box;
+}
+
+.charto-theme :where(button, input, select, textarea, [tabindex]):focus-visible,
+.charto-modal-backdrop
+  :where(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--charto-color-aqua);
+  outline-offset: 3px;
+  box-shadow: var(--charto-focus-ring);
+}
+
+.charto-sr-only {
+  block-size: 1px;
+  border: 0;
+  clip: rect(0 0 0 0);
+  inline-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.charto-logo {
+  align-items: center;
+  color: var(--charto-color-deep-navy);
+  display: inline-flex;
+  gap: 0.7em;
+  line-height: 1;
+}
+
+.charto-logo--sm {
+  font-size: 0.8rem;
+}
+
+.charto-logo--md {
+  font-size: 1rem;
+}
+
+.charto-logo--lg {
+  font-size: 1.35rem;
+}
+
+.charto-logo__mark {
+  block-size: 3.1em;
+  flex: 0 0 auto;
+  inline-size: 3.1em;
+  overflow: visible;
+}
+
+.charto-logo__arc {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-width: 11;
+}
+
+.charto-logo__arc--navy {
+  stroke: var(--charto-color-deep-navy);
+}
+
+.charto-logo__arc--aqua {
+  stroke: var(--charto-color-aqua);
+}
+
+.charto-logo__separator {
+  fill: none;
+  stroke: var(--charto-color-surface);
+  stroke-width: 4;
+}
+
+.charto-logo__dot--gold {
+  fill: var(--charto-color-gold);
+}
+
+.charto-logo__dot--teal {
+  fill: var(--charto-color-aqua);
+}
+
+.charto-logo__wordmark {
+  display: grid;
+  font-family: var(--charto-font-display);
+  letter-spacing: -0.035em;
+}
+
+.charto-logo__name {
+  color: var(--charto-color-deep-navy);
+  font-size: 1.55em;
+  font-weight: 900;
+}
+
+.charto-logo__descriptor {
+  color: var(--charto-color-teal);
+  font-size: 1.24em;
+  font-weight: 600;
+  margin-block-start: 0.08em;
+}
+
+.charto-logo--compact .charto-logo__mark {
+  block-size: 2.8em;
+  inline-size: 2.8em;
+}
+
+.charto-button,
+.charto-icon-button,
+.charto-toolbar-button,
+.charto-tabs__tab {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.charto-button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--charto-radius-pill);
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 800;
+  gap: var(--charto-space-4);
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.7rem 1.15rem;
+  transition:
+    transform var(--charto-motion-standard) var(--charto-ease-emphasized),
+    box-shadow var(--charto-motion-standard) var(--charto-ease-standard),
+    background var(--charto-motion-standard) var(--charto-ease-standard);
+}
+
+.charto-button:hover:not(:disabled) {
+  box-shadow: var(--charto-shadow-md);
+  transform: translateY(-2px);
+}
+
+.charto-button:active:not(:disabled) {
+  box-shadow: var(--charto-shadow-xs);
+  transform: translateY(0);
+}
+
+.charto-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.charto-button--primary {
+  background: var(--charto-gradient-brand);
+  color: white;
+}
+
+.charto-button--secondary {
+  background: rgba(46, 208, 191, 0.12);
+  border-color: rgba(8, 127, 134, 0.24);
+  color: var(--charto-color-deep-navy);
+}
+
+.charto-button--ghost {
+  background: transparent;
+  color: var(--charto-color-deep-navy);
+}
+
+.charto-button--danger {
+  background: var(--charto-color-coral);
+  color: white;
+}
+
+.charto-button--gold {
+  background: var(--charto-color-gold);
+  color: var(--charto-color-ink);
+}
+
+.charto-button__icon {
+  align-items: center;
+  display: inline-flex;
+}
+
+.charto-spinner {
+  animation: charto-spin 700ms linear infinite;
+  block-size: 1.1rem;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  inline-size: 1.1rem;
+}
+
+.charto-card {
+  border: 1px solid var(--charto-color-border);
+  border-radius: var(--charto-radius-xl);
+  color: var(--charto-color-ink);
+  min-inline-size: 0;
+  padding: var(--charto-space-12);
+  position: relative;
+}
+
+.charto-card--surface {
+  background: var(--charto-color-surface);
+  box-shadow: var(--charto-shadow-sm);
+}
+
+.charto-card--glass {
+  backdrop-filter: blur(18px);
+  background: var(--charto-color-surface-glass);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--charto-shadow-lg);
+}
+
+.charto-card--outlined {
+  background: transparent;
+  border-color: var(--charto-color-border-strong);
+  box-shadow: none;
+}
+
+.charto-card--navy {
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(46, 208, 191, 0.22),
+      transparent 34%
+    ),
+    var(--charto-color-deep-navy);
+  color: white;
+  box-shadow: var(--charto-shadow-lg);
+}
+
+.charto-card--accent-aqua {
+  border-block-start: 4px solid var(--charto-color-aqua);
+}
+
+.charto-card--accent-coral {
+  border-block-start: 4px solid var(--charto-color-coral);
+}
+
+.charto-card--accent-gold {
+  border-block-start: 4px solid var(--charto-color-gold);
+}
+
+.charto-card--accent-teal {
+  border-block-start: 4px solid var(--charto-color-teal);
+}
+
+.charto-card-header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--charto-space-8);
+  justify-content: space-between;
+}
+
+.charto-card-header__title {
+  color: inherit;
+  font-family: var(--charto-font-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.charto-card-header__description {
+  color: var(--charto-color-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: var(--charto-space-3) 0 0;
+}
+
+.charto-card--navy .charto-card-header__description {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.charto-eyebrow {
+  color: var(--charto-color-teal);
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-block-end: var(--charto-space-3);
+  text-transform: uppercase;
+}
+
+.charto-field {
+  display: grid;
+  gap: var(--charto-space-3);
+}
+
+.charto-field__label-row {
+  align-items: baseline;
+  display: flex;
+  gap: var(--charto-space-4);
+  justify-content: space-between;
+}
+
+.charto-field__label {
+  color: var(--charto-color-deep-navy);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.charto-field__optional {
+  color: var(--charto-color-muted);
+  font-size: 0.75rem;
+}
+
+.charto-control {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--charto-color-border);
+  border-radius: var(--charto-radius-md);
+  color: var(--charto-color-ink);
+  font: 650 0.95rem/1.35 var(--charto-font-sans);
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.7rem 0.8rem;
+  transition:
+    border-color var(--charto-motion-fast) var(--charto-ease-standard),
+    box-shadow var(--charto-motion-fast) var(--charto-ease-standard);
+}
+
+.charto-control::placeholder {
+  color: color-mix(in srgb, var(--charto-color-muted) 72%, white);
+}
+
+.charto-control:hover:not(:disabled) {
+  border-color: var(--charto-color-border-strong);
+}
+
+.charto-control:disabled {
+  background: var(--charto-color-surface-soft);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.charto-select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--charto-color-deep-navy) 50%),
+    linear-gradient(135deg, var(--charto-color-deep-navy) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 11px) 50%;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  padding-inline-end: 2.25rem;
+}
+
+.charto-textarea {
+  min-block-size: 7rem;
+  resize: vertical;
+}
+
+.charto-field__message {
+  color: var(--charto-color-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.charto-field__message--error {
+  color: var(--charto-color-coral);
+  font-weight: 700;
+}
+
+.charto-field.has-error .charto-control {
+  border-color: var(--charto-color-coral);
+}
+
+.charto-modal-backdrop {
+  align-items: center;
+  animation: charto-fade-in var(--charto-motion-standard)
+    var(--charto-ease-standard);
+  background: rgba(8, 24, 40, 0.54);
+  display: flex;
+  font-family: var(--charto-font-sans);
+  inset: 0;
+  justify-content: center;
+  padding: var(--charto-space-12);
+  position: fixed;
+  z-index: 1000;
+}
+
+.charto-modal {
+  animation: charto-modal-in var(--charto-motion-deliberate)
+    var(--charto-ease-emphasized);
+  background: var(--charto-color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: var(--charto-radius-xl);
+  box-shadow: 0 28px 80px rgba(8, 24, 40, 0.28);
+  color: var(--charto-color-ink);
+  inline-size: min(36rem, 100%);
+  max-block-size: min(86vh, 48rem);
+  overflow: auto;
+}
+
+.charto-modal__header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--charto-space-8);
+  justify-content: space-between;
+  padding: var(--charto-space-12) var(--charto-space-12) var(--charto-space-8);
+}
+
+.charto-modal__title {
+  color: var(--charto-color-deep-navy);
+  font-family: var(--charto-font-display);
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.charto-modal__description {
+  color: var(--charto-color-muted);
+  line-height: 1.5;
+  margin: var(--charto-space-3) 0 0;
+}
+
+.charto-icon-button {
+  align-items: center;
+  background: var(--charto-color-surface-soft);
+  border-radius: var(--charto-radius-sm);
+  color: var(--charto-color-muted);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  inline-size: 2.25rem;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  transition:
+    background var(--charto-motion-fast) var(--charto-ease-standard),
+    color var(--charto-motion-fast) var(--charto-ease-standard);
+}
+
+.charto-icon-button:hover {
+  background: rgba(46, 208, 191, 0.16);
+  color: var(--charto-color-deep-navy);
+}
+
+.charto-modal__body {
+  padding: 0 var(--charto-space-12) var(--charto-space-12);
+}
+
+.charto-modal__footer {
+  align-items: center;
+  background: var(--charto-color-surface-soft);
+  border-radius: 0 0 var(--charto-radius-xl) var(--charto-radius-xl);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--charto-space-6);
+  justify-content: flex-end;
+  padding: var(--charto-space-8) var(--charto-space-12);
+}
+
+.charto-tabs {
+  min-inline-size: 0;
+}
+
+.charto-tabs__list {
+  align-items: center;
+  border-block-end: 1px solid var(--charto-color-border);
+  display: flex;
+  gap: var(--charto-space-2);
+  overflow-x: auto;
+}
+
+.charto-tabs__tab {
+  background: transparent;
+  border-block-end: 3px solid transparent;
+  color: var(--charto-color-muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+  min-block-size: 2.8rem;
+  padding: 0 var(--charto-space-8);
+  text-transform: uppercase;
+  transition:
+    border-color var(--charto-motion-fast) var(--charto-ease-standard),
+    color var(--charto-motion-fast) var(--charto-ease-standard);
+  white-space: nowrap;
+}
+
+.charto-tabs__tab:hover:not(:disabled) {
+  color: var(--charto-color-teal);
+}
+
+.charto-tabs__tab[aria-selected="true"] {
+  border-block-end-color: var(--charto-color-deep-navy);
+  color: var(--charto-color-deep-navy);
+}
+
+.charto-tabs__tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.charto-tabs__panel {
+  padding-block: var(--charto-space-10);
+}
+
+.charto-sidebar {
+  background: var(--charto-color-surface);
+  border: 1px solid var(--charto-color-border);
+  display: flex;
+  flex-direction: column;
+  inline-size: min(21rem, 100%);
+  max-block-size: 100%;
+  min-block-size: 0;
+}
+
+.charto-sidebar--left {
+  border-radius: var(--charto-radius-xl) var(--charto-radius-md)
+    var(--charto-radius-md) var(--charto-radius-xl);
+}
+
+.charto-sidebar--right {
+  border-radius: var(--charto-radius-md) var(--charto-radius-xl)
+    var(--charto-radius-xl) var(--charto-radius-md);
+}
+
+.charto-sidebar__header,
+.charto-sidebar__footer {
+  padding: var(--charto-space-8);
+}
+
+.charto-sidebar__header {
+  border-block-end: 1px solid var(--charto-color-border);
+}
+
+.charto-sidebar__footer {
+  border-block-start: 1px solid var(--charto-color-border);
+}
+
+.charto-sidebar__body {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding: var(--charto-space-8);
+}
+
+.charto-sidebar-section + .charto-sidebar-section {
+  border-block-start: 1px solid var(--charto-color-border);
+  margin-block-start: var(--charto-space-8);
+  padding-block-start: var(--charto-space-8);
+}
+
+.charto-sidebar-section__header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-block-end: var(--charto-space-6);
+}
+
+.charto-sidebar-section__header h3 {
+  color: var(--charto-color-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.charto-toolbar {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--charto-color-border);
+  border-radius: var(--charto-radius-lg);
+  box-shadow: var(--charto-shadow-xs);
+  display: flex;
+  gap: var(--charto-space-4);
+  padding: var(--charto-space-4);
+}
+
+.charto-toolbar--horizontal {
+  flex-flow: row wrap;
+}
+
+.charto-toolbar--vertical {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.charto-toolbar__group {
+  align-items: center;
+  display: flex;
+  gap: var(--charto-space-2);
+}
+
+.charto-toolbar--horizontal .charto-toolbar__group + .charto-toolbar__group {
+  border-inline-start: 1px solid var(--charto-color-border);
+  padding-inline-start: var(--charto-space-4);
+}
+
+.charto-toolbar-button {
+  align-items: center;
+  background: transparent;
+  border-radius: var(--charto-radius-sm);
+  color: var(--charto-color-deep-navy);
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 800;
+  gap: var(--charto-space-3);
+  min-block-size: 2.25rem;
+  padding: 0.5rem 0.65rem;
+  transition:
+    background var(--charto-motion-fast) var(--charto-ease-standard),
+    color var(--charto-motion-fast) var(--charto-ease-standard);
+}
+
+.charto-toolbar-button:hover:not(:disabled) {
+  background: rgba(46, 208, 191, 0.12);
+}
+
+.charto-toolbar-button.is-pressed {
+  background: var(--charto-color-deep-navy);
+  color: white;
+}
+
+.charto-toolbar-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.charto-state {
+  align-items: center;
+  background: var(--charto-color-surface);
+  border: 1px solid var(--charto-color-border);
+  border-radius: var(--charto-radius-lg);
+  display: grid;
+  gap: var(--charto-space-8);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: var(--charto-space-10);
+}
+
+.charto-state__icon {
+  align-items: center;
+  background: rgba(46, 208, 191, 0.14);
+  border-radius: 50%;
+  color: var(--charto-color-deep-navy);
+  display: inline-flex;
+  font-size: 1.2rem;
+  font-weight: 900;
+  block-size: 2.75rem;
+  inline-size: 2.75rem;
+  justify-content: center;
+}
+
+.charto-state--error {
+  border-inline-start: 5px solid var(--charto-color-coral);
+}
+
+.charto-state--error .charto-state__icon {
+  background: rgba(204, 47, 103, 0.12);
+  color: var(--charto-color-coral);
+}
+
+.charto-state--success {
+  border-inline-start: 5px solid var(--charto-color-teal);
+}
+
+.charto-state--success .charto-state__icon {
+  background: rgba(8, 127, 134, 0.12);
+  color: var(--charto-color-teal);
+}
+
+.charto-state__title {
+  color: var(--charto-color-deep-navy);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.charto-state__description {
+  color: var(--charto-color-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: var(--charto-space-2) 0 0;
+}
+
+.charto-loading-state {
+  background: var(--charto-color-surface);
+  border: 1px solid var(--charto-color-border);
+  border-radius: var(--charto-radius-lg);
+  display: grid;
+  gap: var(--charto-space-4);
+  overflow: hidden;
+  padding: var(--charto-space-10);
+  position: relative;
+}
+
+.charto-loading-state__header,
+.charto-loading-state__line {
+  background: linear-gradient(
+    90deg,
+    var(--charto-color-surface-soft) 20%,
+    rgba(46, 208, 191, 0.18) 50%,
+    var(--charto-color-surface-soft) 80%
+  );
+  background-size: 220% 100%;
+  border-radius: var(--charto-radius-pill);
+  display: block;
+}
+
+.charto-loading-state__header {
+  animation: charto-shimmer 1.4s linear infinite;
+  block-size: 1.2rem;
+  inline-size: 38%;
+  margin-block-end: var(--charto-space-3);
+}
+
+.charto-loading-state__line {
+  animation: charto-shimmer 1.4s linear infinite;
+  block-size: 0.7rem;
+}
+
+.charto-loading-state__line:nth-of-type(3) {
+  animation-delay: 120ms;
+}
+
+.charto-loading-state__line:nth-of-type(4) {
+  animation-delay: 240ms;
+}
+
+@keyframes charto-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes charto-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes charto-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@keyframes charto-shimmer {
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .charto-sidebar {
+    border-radius: var(--charto-radius-lg);
+    inline-size: 100%;
+    max-block-size: none;
+  }
+
+  .charto-toolbar {
+    align-items: stretch;
+  }
+
+  .charto-toolbar__group {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 620px) {
+  .charto-card {
+    border-radius: var(--charto-radius-lg);
+    padding: var(--charto-space-8);
+  }
+
+  .charto-card-header,
+  .charto-state {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .charto-card-header {
+    flex-direction: column;
+  }
+
+  .charto-button {
+    inline-size: 100%;
+  }
+
+  .charto-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .charto-modal {
+    border-radius: var(--charto-radius-xl) var(--charto-radius-xl) 0 0;
+    inline-size: 100%;
+    max-block-size: 92vh;
+  }
+
+  .charto-modal__footer {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .charto-tabs__tab {
+    padding-inline: var(--charto-space-6);
+  }
+
+  .charto-toolbar--horizontal .charto-toolbar__group + .charto-toolbar__group {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .charto-toolbar__group {
+    inline-size: 100%;
+  }
+
+  .charto-toolbar-button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .charto-state__action {
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charto-theme *,
+  .charto-theme *::before,
+  .charto-theme *::after,
+  .charto-modal-backdrop,
+  .charto-modal-backdrop *,
+  .charto-modal-backdrop *::before,
+  .charto-modal-backdrop *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .charto-button:hover:not(:disabled) {
+    transform: none;
+  }
+}
