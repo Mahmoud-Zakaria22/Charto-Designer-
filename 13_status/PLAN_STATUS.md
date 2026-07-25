@@ -1,0 +1,38 @@
+# Plan Status
+
+> This file is generated from `13_status/tasks.json`. Use `python scripts/update_plan.py` instead of editing task rows manually.
+
+## Overall
+
+- Total tasks: 14
+- Not started: 12
+- In progress: 0
+- Blocked: 0
+- In review: 0
+- Done: 2
+
+## Tasks
+
+| Task | Title | Owner | Status | Updated | Notes |
+|---|---|---|---|---|---|
+| PHASE-00 | Reference Audit and Preservation | Orchestrator | DONE | 2026-07-25T20:26:16+00:00 | Orchestrator-approved audit: 6 documents, 65 chart types, 9 visual states; protected references unchanged |
+| TASK-000 | Repository Foundation | Orchestrator | DONE | 2026-07-25T23:08:50+00:00 | Phase 1 complete: Docker/PostgreSQL live gate, migrations, health checks, full quality gate, and checkpoint validation pass |
+| TASK-010 | Charto Design System | Design-system agent | NOT_STARTED | - | - |
+| TASK-020 | Landing and Authentication | Landing/auth agent | NOT_STARTED | - | - |
+| TASK-030 | Brand Pack Setup | Brand agent | NOT_STARTED | - | - |
+| TASK-040 | Data Pipeline Backend | Data backend agent | NOT_STARTED | - | - |
+| TASK-050 | Data Setup UI | Data frontend agent | NOT_STARTED | - | - |
+| TASK-060 | Existing Chart Engine Migration | Chart frontend agent | NOT_STARTED | - | - |
+| TASK-070 | Auto Chart Recommendations | Recommendation agent | NOT_STARTED | - | - |
+| TASK-080 | Saved Charts and Dashboard | Workspace/chart agent | NOT_STARTED | - | - |
+| TASK-090 | PPT Template Catalog and Canvas | Template agent | NOT_STARTED | - | - |
+| TASK-100 | Export Engine | Export agent | NOT_STARTED | - | - |
+| TASK-110 | Insights Providers | Insights agent | NOT_STARTED | - | - |
+| TASK-120 | Production Readiness | QA/orchestrator | NOT_STARTED | - | - |
+
+## Current checkpoint
+
+- Last completed task: TASK-000
+- Active task: TASK-010
+- Exact next action: Start TASK-010
+- Resume prompt: Read AGENTS.md, the active task file, this status file, and the latest handoff; inspect Git before editing.

@@ -1,0 +1,8 @@
+.next
+.turbo
+coverage
+dist
+node_modules
+pnpm-lock.yaml
+00_reference
+docs/audit/screenshots

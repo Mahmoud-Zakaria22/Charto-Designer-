@@ -1,0 +1,27 @@
+name: charto-designer
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-charto}
+      POSTGRES_USER: ${POSTGRES_USER:-charto}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-charto_local_only}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - charto-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-charto} -d ${POSTGRES_DB:-charto}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+volumes:
+  charto-postgres-data:

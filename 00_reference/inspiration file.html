@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charto Pro Designer - Professional Edition</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@2.3.0/dist/chartjs-chart-treemap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <style>
+      :root {
+        --bg-main: #0b132b;
+        --sidebar-bg: rgba(20, 30, 55, 0.75);
+        --panel-bg: rgba(28, 41, 74, 0.65);
+        --accent-glow: rgba(46, 208, 191, 0.3);
+        --text-main: #f4f7fb;
+        --text-muted: #9aa5b8;
+        --border-color: rgba(255, 255, 255, 0.08);
+        --card-white: #ffffff;
+        --card-dark: #0f172a;
+        --font-sans: 'Inter', sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: radial-gradient(circle at 0% 0%, #152244 0%, #080e1e 70%);
+        color: var(--text-main);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Base Layout structure */
+      .app-grid {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        min-height: 100vh;
+      }
+
+      /* Sidebar & Branding */
+      aside {
+        background: var(--sidebar-bg);
+        border-right: 1px solid var(--border-color);
+        backdrop-filter: blur(20px);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 10;
+        overflow-y: auto;
+        max-height: 100vh;
+      }
+
+      .brand-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .brand-title {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, #2ed0bf, #087f86);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Creative Animated Brand Vector/Shape */
+      .brand-fluid-container {
+        position: relative;
+        width: 100%;
+        height: 110px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        margin: 10px 0;
+      }
+
+      .brand-fluid-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .brand-fluid-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.8);
+        text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      }
+
+      /* Main Workspace Work Area */
+      main {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        max-height: 100vh;
+      }
+
+      .top-navbar {
+        height: 70px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        background: rgba(11, 19, 43, 0.5);
+        backdrop-filter: blur(10px);
+      }
+
+      .workspace-core {
+        padding: 32px;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 32px;
+      }
+
+      /* Modern Forms & Inputs */
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      input[type="text"], textarea, select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 12px 14px;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        transition: all 0.2s ease;
+      }
+
+      input[type="text"]:focus, select:focus, textarea:focus {
+        border-color: #2ed0bf;
+        background: rgba(255, 255, 255, 0.08);
+        outline: none;
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+
+      /* Custom Color Swatch Inputs */
+      .palette-row {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .color-picker-wrapper {
+        position: relative;
+        height: 42px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        cursor: pointer;
+      }
+
+      .color-picker-wrapper input[type="color"] {
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        width: 60px;
+        height: 60px;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* High-end Canvas Frame Controls */
+      .preview-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 24px;
+        border: 1px solid var(--border-color);
+        padding: 24px;
+        position: relative;
+        min-height: 580px;
+      }
+
+      #exportArea {
+        width: 1000px;
+        height: 560px;
+        background: var(--card-white);
+        border-radius: 24px;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        color: #0f172a;
+      }
+
+      #exportArea.theme-dark {
+        background: var(--card-dark) !important;
+        color: #f8f7fb !important;
+      }
+
+      .chart-header {
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .chart-title-text {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.1;
+      }
+
+      .chart-subtitle-text {
+        font-size: 15px;
+        color: #64748b;
+        margin-top: 4px;
+        font-weight: 500;
+      }
+
+      #exportArea.theme-dark .chart-subtitle-text {
+        color: #94a3b8;
+      }
+
+      .canvas-container-box {
+        flex: 1;
+        position: relative;
+        width: 100%;
+        min-height: 0; /* Important for Chart.js strict resizing updates */
+      }
+
+      /* Control Suite Sidebar Panels */
+      .control-panel {
+        background: var(--panel-bg);
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        padding: 24px;
+        backdrop-filter: blur(15px);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #087f86, #2ed0bf);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px var(--accent-glow);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-main);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: none;
+      }
+
+      .button-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      /* Table layout styling rules */
+      .data-table-container {
+        max-height: 220px;
+        overflow-y: auto;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: rgba(255, 255, 255, 0.04);
+        padding: 10px;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      td {
+        padding: 6px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      }
+
+      td input {
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        padding: 6px !important;
+        color: #ffffff !important;
+        font-weight: 500;
+      }
+
+      td input:focus {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-color: rgba(46, 208, 191, 0.4) !important;
+      }
+
+      .row-action-btn {
+        background: transparent;
+        border: none;
+        color: rgba(239, 68, 68, 0.7);
+        cursor: pointer;
+        font-size: 14px;
+        padding: 4px;
+      }
+
+      .row-action-btn:hover {
+        color: rgba(239, 68, 68, 1);
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="app-grid">
+      <aside>
+        <div class="brand-section">
+          <div style="width: 12px; height: 12px; background: #2ed0bf; border-radius: 3px; box-shadow: 0 0 10px #2ed0bf;"></div>
+          <div class="brand-title">CHART-PRO STUDIO</div>
+        </div>
+
+        <label>Active Brand Wave Mechanics</label>
+        <div class="brand-fluid-container">
+          <canvas id="brandWaveCanvas" class="brand-fluid-canvas"></canvas>
+          <div class="brand-fluid-overlay">Branded Flow Engine</div>
+        </div>
+
+        <div class="form-group">
+          <label>Visual View Angle Preset</label>
+          <select id="chartType" onchange="renderChartInstance()">
+            <option value="bar">Professional Column Stack</option>
+            <option value="line">Polished Multi-Axis Trend</option>
+            <option value="pie">Sophisticated Donut Share</option>
+            <option value="radar">Strategic Performance Radar</option>
+            <option value="advancedCombo">Advanced Breakout Combination</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Canvas Styling Theme</label>
+          <select id="colorTheme" onchange="toggleThemeMode()">
+            <option value="light">Corporate Pristine White</option>
+            <option value="dark">Executive Deep Dark Blue</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Brand Core Color Codes Palette</label>
+          <div class="palette-row">
+            <div class="color-picker-wrapper"><input type="color" id="palette1" value="#014b63" onchange="onPaletteColorChange()"></div>
+            <div class="color-picker-wrapper"><input type="color" id="palette2" value="#087f86" onchange="onPaletteColorChange()"></div>
+            <div class="color-picker-wrapper"><input type="color" id="palette3" value="#2ed0bf" onchange="onPaletteColorChange()"></div>
+            <div class="color-picker-wrapper"><input type="color" id="palette4" value="#ffcb1e" onchange="onPaletteColorChange()"></div>
+            <div class="color-picker-wrapper"><input type="color" id="palette5" value="#cc2f67" onchange="onPaletteColorChange()"></div>
+            <div class="color-picker-wrapper"><input type="color" id="palette6" value="#102033" onchange="onPaletteColorChange()"></div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 10px;">
+          <label>Quick Ingestion Syntax Box</label>
+          <textarea id="dataPasteBox" placeholder="Label, Value&#10;Q1 Target, 420&#10;Q2 Stretch, 590&#10;Q3 Peak, 840" oninput="parseIngestionText()"></textarea>
+        </div>
+      </aside>
+
+      <main>
+        <div class="top-navbar">
+          <div style="font-weight: 700; font-size: 15px; letter-spacing: -0.2px;">Dynamic Matrix Frame View</div>
+          <div style="display: flex; gap: 12px;">
+            <button class="btn btn-secondary" onclick="exportToPNG()">Copy Transparent PNG</button>
+            <button class="btn" onclick="exportToPPTX()">Generate Slide Asset</button>
+          </div>
+        </div>
+
+        <div class="workspace-core">
+          <div class="preview-container">
+            <div id="exportArea">
+              <div class="chart-header">
+                <div>
+                  <div id="chartTitleElement" class="chart-title-text" contenteditable="true">Operational Analytics View</div>
+                  <div id="chartSubtitleElement" class="chart-subtitle-text" contenteditable="true">Performance vector framework breakout matrix</div>
+                </div>
+              </div>
+              <div class="canvas-container-box">
+                <canvas id="mainChartCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div>
+              <h3 style="font-size: 16px; margin-bottom: 4px; font-weight: 700;">Data Records Registry</h3>
+              <p style="font-size: 12px; color: var(--text-muted);">Modify direct row structures or append inline changes instantly.</p>
+            </div>
+
+            <div class="data-table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Metric Key Category</th>
+                    <th>Value</th>
+                    <th style="width: 40px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="tableRowsTarget">
+                  </tbody>
+              </table>
+            </div>
+
+            <div class="button-grid">
+              <button class="btn btn-secondary" onclick="addNewDataRow()">+ Append Row</button>
+              <button class="btn btn-secondary" style="color: #ef4444;" onclick="clearAllDataGrid()">Reset Grid</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Global App Memory Structures
+      let chartInstance = null;
+      let datasetCollection = [
+        ["Q1 Core Phase", 450],
+        ["Q2 Execution", 680],
+        ["Q3 Performance Surge", 1120],
+        ["Q4 Maturity Target", 890],
+        ["Alpha Pipeline", 540]
+      ];
+
+      // 1. Creative Dynamic Brand Wave Animation Vector Implementation
+      const brandCanvas = document.getElementById('brandWaveCanvas');
+      const brandCtx = brandCanvas.getContext('2d');
+      let waveAnimationId = null;
+      let phaseTime = 0;
+
+      function resizeBrandCanvas() {
+        brandCanvas.width = brandCanvas.parentElement.clientWidth;
+        brandCanvas.height = brandCanvas.parentElement.clientHeight;
+      }
+      window.addEventListener('resize', resizeBrandCanvas);
+      resizeBrandCanvas();
+
+      function animateBrandWave() {
+        phaseTime += 0.02;
+        brandCtx.clearRect(0, 0, brandCanvas.width, brandCanvas.height);
+
+        // Fetch user colors dynamically to build the palette scheme
+        const c1 = document.getElementById('palette1').value;
+        const c2 = document.getElementById('palette2').value;
+        const c3 = document.getElementById('palette3').value;
+
+        // Wave Layer 1
+        brandCtx.fillStyle = c1 + "44"; 
+        brandCtx.beginPath();
+        for (let x = 0; x <= brandCanvas.width; x++) {
+          let y = 60 + Math.sin(x * 0.02 + phaseTime) * 12 + Math.cos(x * 0.01 + phaseTime) * 6;
+          if (x === 0) brandCtx.moveTo(x, y); else brandCtx.lineTo(x, y);
+        }
+        brandCtx.lineTo(brandCanvas.width, brandCanvas.height);
+        brandCtx.lineTo(0, brandCanvas.height);
+        brandCtx.fill();
+
+        // Wave Layer 2
+        brandCtx.fillStyle = c2 + "55";
+        brandCtx.beginPath();
+        for (let x = 0; x <= brandCanvas.width; x++) {
+          let y = 65 + Math.sin(x * 0.015 - phaseTime * 1.2) * 10 + Math.cos(x * 0.025 + phaseTime) * 4;
+          if (x === 0) brandCtx.moveTo(x, y); else brandCtx.lineTo(x, y);
+        }
+        brandCtx.lineTo(brandCanvas.width, brandCanvas.height);
+        brandCtx.lineTo(0, brandCanvas.height);
+        brandCtx.fill();
+
+        // Wave Layer 3 (Accent Highlighter Layer)
+        brandCtx.fillStyle = c3 + "66";
+        brandCtx.beginPath();
+        for (let x = 0; x <= brandCanvas.width; x++) {
+          let y = 55 + Math.sin(x * 0.03 + phaseTime * 0.8) * 8;
+          if (x === 0) brandCtx.moveTo(x, y); else brandCtx.lineTo(x, y);
+        }
+        brandCtx.lineTo(brandCanvas.width, brandCanvas.height);
+        brandCtx.lineTo(0, brandCanvas.height);
+        brandCtx.fill();
+
+        waveAnimationId = requestAnimationFrame(animateBrandWave);
+      }
+      animateBrandWave();
+
+      function onPaletteColorChange() {
+        // Automatically updates charts and animated vectors instantly
+        renderChartInstance();
+      }
+
+      // 2. Data Management Matrix Core
+      function syncDataGridToView() {
+        const container = document.getElementById('tableRowsTarget');
+        container.innerHTML = "";
+        
+        datasetCollection.forEach((row, index) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><input type="text" value="${row[0]}" oninput="updateRowMemory(${index}, 0, this.value)"></td>
+            <td><input type="text" value="${row[1]}" oninput="updateRowMemory(${index}, 1, this.value)"></td>
+            <td><button class="row-action-btn" onclick="deleteRowElement(${index})">✕</button></td>
+          `;
+          container.appendChild(tr);
+        });
+        
+        // Keep quick ingestion text matching sync updates
+        const stringified = datasetCollection.map(r => r.join(', ')).join('\n');
+        document.getElementById('dataPasteBox').value = stringified;
+      }
+
+      function updateRowMemory(index, col, val) {
+        if (col === 1) {
+          datasetCollection[index][col] = Number(val) || 0;
+        } else {
+          datasetCollection[index][col] = val;
+        }
+        renderChartInstance();
+      }
+
+      function deleteRowElement(index) {
+        datasetCollection.splice(index, 1);
+        syncDataGridToView();
+        renderChartInstance();
+      }
+
+      function addNewDataRow() {
+        datasetCollection.push(["New Entry Metric", 500]);
+        syncDataGridToView();
+        renderChartInstance();
+      }
+
+      function clearAllDataGrid() {
+        datasetCollection = [];
+        syncDataGridToView();
+        renderChartInstance();
+      }
+
+      function parseIngestionText() {
+        const text = document.getElementById('dataPasteBox').value;
+        const lines = text.split('\n');
+        const buffer = [];
+        
+        lines.forEach(line => {
+          if (!line.trim()) return;
+          const parts = line.split(',');
+          const label = parts[0] ? parts[0].trim() : "Metric Group";
+          const val = parts[1] ? Number(parts[1].trim()) : 0;
+          buffer.push([label, val]);
+        });
+        
+        if (buffer.length > 0) {
+          datasetCollection = buffer;
+          // Render data fields inside table layout view
+          const container = document.getElementById('tableRowsTarget');
+          container.innerHTML = "";
+          datasetCollection.forEach((row, index) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><input type="text" value="${row[0]}" oninput="updateRowMemory(${index}, 0, this.value)"></td>
+              <td><input type="text" value="${row[1]}" oninput="updateRowMemory(${index}, 1, this.value)"></td>
+              <td><button class="row-action-btn" onclick="deleteRowElement(${index})">✕</button></td>
+            `;
+            container.appendChild(tr);
+          });
+          renderChartInstance();
+        }
+      }
+
+      function toggleThemeMode() {
+        const mode = document.getElementById('colorTheme').value;
+        const targetFrame = document.getElementById('exportArea');
+        if (mode === 'dark') {
+          targetFrame.classList.add('theme-dark');
+        } else {
+          targetFrame.classList.remove('theme-dark');
+        }
+        renderChartInstance();
+      }
+
+      // 3. Next-Level Professional Layout Chart Engine Build Architecture
+      function renderChartInstance() {
+        if (chartInstance) {
+          chartInstance.destroy();
+        }
+
+        const type = document.getElementById('chartType').value;
+        const currentTheme = document.getElementById('colorTheme').value;
+        const canvasCtx = document.getElementById('mainChartCanvas').getContext('2d');
+
+        // Fetch exact hex array strings populated from custom theme matrix
+        const colors = [
+          document.getElementById('palette1').value,
+          document.getElementById('palette2').value,
+          document.getElementById('palette3').value,
+          document.getElementById('palette4').value,
+          document.getElementById('palette5').value,
+          document.getElementById('palette6').value,
+        ];
+
+        const labels = datasetCollection.map(r => r[0]);
+        const values = datasetCollection.map(r => r[1]);
+
+        // Smart Styling parameters based on Light/Dark active frame state
+        const textPaletteColor = (currentTheme === 'dark') ? '#e2e8f0' : '#1e293b';
+        const structuralGridColor = (currentTheme === 'dark') ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.06)';
+
+        // Chart.js Configuration Matrix Construction Block
+        let configuration = {
+          plugins: [ChartDataLabels],
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: {
+              padding: {
+                top: 35, // Padded layouts to give labels breathing space without clipping borders
+                bottom: 15,
+                left: 15,
+                right: 35
+              }
+            },
+            plugins: {
+              legend: {
+                display: (type === 'pie' || type === 'radar' || type === 'advancedCombo'),
+                position: 'bottom',
+                labels: {
+                  color: textPaletteColor,
+                  font: { family: 'Inter', size: 12, weight: '600' }
+                }
+              },
+              datalabels: {
+                anchor: 'end',
+                align: 'end',
+                offset: 4,
+                color: textPaletteColor,
+                font: {
+                  family: 'Inter',
+                  size: values.length > 8 ? 10 : 12, // Automatic resolution of label scale overcrowding
+                  weight: '700'
+                },
+                formatter: function(value) {
+                  return Number(value).toLocaleString();
+                },
+                // Avoid overlap when label elements stack closely together
+                display: function(context) {
+                  return context.dataset.data[context.dataIndex] !== 0;
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: structuralGridColor },
+                ticks: { color: textPaletteColor, font: { family: 'Inter', weight: '500' } }
+              },
+              y: {
+                grid: { color: structuralGridColor },
+                ticks: { color: textPaletteColor, font: { family: 'Inter' } },
+                beginAtZero: true
+              }
+            }
+          }
+        };
+
+        // Formulate chart context logic based on specific visual selections
+        if (type === 'bar') {
+          configuration.type = 'bar';
+          configuration.data = {
+            labels: labels,
+            datasets: [{
+              label: 'Primary Performance Matrix',
+              data: values,
+              backgroundColor: colors.slice(0, values.length),
+              borderRadius: 8,
+              borderSkipped: false,
+              barPercentage: 0.62
+            }]
+          };
+        } else if (type === 'line') {
+          configuration.type = 'line';
+          configuration.data = {
+            labels: labels,
+            datasets: [{
+              label: 'Trend Vector',
+              data: values,
+              borderColor: colors[0],
+              backgroundColor: colors[2] + "22",
+              fill: true,
+              tension: 0.35,
+              borderWidth: 4,
+              pointBackgroundColor: colors[1],
+              pointRadius: 6
+            }]
+          };
+        } else if (type === 'pie') {
+          configuration.type = 'doughnut';
+          configuration.data = {
+            labels: labels,
+            datasets: [{
+              data: values,
+              backgroundColor: colors.slice(0, values.length),
+              borderWidth: 0
+            }]
+          };
+          // Doughnut specialized structural views don't use conventional axes scales
+          delete configuration.options.scales;
+          configuration.options.plugins.datalabels.anchor = 'center';
+          configuration.options.plugins.datalabels.align = 'center';
+          configuration.options.plugins.datalabels.color = '#ffffff';
+        } else if (type === 'radar') {
+          configuration.type = 'radar';
+          configuration.data = {
+            labels: labels,
+            datasets: [{
+              label: 'Execution Footprint Matrix',
+              data: values,
+              borderColor: colors[0],
+              backgroundColor: colors[0] + "33",
+              pointBackgroundColor: colors[1],
+              borderWidth: 3
+            }]
+          };
+          delete configuration.options.scales;
+        } else if (type === 'advancedCombo') {
+          // Advanced multi-chart view layout configuration
+          configuration.type = 'bar';
+          configuration.data = {
+            labels: labels,
+            datasets: [
+              {
+                type: 'line',
+                label: 'Moving Overlay Index',
+                data: values.map(v => v * 1.1),
+                borderColor: colors[4],
+                borderWidth: 3,
+                fill: false,
+                tension: 0.2,
+                pointRadius: 4
+              },
+              {
+                type: 'bar',
+                label: 'Baseline Metrics Registry',
+                data: values,
+                backgroundColor: colors[1],
+                borderRadius: 6
+              }
+            ]
+          };
+        }
+
+        chartInstance = new Chart(canvasCtx, configuration);
+      }
+
+      // 4. Clean Presentation Asset Export Pipelines
+      function exportToPNG() {
+        const area = document.getElementById('exportArea');
+        html2canvas(area, { backgroundColor: null, scale: 2 }).then(canvas => {
+          canvas.toBlob(blob => {
+            const item = new ClipboardItem({ "image/png": blob });
+            navigator.clipboard.write([item]).then(() => {
+              alert("Transparent crisp asset copied to Clipboard successfully! Ready to paste into your presentation software.");
+            }).catch(err => {
+              // Fallback if local permissions block direct programmatic clipboard write operations
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'chart-pro-asset.png';
+              a.click();
+            });
+          });
+        });
+      }
+
+      function exportToPPTX() {
+        let pptx = new PptxGenJS();
+        let slide = pptx.addSlide();
+        
+        const titleText = document.getElementById('chartTitleElement').innerText;
+        const subtitleText = document.getElementById('chartSubtitleElement').innerText;
+
+        slide.addText(titleText, { x: 0.5, y: 0.4, fontSize: 24, bold: true, color: '014b63' });
+        slide.addText(subtitleText, { x: 0.5, y: 0.9, fontSize: 13, color: '6b7890' });
+
+        const area = document.getElementById('exportArea');
+        html2canvas(area, { scale: 2 }).then(canvas => {
+          const imgData = canvas.toDataURL('image/png');
+          slide.addImage({ data: imgData, x: 0.5, y: 1.5, w: 9.0, h: 5.0 });
+          pptx.writeFile({ fileName: 'Chart_Pro_Slide_Deck.pptx' });
+        });
+      }
+
+      // Initialization Bootstrapping Setup
+      syncDataGridToView();
+      renderChartInstance();
+    </script>
+  </body>
+</html>

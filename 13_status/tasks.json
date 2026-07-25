@@ -1,0 +1,114 @@
+[
+  {
+    "id": "PHASE-00",
+    "title": "Reference Audit and Preservation",
+    "owner": "Orchestrator",
+    "status": "DONE",
+    "updated": "2026-07-25T20:26:16+00:00",
+    "notes": "Orchestrator-approved audit: 6 documents, 65 chart types, 9 visual states; protected references unchanged"
+  },
+  {
+    "id": "TASK-000",
+    "title": "Repository Foundation",
+    "owner": "Orchestrator",
+    "status": "DONE",
+    "updated": "2026-07-25T23:08:50+00:00",
+    "notes": "Phase 1 complete: Docker/PostgreSQL live gate, migrations, health checks, full quality gate, and checkpoint validation pass"
+  },
+  {
+    "id": "TASK-010",
+    "title": "Charto Design System",
+    "owner": "Design-system agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-020",
+    "title": "Landing and Authentication",
+    "owner": "Landing/auth agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-030",
+    "title": "Brand Pack Setup",
+    "owner": "Brand agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-040",
+    "title": "Data Pipeline Backend",
+    "owner": "Data backend agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-050",
+    "title": "Data Setup UI",
+    "owner": "Data frontend agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-060",
+    "title": "Existing Chart Engine Migration",
+    "owner": "Chart frontend agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-070",
+    "title": "Auto Chart Recommendations",
+    "owner": "Recommendation agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-080",
+    "title": "Saved Charts and Dashboard",
+    "owner": "Workspace/chart agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-090",
+    "title": "PPT Template Catalog and Canvas",
+    "owner": "Template agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-100",
+    "title": "Export Engine",
+    "owner": "Export agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-110",
+    "title": "Insights Providers",
+    "owner": "Insights agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
+    "id": "TASK-120",
+    "title": "Production Readiness",
+    "owner": "QA/orchestrator",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  }
+]

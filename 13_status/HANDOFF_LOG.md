@@ -1,0 +1,81 @@
+# Agent Handoff Log
+
+Append one entry after every task or meaningful partial checkpoint.
+
+## Template
+
+```text
+Date:
+Task:
+Agent:
+Status:
+Changed files:
+What was completed:
+Validation:
+Contract changes requested:
+Known risks:
+Next exact action:
+Commit/branch/worktree:
+```
+
+---
+
+Date: 2026-07-25
+Phase: 0 — Reference Audit and Preservation
+Task: PHASE-00
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: None — this planning directory is not currently a Git repository.
+Allowed paths: `docs/audit/**`; Phase 0 registration/status in `13_status/tasks.json` and generated `13_status/PLAN_STATUS.md`; append-only `13_status/HANDOFF_LOG.md`.
+Changed files: `docs/audit/EXISTING_FEATURES.md`; `docs/audit/CHART_TYPES.md`; `docs/audit/UI_COMPONENTS.md`; `docs/audit/EXPORT_BEHAVIOR.md`; `docs/audit/DATA_BEHAVIOR.md`; `docs/audit/VISUAL_REFERENCE.md`; nine PNGs under `docs/audit/screenshots/`; `13_status/tasks.json`; generated `13_status/PLAN_STATUS.md`; this handoff.
+Completed behavior: Audited the protected HTML and customer-journey image; documented branding, exact colors, hero and hero chart, navigation, landing sections, motion, all 65 chart types, chart/editor/element controls, nine presets, Auto Design, Chart Help, undo/redo, Excel/CSV/paste and workbook/sheet/column flows, recommendation rules, Favorites, dashboard composition, PNG/PPTX/HTML/data/project exports, native editable PowerPoint coverage, advanced-chart image fallback, resources, annotations, insights, responsive behavior and migration risks. Added nine rendered visual-state references. Registered the previously missing Phase 0 task and left Repository Foundation `NOT_STARTED`.
+Validation commands: `python scripts/validate_plan.py`; inline audit validation for required files, Markdown links, all source chart identifiers, requested topic coverage, PNG integrity/dimensions, secret patterns and protected SHA-256 hashes.
+Validation results: PASS — planning package valid with 14 tasks; six required audit documents; 65/65 chart identifiers; nine valid 1600 × 1000 screenshots; no broken audit links; no secret patterns; protected hashes unchanged (`inspiration.html` `02B81ECB...F51FCE5`, `customer_journey_map.png` `37645D87...791CC64`).
+Screenshots or output evidence: `docs/audit/screenshots/01_landing_hero.png` through `09_dashboard_builder.png`; indexed in `docs/audit/VISUAL_REFERENCE.md`.
+Contract changes requested: In later approved phases, create one authoritative chart/export capability matrix and consolidate the four divergent deterministic recommendation paths behind the shared chart specification. No production contract was changed in Phase 0.
+Known risks: Referenced logo asset is absent; seven chart types silently use PPT image fallback; single-chart PPT copy claims two slides but creates one; most CSS motion ignores reduced-motion; localStorage persistence is unauthenticated/quota-limited; browser parsing has no production security boundary; dashboard state is transient; editable HTML depends on CDNs and approximates advanced charts.
+Known unfinished work: No approved logo asset was added; no production code, repository scaffold, backend, auth, database or Phase 1 artifact was created. A Git checkpoint could not be created because the directory is not a Git repository; initializing Git is explicitly part of `TASK-000` and was not started.
+Recommended next action: After explicit approval to begin Phase 1, execute only `TASK-000` / Phase 1 — Repository and SaaS Foundation. Read its task file and architecture references, initialize Git and scaffold the empty monorepo/web/API/database/CI foundation without migrating product features.
+Next exact action: Stop and wait for Phase 1 approval.
+Git commit: None — no Git repository exists.
+
+---
+
+Date: 2026-07-26
+Phase: 1 — Repository and SaaS Foundation
+Task: TASK-000
+Agent: Orchestrator
+Status: IN_PROGRESS
+Branch or worktree: `main` in the newly initialized repository.
+Allowed paths: Root foundation/configuration; `.github/workflows/**`; `apps/web/**`; `services/python-api/**`; empty shared package scaffolds; `database/**`; `storage/templates/**`; root tests; `docs/foundation/**`; status and this append-only handoff.
+Changed files: Root pnpm/Turborepo, TypeScript, ESLint, Prettier, environment, Git ignore, Docker Compose and CI configuration; empty Next.js application under `apps/web`; FastAPI service and tests under `services/python-api`; empty package boundaries under `packages`; Alembic skeleton under `database`; template/test placeholders; foundation documentation; `README.md`; `13_status/tasks.json`; generated `13_status/PLAN_STATUS.md`; this handoff.
+Completed behavior: Initialized Git on `main`; pinned pnpm 11.17.0 and current compatible Node dependencies; created a working eight-project monorepo; added a production-building Next.js 16 TypeScript application and `/api/health`; added FastAPI liveness and database-backed readiness routes; added strict Pydantic and Zod environment validation; created PostgreSQL 17 Docker Compose service and SQLAlchemy/Alembic foundation; added a retrying database connectivity command; established empty shared frontend/backend ownership boundaries; added formatting, linting, type-check, test and build commands; added GitHub Actions CI with a real PostgreSQL service; documented local setup and architectural boundaries. No product feature, prototype migration or redesign was implemented.
+Validation commands: `corepack pnpm install --force --frozen-lockfile`; `corepack pnpm check`; production Next server HTTP smoke test; FastAPI `/health/live` and `/health/ready` HTTP smoke tests; Python YAML parse/assertions for `docker-compose.yml`; local tool/runtime discovery; `Get-FileHash` for both protected references.
+Validation results: PASS — frozen dependency install; Prettier and Ruff formatting; ESLint and Ruff lint; all seven TypeScript package type checks plus strict mypy; Vitest 1/1 and pytest 4/4; all seven builds including optimized Next production output; plan validation; web health response; API liveness HTTP 200; API readiness HTTP 503 without its dependency; Compose PostgreSQL image and health-check structure parsed; protected SHA-256 hashes unchanged (`inspiration.html` `02B81ECB...F51FCE5`, `customer_journey_map.png` `37645D87...791CC64`).
+Database gate: NOT RUN — this Windows host has no Docker executable, PostgreSQL executable, PostgreSQL service or remote repository/CI run. CI is configured to start PostgreSQL 17 and execute `pnpm db:check`, but a configured check is not recorded as a passing live connection.
+Contract changes requested: None. Shared packages remain intentionally empty until their assigned phases.
+Known risks: `TASK-000` remains `IN_PROGRESS` and cannot be marked `DONE` until `corepack pnpm services:up` and `corepack pnpm db:check` pass on a Docker/PostgreSQL-capable host. Pytest reports an upstream Starlette deprecation warning about the current `httpx` test-client integration; tests still pass. The local pnpm commands required host-level execution in this managed Windows sandbox because package hard-link ACLs were read-only to the sandbox identity; normal developer and CI environments are not expected to have this split identity.
+Known unfinished work: Live PostgreSQL connectivity validation, the Phase 1 completion commit, and the `checkpoint/foundation-complete` tag. Phase 2 has not started.
+Recommended next action: On a host with Docker Desktop or PostgreSQL available, copy `.env.example` to `.env`, activate `.venv`, run `corepack pnpm services:up`, run `corepack pnpm db:check`, then rerun `corepack pnpm check`. If all pass, update `TASK-000` to `DONE`, commit the foundation, create `checkpoint/foundation-complete`, and stop before Phase 2.
+Next exact action: Provide a Docker/PostgreSQL-capable runtime and execute the live database gate; do not begin Phase 2.
+Git commit: None — completion commit and tag intentionally withheld while the PostgreSQL acceptance criterion remains unverified.
+
+---
+
+Date: 2026-07-26
+Phase: 1 — Repository and SaaS Foundation
+Task: TASK-000
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `main`
+Allowed paths: Existing Phase 1 foundation paths; generated validation artifacts; `13_status/tasks.json`; generated `13_status/PLAN_STATUS.md`; append-only `13_status/HANDOFF_LOG.md`; Git checkpoint metadata.
+Changed files: `13_status/tasks.json`; generated `13_status/PLAN_STATUS.md`; this handoff. The existing Phase 1 production foundation was validated without redesign or database bypass.
+Completed behavior: Resumed the previously unfinished live infrastructure gate after Docker Desktop became available. Located the per-user Docker Desktop CLI, started its WSL 2 Linux engine, validated Docker Engine 29.6.2 and Compose 5.3.1, pulled the configured `postgres:17-alpine` image, started the existing Compose service, and waited for its health check. Connected through the existing SQLAlchemy/psycopg configuration to PostgreSQL 17.10 as the configured `charto` user. Ran the existing Alembic configuration through `upgrade head`, `current`, and drift checking. Verified FastAPI liveness and database-backed readiness against live PostgreSQL. Re-ran the complete Phase 1 quality gate, forced uncached TypeScript package validation, and re-ran the built Next.js production HTTP smoke test.
+Validation commands: Docker Desktop CLI `version`, `info`, `compose version`, `compose config --quiet`, `compose up -d --wait`, `compose ps`, and container health inspection; `charto-check-database`; SQLAlchemy `SELECT current_database(), current_user, version()`; `alembic heads`, `upgrade head`, `current --verbose`, and `check`; FastAPI `/health/live` and `/health/ready` HTTP smoke tests; `pnpm peers check`; `pnpm check`; forced `turbo run lint typecheck test build --force`; built Next.js `/` and `/api/health` HTTP smoke tests; `python scripts/validate_plan.py`; secret-pattern scan; protected-reference SHA-256 validation; smoke-process cleanup check.
+Validation results: PASS — Docker Desktop 4.83.0 with Engine 29.6.2 and Compose 5.3.1; PostgreSQL 17.10 container healthy; application database connection valid; Alembic upgrade completed with no revisions required for the empty foundation and no new upgrade operations detected; FastAPI liveness HTTP 200 and readiness HTTP 200; no peer dependency issues; formatting, lint, strict TypeScript/Python types, tests and builds passed; forced Turborepo run completed 22/22 tasks with zero cache hits; Vitest 1/1 and pytest 4/4; Next.js home and web health HTTP 200; plan package valid; no secret-pattern matches; no orphan smoke-test listeners; protected hashes unchanged (`inspiration.html` `02B81ECB...F51FCE5`, `customer_journey_map.png` `37645D87...791CC64`).
+Contract changes requested: None.
+Known risks: Pytest continues to report the previously documented upstream Starlette deprecation warning for the current `httpx` test-client integration; all tests pass. Docker Desktop was installed per-user, so older shells may need its `resources/bin` directory added to `PATH` or a new terminal session.
+Known unfinished work: None for Phase 1. No Phase 2 implementation was started.
+Recommended next action: Stop. Begin `TASK-010` / Phase 2 only after separate explicit approval and after reading the Phase 2 instructions and approved Phase 1 outputs.
+Next exact action: Create the required foundation Git checkpoint and `checkpoint/foundation-complete` tag, verify both point to the same commit, then stop.
+Git checkpoint: Commit message `chore: establish production foundation`; tag `checkpoint/foundation-complete`.

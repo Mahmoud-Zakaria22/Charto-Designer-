@@ -1,0 +1,41 @@
+# JavaScript
+node_modules/
+.pnpm-store/
+.next/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Python
+.venv/
+.local/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Environment and local state
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE and operating system
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Runtime artifacts
+*.log
+tmp/
+storage/uploads/
+
+# Docker data is held in named volumes
+postgres-data/
