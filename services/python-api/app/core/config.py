@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     upload_signing_secret: SecretStr = SecretStr("charto_local_upload_signing_only")
     upload_grant_ttl_seconds: int = 300
     upload_max_bytes: int = 20_971_520
+    template_max_bytes: int = 26_214_400
 
     @field_validator("database_url")
     @classmethod
@@ -41,6 +42,13 @@ class Settings(BaseSettings):
     def bound_upload_size(cls, value: int) -> int:
         if not 1_048_576 <= value <= 52_428_800:
             raise ValueError("UPLOAD_MAX_BYTES must be between 1 MiB and 50 MiB")
+        return value
+
+    @field_validator("template_max_bytes")
+    @classmethod
+    def bound_template_size(cls, value: int) -> int:
+        if not 1_048_576 <= value <= 52_428_800:
+            raise ValueError("TEMPLATE_MAX_BYTES must be between 1 MiB and 50 MiB")
         return value
 
     @model_validator(mode="after")

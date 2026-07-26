@@ -107,7 +107,7 @@ def test_signed_content_put_is_single_use() -> None:
     assert replayed.json()["detail"]["code"] == "UPLOAD_ALREADY_FINALIZED"
 
 
-def test_api_schema_exposes_phase_six_and_phase_eight_data_routes_only() -> None:
+def test_api_schema_exposes_approved_data_and_template_import_routes_only() -> None:
     client = TestClient(app)
     schema = cast(dict[str, object], client.get("/openapi.json").json())
     paths = cast(dict[str, object], schema["paths"])
@@ -121,5 +121,9 @@ def test_api_schema_exposes_phase_six_and_phase_eight_data_routes_only() -> None
     assert "/v1/cleaning-runs/{run_id}/approve" in paths
     assert "/v1/datasets/{dataset_id}/versions" in paths
     assert "/v1/dataset-versions/{version_id}" in paths
+    assert "/v1/admin/templates" in paths
+    assert "/v1/admin/templates/{template_id}/versions" in paths
+    assert "/v1/admin/templates/{template_id}/publish" in paths
     assert "/v1/datasets/{dataset_id}/recommendations" not in paths
     assert "/v1/projects/{project_id}/charts" not in paths
+    assert "/v1/templates" not in paths

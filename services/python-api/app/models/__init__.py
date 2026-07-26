@@ -2,6 +2,14 @@ from app.models.base import Base
 from app.models.brand import BrandLogoAsset, BrandPackVersion
 from app.models.chart import Chart, ChartVersion, Dashboard, DashboardItem
 from app.models.dataset import AuditEvent, CleaningRun, Dataset, DatasetVersion
+from app.models.template import (
+    Template,
+    TemplateAdmin,
+    TemplateMediaAsset,
+    TemplatePreviewAsset,
+    TemplateSourceAsset,
+    TemplateVersion,
+)
 from app.models.upload import DataUpload
 from app.models.workspace import (
     AppUser,
@@ -27,6 +35,12 @@ __all__ = [
     "DashboardItem",
     "Project",
     "ProjectFolder",
+    "Template",
+    "TemplateAdmin",
+    "TemplateMediaAsset",
+    "TemplatePreviewAsset",
+    "TemplateSourceAsset",
+    "TemplateVersion",
     "Workspace",
     "WorkspaceMembership",
 ]

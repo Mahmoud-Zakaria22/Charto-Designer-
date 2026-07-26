@@ -121,8 +121,16 @@
   },
   {
     "id": "TASK-090",
-    "title": "PPT Template Catalog and Canvas",
-    "owner": "Template agent",
+    "title": "Template Import Foundation",
+    "owner": "Template backend agent / orchestrator",
+    "status": "DONE",
+    "updated": "2026-07-26T17:06:51+00:00",
+    "notes": "Phase 15 complete: admin-authorized immutable PPTX import, safe OPC inspection, theme/media/slot extraction, SVG previews, append-only versions, publish lifecycle, real two-slide PostgreSQL gate, 60 Python tests, and full quality gate pass"
+  },
+  {
+    "id": "TASK-095",
+    "title": "Template Catalog and Slide Canvas",
+    "owner": "Template frontend agent",
     "status": "NOT_STARTED",
     "updated": "",
     "notes": ""
