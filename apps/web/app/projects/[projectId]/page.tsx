@@ -71,8 +71,9 @@ export default async function ProjectResumePage({
           <span className="charto-eyebrow">Project resume checkpoint</span>
           <h2>Your project is ready.</h2>
           <p>
-            The workspace, authorization, and resume state are saved. Brand
-            setup and creation tools begin in their separately approved phases.
+            The workspace, authorization, and Brand Pack foundation are ready.
+            Continue with this project’s visual identity or return to your
+            project library.
           </p>
           <div className={styles.resumeSteps}>
             <span>01</span>
@@ -82,13 +83,21 @@ export default async function ProjectResumePage({
             </div>
             <span>02</span>
             <div>
-              <strong>Next approved step</strong>
-              <small>Configure this project’s Brand Pack in Phase 5</small>
+              <strong>Project identity</strong>
+              <small>Versioned colors, typography, defaults, and logo</small>
             </div>
           </div>
-          <Link className={styles.workspaceLink} href="/workspace">
-            Return to projects <span aria-hidden="true">→</span>
-          </Link>
+          <div className={styles.resumeActions}>
+            <Link
+              className={styles.workspaceLink}
+              href={`/projects/${project.id}/brand`}
+            >
+              Configure Brand Pack <span aria-hidden="true">→</span>
+            </Link>
+            <Link className={styles.workspaceLink} href="/workspace">
+              Return to projects <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
     </main>

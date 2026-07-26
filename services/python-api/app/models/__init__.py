@@ -1,4 +1,5 @@
 from app.models.base import Base
+from app.models.brand import BrandLogoAsset, BrandPackVersion
 from app.models.workspace import (
     AppUser,
     Project,
@@ -10,6 +11,8 @@ from app.models.workspace import (
 __all__ = [
     "AppUser",
     "Base",
+    "BrandLogoAsset",
+    "BrandPackVersion",
     "Project",
     "ProjectFolder",
     "Workspace",

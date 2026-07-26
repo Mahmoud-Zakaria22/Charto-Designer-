@@ -70,4 +70,9 @@ test("reduced motion disables hero animation and protected routes reject access"
   await expect(page).toHaveURL(
     /\/login\?next=%2Fprojects%2F00000000-0000-4000-8000-000000000001&reason=configuration$/,
   );
+
+  await page.goto("/projects/00000000-0000-4000-8000-000000000001/brand");
+  await expect(page).toHaveURL(
+    /\/login\?next=%2Fprojects%2F00000000-0000-4000-8000-000000000001%2Fbrand&reason=configuration$/,
+  );
 });

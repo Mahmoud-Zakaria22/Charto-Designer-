@@ -192,6 +192,18 @@
   text-decoration: none;
 }
 
+.resumeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.resumeActions .workspaceLink + .workspaceLink {
+  background: white;
+  border: 1px solid var(--charto-color-border);
+  color: var(--charto-color-teal);
+}
+
 .projectState {
   align-items: center;
   background: var(--charto-color-page);

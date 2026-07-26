@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
     ? {}
     : { output: "standalone" as const }),
   devIndicators: false,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "3mb",
+    },
+  },
   poweredByHeader: false,
   reactStrictMode: true,
 };
