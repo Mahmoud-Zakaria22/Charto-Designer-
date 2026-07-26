@@ -51,9 +51,9 @@
     "id": "TASK-040",
     "title": "Data Pipeline Backend",
     "owner": "Data backend agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-26T05:12:13+00:00",
+    "notes": "Phase 6 complete: authorized signed XLSX/XLS/CSV intake, immutable originals, bounded workbook inspection/profiling, security fixtures, migration 0003, and full quality gate pass"
   },
   {
     "id": "TASK-050",

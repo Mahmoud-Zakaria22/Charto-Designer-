@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     database_url: str = "postgresql+psycopg://charto:charto_local_only@localhost:5432/charto"
+    data_api_internal_secret: SecretStr = SecretStr("charto_local_data_api_only")
+    upload_signing_secret: SecretStr = SecretStr("charto_local_upload_signing_only")
+    upload_grant_ttl_seconds: int = 300
+    upload_max_bytes: int = 20_971_520
 
     @field_validator("database_url")
     @classmethod
@@ -24,6 +28,34 @@ class Settings(BaseSettings):
         if not value.startswith("postgresql+psycopg://"):
             raise ValueError("DATABASE_URL must use postgresql+psycopg://")
         return value
+
+    @field_validator("upload_grant_ttl_seconds")
+    @classmethod
+    def bound_upload_grant_ttl(cls, value: int) -> int:
+        if not 60 <= value <= 900:
+            raise ValueError("UPLOAD_GRANT_TTL_SECONDS must be between 60 and 900")
+        return value
+
+    @field_validator("upload_max_bytes")
+    @classmethod
+    def bound_upload_size(cls, value: int) -> int:
+        if not 1_048_576 <= value <= 52_428_800:
+            raise ValueError("UPLOAD_MAX_BYTES must be between 1 MiB and 50 MiB")
+        return value
+
+    @model_validator(mode="after")
+    def reject_local_secrets_in_production(self) -> "Settings":
+        if self.app_env != "production":
+            return self
+        secrets = (
+            self.data_api_internal_secret.get_secret_value(),
+            self.upload_signing_secret.get_secret_value(),
+        )
+        if any(value.startswith("charto_local_") or len(value) < 32 for value in secrets):
+            raise ValueError(
+                "Production data API secrets must be unique and at least 32 characters"
+            )
+        return self
 
 
 @lru_cache
