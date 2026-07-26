@@ -502,3 +502,21 @@ Known unfinished work: None within the declared Phase 12 interface scope. `TASK-
 Recommended next action: Stop. After separate explicit approval, execute only Phase 13 / `TASK-077` — Manual Chart Builder. First expand its task record with exact allowed paths and validation, then build the production editor from the selected shared specification while retaining immutable normalized data and Brand Pack inheritance. Do not start `TASK-080`, saved-chart persistence, or dashboards.
 Next exact action: Create and verify the Phase 12 completion commit and annotated `checkpoint/recommended-charts-interface-complete` tag, confirm a clean worktree, then stop.
 Git checkpoint: Commit message `feat: add recommended charts interface`; tag `checkpoint/recommended-charts-interface-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 13 — Manual Chart Builder
+Task: TASK-077
+Agent: Chart frontend agent / orchestrator
+Status: DONE
+Branch or worktree: `phase-13-manual-chart-builder`
+Allowed paths: Manual-editor feature and visual route; scoped chart-core presentation/history/adapter extensions and tests; Phase 13 browser tests/snapshots and documentation; task/status/handoff; Git checkpoint metadata.
+Changed files: Added the responsive three-zone manual editor, normalized mapping validator, fixed review fixture, in-session version envelope, behavior tests, browser regressions and approved screenshots; extended chart-core snapshots with optional presentation state and private adapter support for axis format, column width and radius; updated task/status/handoff documentation.
+Completed behavior: All 13 Tier 1 types, X/Y/series mapping, title/subtitle, nine audited presets, palette, labels, legend, grids, axis formatting, column width, radius, five shadows, background, element visibility and four canvas sizes update the live shared-specification preview. Invalid/duplicate/nonnumeric mappings fail closed. Presentation state participates in bounded undo/redo without changing Phase 10/12 snapshots that lack the optional envelope. Save creates a version 1 in-session document containing the immutable dataset identity, shared specification, presentation/visibility state, revision and timestamp. Complete chart help remains available. Export stays disabled for Phase 17.
+Validation results: PASS — PostgreSQL healthy; Alembic `20260726_0004 (head)` with no drift; 28/28 chart-core tests; 69/69 web tests; 13/13 Playwright regressions; 56/56 Python tests; existing workspace/Brand authorization suites; all package lint/typecheck/build tasks; optimized Next.js build; plan validation and whitespace checks. Protected references have no diff and retain SHA-256 `02B81ECB790BB3A03D23E14614499E00AF4D28F62229618EB40D343E9F51FCE5` and `37645D878892DD98F49F0F0FB092F114F504E6494CC8A2C89C3ED2BAB791CC64`.
+Screenshots or output evidence: `apps/web/tests/visual/manual-chart-editor.spec.ts-snapshots/`; `docs/manual-chart-editor/PHASE_13_MANUAL_CHART_BUILDER.md`; `docs/manual-chart-editor/VISUAL_APPROVAL.md`.
+Contract approval: APPROVED. Phase 14 may persist the exact editor document beside the immutable shared specification. Raw Chart.js configuration remains private and unserializable.
+Known unfinished work: Durable chart versions and dashboards remain Phase 14. The production recommendation/data orchestration, advanced renderers and export engine remain later work.
+Recommended next action: Under the user’s explicit sequential authorization, checkpoint Phase 13, then execute only Phase 14 / `TASK-080` — Saved Charts and Dashboard. Do not start templates until Phase 14 passes.
+Git checkpoint: Commit message `feat: deliver manual chart builder`; tag `checkpoint/manual-chart-builder-complete`.

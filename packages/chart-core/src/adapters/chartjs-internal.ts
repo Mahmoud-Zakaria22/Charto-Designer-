@@ -51,6 +51,36 @@ function chartGridColor(dark: boolean): string {
   return dark ? "rgba(255,255,255,.12)" : "rgba(107,120,144,.16)";
 }
 
+function formatAxisValue(
+  value: string | number,
+  format: NonNullable<ChartEditorSnapshot["presentation"]>["axisNumberFormat"],
+): string {
+  const numeric = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(numeric)) return String(value);
+  if (format === "compact") {
+    return new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 1,
+      notation: "compact",
+    }).format(numeric);
+  }
+  if (format === "currency") {
+    return new Intl.NumberFormat("en-US", {
+      currency: "USD",
+      maximumFractionDigits: 0,
+      style: "currency",
+    }).format(numeric);
+  }
+  if (format === "percent") {
+    return new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 0,
+      style: "percent",
+    }).format(numeric);
+  }
+  return new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 1,
+  }).format(numeric);
+}
+
 function readRows(
   snapshot: ChartEditorSnapshot,
   data: ChartDataTable,
@@ -88,6 +118,8 @@ function commonOptions(
   const lightText = preset.dark ? "#F6FBFF" : "#102033";
   const mutedText = preset.dark ? "rgba(246,251,255,.72)" : "#6B7890";
   const gridColor = chartGridColor(preset.dark);
+  const axisNumberFormat =
+    snapshot.presentation?.axisNumberFormat ?? "standard";
   const isRadial = [
     "doughnut",
     "pie",
@@ -154,7 +186,16 @@ function commonOptions(
             display: !hidden.has("yAxis"),
             grid: { color: gridColor, display: showGrid },
             stacked: chartType === "stackedBar",
-            ticks: { color: mutedText, font: { size: 11 } },
+            ticks: {
+              ...(snapshot.presentation
+                ? {
+                    callback: (value: string | number) =>
+                      formatAxisValue(value, axisNumberFormat),
+                  }
+                : {}),
+              color: mutedText,
+              font: { size: 11 },
+            },
           },
         },
   };
@@ -165,13 +206,22 @@ function standardDatasets(
   values: Array<Array<number | null>>,
   palette: readonly string[],
 ) {
+  const presentation = snapshot.presentation;
   return values.map((series, index) => ({
+    ...(presentation
+      ? {
+          barPercentage: Math.max(
+            0.2,
+            Math.min(1, presentation.columnWidth / 100),
+          ),
+        }
+      : {}),
     backgroundColor: withAlpha(
       palette[index % palette.length] ?? "#014B63",
       "D9",
     ),
     borderColor: palette[index % palette.length] ?? "#014B63",
-    borderRadius: 8,
+    borderRadius: presentation?.barRadius ?? 8,
     borderWidth: 2,
     data: series,
     label:

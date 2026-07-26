@@ -107,9 +107,9 @@
     "id": "TASK-077",
     "title": "Manual Chart Builder",
     "owner": "Chart frontend agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-26T16:34:00+00:00",
+    "notes": "Phase 13 complete: three-zone manual editor, live normalized mapping, full planned controls, presentation-aware undo/redo, save-ready versions, 69 web tests, 28 chart-core tests, 13 browser regressions, and full quality gate pass"
   },
   {
     "id": "TASK-080",

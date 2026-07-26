@@ -21,6 +21,7 @@ import {
   toggleChartElement,
   undoEditorHistory,
   updateChartStyle,
+  updateChartPresentation,
   updateChartType,
   type ChartDataTable,
   type ChartEditorSnapshot,
@@ -150,6 +151,23 @@ describe("Chart.js Tier 1 adapter", () => {
     });
   });
 
+  it("translates manual presentation controls without changing the specification", () => {
+    const snapshot = updateChartPresentation(createSnapshot(), {
+      axisNumberFormat: "currency",
+      barRadius: 18,
+      columnWidth: 54,
+    });
+    const before = serializeChartSpecification(snapshot);
+    const configuration = buildChartJsConfiguration(snapshot, data);
+
+    expect(configuration.data.datasets[0]).toMatchObject({
+      barPercentage: 0.54,
+      borderRadius: 18,
+    });
+    expect(configuration.options?.scales?.y?.ticks).toHaveProperty("callback");
+    expect(serializeChartSpecification(snapshot)).toBe(before);
+  });
+
   it("rejects data from another immutable dataset version", () => {
     expect(() =>
       buildChartJsConfiguration(createSnapshot(), {
@@ -194,6 +212,25 @@ describe("typed editor state", () => {
 
     expect(canRedoEditorHistory(history)).toBe(false);
     expect(currentEditorSnapshot(history).specification.chartType).toBe("pie");
+  });
+
+  it("includes presentation controls in bounded undo and redo", () => {
+    let history = createEditorHistory(createSnapshot());
+    history = commitEditorSnapshot(
+      history,
+      updateChartPresentation(currentEditorSnapshot(history), {
+        background: "#102033",
+        shadow: "strong",
+      }),
+    );
+    expect(currentEditorSnapshot(history).presentation).toMatchObject({
+      background: "#102033",
+      shadow: "strong",
+    });
+    history = undoEditorHistory(history);
+    expect(currentEditorSnapshot(history).presentation).toBeUndefined();
+    history = redoEditorHistory(history);
+    expect(currentEditorSnapshot(history).presentation?.shadow).toBe("strong");
   });
 
   it("serializes only the engine-independent shared specification", () => {

@@ -15,6 +15,15 @@ import {
 
 export const MAX_EDITOR_HISTORY = 60;
 
+export const DEFAULT_CHART_PRESENTATION = {
+  axisNumberFormat: "standard",
+  background: "#FFFFFF",
+  barRadius: 8,
+  chartSize: "ppt169",
+  columnWidth: 72,
+  shadow: "soft",
+} as const;
+
 function cloneSpecification(
   specification: ChartSpecification,
 ): ChartSpecification {
@@ -25,12 +34,28 @@ export function cloneEditorSnapshot(
   snapshot: ChartEditorSnapshot,
 ): ChartEditorSnapshot {
   return {
+    ...(snapshot.presentation
+      ? { presentation: { ...snapshot.presentation } }
+      : {}),
     specification: cloneSpecification(snapshot.specification),
     visibility: {
       hiddenDataIndices: [...snapshot.visibility.hiddenDataIndices],
       hiddenParts: [...snapshot.visibility.hiddenParts],
     },
   };
+}
+
+export function updateChartPresentation(
+  snapshot: ChartEditorSnapshot,
+  presentation: Partial<NonNullable<ChartEditorSnapshot["presentation"]>>,
+): ChartEditorSnapshot {
+  return cloneEditorSnapshot({
+    ...snapshot,
+    presentation: {
+      ...(snapshot.presentation ?? DEFAULT_CHART_PRESENTATION),
+      ...presentation,
+    },
+  });
 }
 
 export function createEditorHistory(

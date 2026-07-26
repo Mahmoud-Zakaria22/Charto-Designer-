@@ -47,7 +47,50 @@ export interface ChartElementVisibility {
   hiddenParts: ChartElementPart[];
 }
 
+export const CHART_SIZE_PRESETS = [
+  "ppt169",
+  "ppt43",
+  "square",
+  "story",
+] as const;
+
+export type ChartSizePreset = (typeof CHART_SIZE_PRESETS)[number];
+
+export const AXIS_NUMBER_FORMATS = [
+  "standard",
+  "compact",
+  "currency",
+  "percent",
+] as const;
+
+export type AxisNumberFormat = (typeof AXIS_NUMBER_FORMATS)[number];
+
+export const CHART_SHADOWS = [
+  "none",
+  "soft",
+  "medium",
+  "strong",
+  "floating",
+] as const;
+
+export type ChartShadow = (typeof CHART_SHADOWS)[number];
+
+/**
+ * Editor presentation values that are not part of shared chart specification
+ * version 1. Phase 14 persists this envelope beside, never inside, the stable
+ * engine-independent specification.
+ */
+export interface ChartPresentation {
+  axisNumberFormat: AxisNumberFormat;
+  background: string;
+  barRadius: number;
+  chartSize: ChartSizePreset;
+  columnWidth: number;
+  shadow: ChartShadow;
+}
+
 export interface ChartEditorSnapshot {
+  presentation?: ChartPresentation;
   specification: ChartSpecification;
   visibility: ChartElementVisibility;
 }
