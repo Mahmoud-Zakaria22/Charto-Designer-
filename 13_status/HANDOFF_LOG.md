@@ -205,3 +205,55 @@ Known unfinished work: None within Phase 7. Deterministic cleansing findings, ap
 Recommended next action: Stop. After separate explicit approval, first register/reconcile the missing canonical Phase 8 task, then execute only Phase 8 — Data Cleansing and Dataset Versioning. Create deterministic findings for the listed initial rules; include severity, explanation, and suggested action; require approval or rejection; create normalized Parquet-backed immutable dataset versions and audit events; preserve the original upload unchanged; and pass the golden cleaning fixtures. Do not start Phase 9 or create any chart.
 Next exact action: Create and verify the Phase 7 completion commit and `checkpoint/data-setup-complete` tag, then stop.
 Git checkpoint: Commit message `feat: deliver data setup interface`; tag `checkpoint/data-setup-complete`.
+
+---
+
+Date: 2026-07-26
+Context transfer: Phase 7 handoff verification and continuation instructions
+Status: READY FOR A FRESH CODEX ACCOUNT
+
+Correction to the preceding Phase 7 entry: The stated checkpoint action is already complete. Phase 7 is committed at `1be93f998e5edcdfdbe971b77b2deb5baeacc99e`, tagged `checkpoint/data-setup-complete`, and was verified with a clean worktree. Do not recreate, move, or replace that tag.
+
+Authoritative current state:
+
+- Phases 0 through 7 are DONE. Phase 8 and every later phase are NOT started.
+- The implementation baseline is branch `phase-7-data-setup`; continue from the repository's current clean `HEAD`, which includes this append-only clarification after the Phase 7 implementation checkpoint.
+- `00_reference/inspiration.html` and `00_reference/customer_journey_map.png` remain read-only. Their approved SHA-256 values are `02B81ECB790BB3A03D23E14614499E00AF4D28F62229618EB40D343E9F51FCE5` and `37645D878892DD98F49F0F0FB092F114F504E6494CC8A2C89C3ED2BAB791CC64`.
+- The generated `13_status/PLAN_STATUS.md` currently says `TASK-060` is active only because `13_status/tasks.json` and `12_agent_tasks/` omit Phase 8 and Phase 9 tracking. `TASK-060` is Existing Chart.js Migration from Phase 10. This pointer is out of sequence: DO NOT start `TASK-060`.
+- No product implementation is authorized merely by reading this handoff. Wait for an explicit user request naming the next phase.
+
+Mandatory fresh-account read order before any future edit:
+
+1. `AGENTS.md`
+2. `PLANS.md`
+3. `README.md`
+4. `13_status/PLAN_STATUS.md`
+5. the latest entries in `13_status/HANDOFF_LOG.md`
+6. `docs/audit/**` and `00_reference/REFERENCE_INVENTORY.md` as the approved Phase 0 outputs
+7. `02_architecture/**`, `04_backend/**`, and `05_data_setup/**`
+8. relevant approved Phase 1–5 outputs under `docs/foundation/**`, `docs/design-system/**`, `docs/auth/**`, `docs/workspace/**`, and `docs/brand/**`
+9. `docs/data-backend/PHASE_6_DATA_BACKEND.md`
+10. `docs/data-setup/PHASE_7_DATA_SETUP.md`
+11. the exact `PLANS.md` section for the explicitly authorized next phase
+12. current `git status`, branch, recent commits, and tags
+
+Required baseline verification before beginning another phase:
+
+```powershell
+git status --short
+git log -3 --oneline --decorate
+git rev-parse "checkpoint/data-setup-complete^{}"
+docker compose up -d --wait
+.\.venv\Scripts\python.exe -m alembic -c database/alembic.ini upgrade head
+.\.venv\Scripts\python.exe -m alembic -c database/alembic.ini current
+.\.venv\Scripts\python.exe -m alembic -c database/alembic.ini check
+.\.venv\Scripts\charto-check-database.exe
+.\.local\corepack-bin\pnpm.cmd check
+python scripts/validate_plan.py
+```
+
+Expected baseline: clean worktree; checkpoint resolves to `1be93f998e5edcdfdbe971b77b2deb5baeacc99e`; PostgreSQL healthy; Alembic `20260726_0003 (head)` with no drift; repository quality gate and plan validation pass. Docker Desktop must be running. The known Starlette TestClient deprecation warning is non-failing.
+
+If the user explicitly authorizes Phase 8, the first Phase 8 action is tracking reconciliation, not chart work: create/register an orchestrator-approved Phase 8 task and task file so status generation follows `PLANS.md`. Then declare Phase 8 dependencies, objective, exact allowed paths, forbidden paths, acceptance criteria, and validation commands before editing implementation files. Use `scripts/update_plan.py` for status transitions.
+
+Phase 8 objective and gate: implement deterministic, auditable cleansing findings with severity, explanations, suggested actions, approve-selected, approve-all and reject behavior; create normalized Parquet-backed immutable dataset versions and audit events; never mutate the original upload; require approval for destructive changes; allow versions to reopen; and pass golden cleaning fixtures. Do not start Phase 9, Phase 10, shared chart contracts, chart rendering, recommendations, dashboards, templates, exports, or any interface redesign.
