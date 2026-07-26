@@ -115,9 +115,9 @@
     "id": "TASK-080",
     "title": "Saved Charts and Dashboard",
     "owner": "Workspace/chart agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-26T16:51:23+00:00",
+    "notes": "Phase 14 complete: immutable PostgreSQL chart versions, authorized saved-chart lifecycle, persistent dashboard order/size/layout, exact-version manifest, 72 web tests, 4 live chart integration tests, 16 browser regressions, and full quality gate pass"
   },
   {
     "id": "TASK-090",

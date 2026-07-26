@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:brand:integration": "vitest run --config vitest.brand.config.ts",
+    "test:charts:integration": "vitest run --config vitest.charts.config.ts",
     "test:watch": "vitest",
     "test:visual": "node scripts/run-visual-tests.mjs",
     "test:workspace:integration": "vitest run --config vitest.workspace.config.ts"

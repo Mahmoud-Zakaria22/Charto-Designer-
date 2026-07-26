@@ -1,5 +1,6 @@
 from app.models.base import Base
 from app.models.brand import BrandLogoAsset, BrandPackVersion
+from app.models.chart import Chart, ChartVersion, Dashboard, DashboardItem
 from app.models.dataset import AuditEvent, CleaningRun, Dataset, DatasetVersion
 from app.models.upload import DataUpload
 from app.models.workspace import (
@@ -16,10 +17,14 @@ __all__ = [
     "Base",
     "BrandLogoAsset",
     "BrandPackVersion",
+    "Chart",
+    "ChartVersion",
     "CleaningRun",
     "Dataset",
     "DatasetVersion",
     "DataUpload",
+    "Dashboard",
+    "DashboardItem",
     "Project",
     "ProjectFolder",
     "Workspace",
