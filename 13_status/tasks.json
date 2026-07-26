@@ -27,9 +27,9 @@
     "id": "TASK-020",
     "title": "Landing and Authentication",
     "owner": "Landing/auth agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-26T00:26:48+00:00",
+    "notes": "Preserved Charto landing hero, managed Supabase SSR authentication, recovery, protected workspace boundary, responsive/reduced-motion behavior, 16 auth/UI tests, and 4 production visual regressions completed"
   },
   {
     "id": "TASK-030",

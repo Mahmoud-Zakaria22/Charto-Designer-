@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  ...(process.env.CHARTO_VISUAL_TEST === "1"
+    ? {}
+    : { output: "standalone" as const }),
+  devIndicators: false,
   poweredByHeader: false,
   reactStrictMode: true,
 };

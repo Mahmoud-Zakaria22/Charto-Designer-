@@ -5,11 +5,11 @@
 ## Overall
 
 - Total tasks: 14
-- Not started: 11
+- Not started: 10
 - In progress: 0
 - Blocked: 0
 - In review: 0
-- Done: 3
+- Done: 4
 
 ## Tasks
 
@@ -18,7 +18,7 @@
 | PHASE-00 | Reference Audit and Preservation | Orchestrator | DONE | 2026-07-25T20:26:16+00:00 | Orchestrator-approved audit: 6 documents, 65 chart types, 9 visual states; protected references unchanged |
 | TASK-000 | Repository Foundation | Orchestrator | DONE | 2026-07-25T23:08:50+00:00 | Phase 1 complete: Docker/PostgreSQL live gate, migrations, health checks, full quality gate, and checkpoint validation pass |
 | TASK-010 | Charto Design System | Design-system agent | DONE | 2026-07-25T23:29:09+00:00 | Reusable Charto tokens, accessible components, responsive showcase, tests, and desktop/mobile visual approval completed |
-| TASK-020 | Landing and Authentication | Landing/auth agent | NOT_STARTED | - | - |
+| TASK-020 | Landing and Authentication | Landing/auth agent | DONE | 2026-07-26T00:26:48+00:00 | Preserved Charto landing hero, managed Supabase SSR authentication, recovery, protected workspace boundary, responsive/reduced-motion behavior, 16 auth/UI tests, and 4 production visual regressions completed |
 | TASK-030 | Brand Pack Setup | Brand agent | NOT_STARTED | - | - |
 | TASK-040 | Data Pipeline Backend | Data backend agent | NOT_STARTED | - | - |
 | TASK-050 | Data Setup UI | Data frontend agent | NOT_STARTED | - | - |
@@ -32,7 +32,7 @@
 
 ## Current checkpoint
 
-- Last completed task: TASK-010
-- Active task: TASK-020
-- Exact next action: Start TASK-020
+- Last completed task: TASK-020
+- Active task: TASK-030
+- Exact next action: Start TASK-030
 - Resume prompt: Read AGENTS.md, the active task file, this status file, and the latest handoff; inspect Git before editing.

@@ -1,33 +1,37 @@
 :root {
   color-scheme: light;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
+  scroll-behavior: smooth;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #f7f9fc;
-  color: #102033;
+  background: var(--charto-color-page);
+  color: var(--charto-color-ink);
 }
 
-main {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 2rem;
+button,
+input {
+  font: inherit;
 }
 
-.foundation-status {
-  max-width: 42rem;
-  padding: 2rem;
-  border: 1px solid rgb(16 32 51 / 12%);
-  border-radius: 1rem;
-  background: #ffffff;
+a {
+  color: inherit;
 }
 
-.foundation-status h1 {
-  margin-top: 0;
+::selection {
+  background: rgba(46, 208, 191, 0.34);
+  color: var(--charto-color-deep-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
 }

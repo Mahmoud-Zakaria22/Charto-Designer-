@@ -1,0 +1,484 @@
+.authPage {
+  background:
+    radial-gradient(
+      circle at 8% 8%,
+      rgba(46, 208, 191, 0.2),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at 92% 18%,
+      rgba(255, 203, 30, 0.2),
+      transparent 22rem
+    ),
+    linear-gradient(135deg, #f8f8f5, #eef4f5 60%, white);
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(22rem, 1fr) minmax(24rem, 30rem);
+  min-block-size: 100svh;
+  overflow: hidden;
+  padding: clamp(5.5rem, 10vh, 8rem) clamp(1.25rem, 7vw, 7rem)
+    clamp(3rem, 7vh, 5rem);
+  position: relative;
+}
+
+.authBrand {
+  border-radius: var(--charto-radius-md);
+  display: inline-flex;
+  inset: clamp(1.25rem, 4vw, 3rem) auto auto clamp(1.25rem, 7vw, 7rem);
+  position: absolute;
+  text-decoration: none;
+  z-index: 4;
+}
+
+.authStory {
+  align-content: center;
+  display: grid;
+  gap: 1.5rem;
+  min-inline-size: 0;
+  position: relative;
+}
+
+.storyCopy {
+  max-inline-size: 43rem;
+  position: relative;
+  z-index: 3;
+}
+
+.storyEyebrow {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(46, 208, 191, 0.3);
+  border-radius: var(--charto-radius-pill);
+  color: var(--charto-color-teal);
+  display: inline-flex;
+  font-size: 0.73rem;
+  font-weight: 900;
+  gap: 0.5rem;
+  letter-spacing: 0.055em;
+  padding: 0.6rem 0.9rem;
+  text-transform: uppercase;
+}
+
+.storyCopy h2 {
+  color: var(--charto-color-deep-navy);
+  font-family: var(--charto-font-display);
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+  letter-spacing: -0.065em;
+  line-height: 0.96;
+  margin: 1.3rem 0 0;
+  max-inline-size: 11ch;
+}
+
+.storyCopy p {
+  color: var(--charto-color-muted);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.7;
+  margin: 1.3rem 0 0;
+  max-inline-size: 35rem;
+}
+
+.authVisual {
+  block-size: 14rem;
+  inline-size: min(100%, 34rem);
+  margin-block-start: 0.5rem;
+  position: relative;
+}
+
+.authOrbit {
+  animation: authOrbit 20s linear infinite;
+  background: repeating-conic-gradient(
+    rgba(1, 75, 99, 0.13) 0 1deg,
+    transparent 1deg 18deg
+  );
+  block-size: 14rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1rem rgba(255, 255, 255, 0.18);
+  inline-size: 14rem;
+  inset: 0 auto auto 3rem;
+  position: absolute;
+}
+
+.authDonut {
+  animation: authBreathe 5s ease-in-out infinite;
+  background:
+    radial-gradient(circle, white 0 42%, transparent 43%),
+    conic-gradient(
+      var(--charto-color-aqua) 0 22%,
+      var(--charto-color-teal) 22% 48%,
+      var(--charto-color-coral) 48% 67%,
+      var(--charto-color-gold) 67% 84%,
+      var(--charto-color-deep-navy) 84%
+    );
+  block-size: 10rem;
+  border-radius: 50%;
+  box-shadow: var(--charto-shadow-lg);
+  inline-size: 10rem;
+  inset: 2rem auto auto 5rem;
+  position: absolute;
+}
+
+.authMetric {
+  animation: authFloat 4s ease-in-out infinite;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--charto-radius-md);
+  box-shadow: var(--charto-shadow-md);
+  display: grid;
+  inset: 2rem auto auto 15.5rem;
+  padding: 0.8rem 1rem;
+  position: absolute;
+}
+
+.authMetric span {
+  color: var(--charto-color-muted);
+  font-size: 0.67rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.authMetric strong {
+  color: var(--charto-color-deep-navy);
+  font-size: 1.5rem;
+  margin-block-start: 0.2rem;
+}
+
+.authBars {
+  align-items: end;
+  display: flex;
+  gap: 0.5rem;
+  inset: auto auto 1.5rem 16rem;
+  position: absolute;
+}
+
+.authBars span {
+  animation: authBars 1.8s ease-in-out infinite alternate;
+  background: linear-gradient(
+    180deg,
+    var(--charto-color-aqua),
+    var(--charto-color-teal)
+  );
+  block-size: 2.5rem;
+  border-radius: var(--charto-radius-pill) var(--charto-radius-pill) 0 0;
+  inline-size: 2rem;
+}
+
+.authBars span:nth-child(2) {
+  animation-delay: 160ms;
+  block-size: 4rem;
+}
+
+.authBars span:nth-child(3) {
+  animation-delay: 320ms;
+  background: linear-gradient(
+    var(--charto-color-gold),
+    var(--charto-color-orange)
+  );
+  block-size: 3.2rem;
+}
+
+.authBars span:nth-child(4) {
+  animation-delay: 480ms;
+  background: linear-gradient(
+    var(--charto-color-coral),
+    var(--charto-color-orange)
+  );
+  block-size: 5rem;
+}
+
+.securityNote {
+  align-items: center;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--charto-radius-lg);
+  box-shadow: var(--charto-shadow-sm);
+  display: flex;
+  gap: 0.8rem;
+  max-inline-size: 27rem;
+  padding: 0.9rem 1rem;
+}
+
+.securityNote > span {
+  align-items: center;
+  background: rgba(46, 208, 191, 0.15);
+  block-size: 2.4rem;
+  border-radius: 50%;
+  color: var(--charto-color-teal);
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  inline-size: 2.4rem;
+  justify-content: center;
+}
+
+.securityNote div {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.securityNote strong {
+  color: var(--charto-color-deep-navy);
+  font-size: 0.82rem;
+}
+
+.securityNote div span {
+  color: var(--charto-color-muted);
+  font-size: 0.73rem;
+}
+
+.authPanel {
+  align-self: center;
+  backdrop-filter: blur(22px);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  border-radius: var(--charto-radius-hero);
+  box-shadow:
+    0 30px 90px rgba(20, 40, 80, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  min-inline-size: 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  position: relative;
+  z-index: 3;
+}
+
+.authPanel::before {
+  background: var(--charto-gradient-highlight);
+  border-radius: var(--charto-radius-pill);
+  block-size: 0.3rem;
+  content: "";
+  inline-size: 5rem;
+  inset: 1.2rem auto auto 2.5rem;
+  position: absolute;
+}
+
+.panelHeading {
+  margin-block: 1rem 1.8rem;
+}
+
+.panelHeading > span {
+  color: var(--charto-color-teal);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.panelHeading h1 {
+  color: var(--charto-color-deep-navy);
+  font-family: var(--charto-font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 0.55rem 0 0;
+}
+
+.panelHeading p {
+  color: var(--charto-color-muted);
+  line-height: 1.55;
+  margin: 0.8rem 0 0;
+}
+
+.authForm {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.passwordField {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.passwordField > a {
+  color: var(--charto-color-teal);
+  font-size: 0.77rem;
+  font-weight: 850;
+  justify-self: end;
+  text-decoration: none;
+}
+
+.passwordField > a:hover,
+.backLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.submitButton {
+  inline-size: 100%;
+  min-block-size: 3.15rem;
+}
+
+.formError,
+.formSuccess {
+  border-radius: var(--charto-radius-md);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+}
+
+.formError {
+  background: rgba(204, 47, 103, 0.09);
+  border: 1px solid rgba(204, 47, 103, 0.18);
+  color: var(--charto-color-coral);
+}
+
+.formSuccess {
+  background: rgba(8, 127, 134, 0.09);
+  border: 1px solid rgba(8, 127, 134, 0.18);
+  color: var(--charto-color-teal);
+  margin-block-end: 1rem;
+}
+
+.formFootnote {
+  color: var(--charto-color-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  margin: 0;
+  text-align: center;
+}
+
+.backLink {
+  color: var(--charto-color-teal);
+  font-size: 0.82rem;
+  font-weight: 850;
+  justify-self: center;
+  text-decoration: none;
+}
+
+.authFooter {
+  color: var(--charto-color-muted);
+  font-size: 0.7rem;
+  inset: auto auto 1.2rem clamp(1.25rem, 7vw, 7rem);
+  margin: 0;
+  position: absolute;
+}
+
+.authLoading {
+  display: grid;
+  margin: auto;
+  min-block-size: 100svh;
+  padding: 2rem;
+  place-items: center;
+}
+
+.authLoading > * {
+  inline-size: min(32rem, 100%);
+}
+
+@keyframes authOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes authBreathe {
+  50% {
+    transform: scale(1.05) rotate(5deg);
+  }
+}
+
+@keyframes authFloat {
+  50% {
+    transform: translateY(-0.6rem);
+  }
+}
+
+@keyframes authBars {
+  to {
+    transform: scaleY(0.68);
+  }
+}
+
+@media (max-width: 980px) {
+  .authPage {
+    grid-template-columns: 1fr;
+    padding-block-start: 8rem;
+  }
+
+  .authStory {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.7fr);
+  }
+
+  .storyCopy h2 {
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+  }
+
+  .authVisual {
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1;
+    transform: scale(0.8);
+    transform-origin: center;
+  }
+
+  .securityNote {
+    grid-column: 1;
+  }
+
+  .authPanel {
+    inline-size: min(34rem, 100%);
+    justify-self: center;
+  }
+
+  .authFooter {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 680px) {
+  .authPage {
+    display: block;
+    min-block-size: 100svh;
+    overflow: visible;
+    padding: 7rem 1rem 4.5rem;
+  }
+
+  .authBrand {
+    inset-inline-start: 1.25rem;
+  }
+
+  .authStory {
+    display: block;
+    margin-block-end: 2rem;
+  }
+
+  .storyCopy h2 {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+
+  .authVisual,
+  .securityNote {
+    display: none;
+  }
+
+  .authPanel {
+    border-radius: var(--charto-radius-xl);
+    padding: 1.4rem;
+  }
+
+  .authPanel::before {
+    inset-inline-start: 1.4rem;
+  }
+
+  .authFooter {
+    margin-block-start: 2rem;
+    position: static;
+    text-align: center;
+    transform: none;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .authOrbit,
+  .authDonut,
+  .authMetric,
+  .authBars span {
+    animation: none;
+  }
+}
