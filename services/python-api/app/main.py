@@ -6,6 +6,7 @@ from app.api.routes.health import router as health_router
 from app.api.routes.insights import router as insights_router
 from app.api.routes.templates import router as templates_router
 from app.api.routes.uploads import router as uploads_router
+from app.api.routes.workspace_state import router as workspace_state_router
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -22,3 +23,4 @@ app.include_router(datasets_router)
 app.include_router(templates_router)
 app.include_router(exports_router)
 app.include_router(insights_router)
+app.include_router(workspace_state_router)

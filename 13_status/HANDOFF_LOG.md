@@ -637,3 +637,20 @@ Contract approval: APPROVED. Phase 20 may persist provider selections, consent r
 Known unfinished work: Full application-state autosave/recovery, activity history, project-state duplication, and failed-autosave UX remain Phase 20. Phase 21 production-readiness work remains unstarted.
 Recommended next action: Under the user’s explicit sequential authorization, create the Phase 19 checkpoint, then execute only Phase 20 — Full Workspace Persistence.
 Git checkpoint: Commit message `feat: add optional insight providers`; tag `checkpoint/optional-insight-providers-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 20 — Full Workspace Persistence
+Task: TASK-117
+Agent: Workspace agent / orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: Workspace-persistence backend/API/models/tests, ordered migration `20260726_0009`, workspace persistence/resume web paths, workspace documentation/task/status/handoff, and migration-head assertions.
+Changed files: Added a complete typed workspace-state envelope, optimistic/idempotent repository, trusted save/resume/duplicate/activity API, current state/checkpoint/activity models and migration, autosave/checkpoint/failure-retry client status, protected Next.js proxy, resume-location lookup, state-aware project duplication, backend/API/live PostgreSQL/UI tests, documentation, and canonical status records.
+Completed behavior: The recovery envelope records the exact Brand Pack, upload, normalized dataset, cleansing run, chart, dashboard, presentation, insight preference, and export identities plus route, panel, zoom, and selected element. Autosave is debounced, idempotent by mutation ID, and conflict-safe by expected revision. Explicit checkpoints append immutable labelled snapshots. Resume after authentication redirects only within the authorized project. Duplication transactionally copies an existing full state envelope. Activity records autosave, checkpoint, duplicate, and resume. Failed saves remain visible and retry the exact mutation.
+Validation results: PASS — PostgreSQL healthy; Alembic `20260726_0009 (head)` with no drift; live autosave/checkpoint/resume/duplicate/authorization/immutability journey passed; 37 web suites / 81 tests; 80 complete Python tests; existing workspace/Brand/chart/presentation live integration suites; Ruff format/lint; strict mypy; all package lint/typecheck/build tasks; optimized Next.js production build; valid 22-task plan; whitespace and protected-reference checks passed. Existing Starlette/httpx and sandbox pytest-cache warnings remain non-failing.
+Contract approval: APPROVED. Phase 21 may secure, measure, test, back up, restore, retain, and delete these records. It must not change the persisted state meaning or start deployment.
+Known unfinished work: Production security controls, performance budgets, accessibility/browser quality evidence, backup/restore rehearsal, retention/deletion controls, and release-readiness review remain Phase 21.
+Recommended next action: Under the user’s explicit sequential authorization, create the Phase 20 checkpoint, then execute only Phase 21 — Security, Performance and Quality.
+Git checkpoint: Commit message `feat: persist full workspace state`; tag `checkpoint/full-workspace-persistence-complete`.

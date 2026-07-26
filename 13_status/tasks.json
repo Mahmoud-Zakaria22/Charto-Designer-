@@ -160,6 +160,14 @@
     "notes": "Optional remote/local insight providers, encrypted credentials, consent, retries, numerical validation, and deterministic fallback passed."
   },
   {
+    "id": "TASK-117",
+    "title": "Full Workspace Persistence",
+    "owner": "Workspace agent / orchestrator",
+    "status": "DONE",
+    "updated": "2026-07-26T20:45:29+00:00",
+    "notes": "Exact versioned workspace autosave, checkpoints, resume routing, state-aware duplication, activity history, and failure retry passed."
+  },
+  {
     "id": "TASK-120",
     "title": "Production Readiness",
     "owner": "QA/orchestrator",

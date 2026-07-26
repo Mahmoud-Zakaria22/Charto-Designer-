@@ -25,6 +25,12 @@ export default async function ProjectResumePage({
   const repository = new PostgresWorkspaceRepository(getDatabaseClient());
   const project = await repository.openProject(identity, parsedId.data);
   if (!project) notFound();
+  const resumeLocation = await repository.getResumeLocation(
+    identity,
+    parsedId.data,
+  );
+  if (resumeLocation && resumeLocation !== `/projects/${parsedId.data}`)
+    redirect(resumeLocation);
 
   return (
     <main className={styles.projectPage}>

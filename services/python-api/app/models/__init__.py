@@ -20,6 +20,11 @@ from app.models.workspace import (
     Workspace,
     WorkspaceMembership,
 )
+from app.models.workspace_state import (
+    ProjectActivityEvent,
+    ProjectWorkspaceState,
+    WorkspaceStateCheckpoint,
+)
 
 __all__ = [
     "AppUser",
@@ -38,7 +43,9 @@ __all__ = [
     "ExportAsset",
     "ExportJob",
     "Project",
+    "ProjectActivityEvent",
     "ProjectFolder",
+    "ProjectWorkspaceState",
     "Presentation",
     "PresentationVersion",
     "Template",
@@ -49,4 +56,5 @@ __all__ = [
     "TemplateVersion",
     "Workspace",
     "WorkspaceMembership",
+    "WorkspaceStateCheckpoint",
 ]

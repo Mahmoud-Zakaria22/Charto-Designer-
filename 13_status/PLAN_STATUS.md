@@ -4,12 +4,12 @@
 
 ## Overall
 
-- Total tasks: 21
+- Total tasks: 22
 - Not started: 1
 - In progress: 0
 - Blocked: 0
 - In review: 0
-- Done: 20
+- Done: 21
 
 ## Tasks
 
@@ -35,11 +35,12 @@
 | TASK-100 | Export Engine | Export agent | DONE | 2026-07-26T19:09:27+00:00 | PNG/SVG/PDF, editable/fallback PPTX, self-contained HTML/dashboard, async jobs/history/retry, golden and live gates passed. |
 | TASK-110 | Deterministic Insight Engine | Insights agent | DONE | 2026-07-26T20:03:23+00:00 | Pure offline deterministic insight engine, numerical evidence, edit/hide presentation surface, and full validation passed. |
 | TASK-115 | Optional Insight Providers | Insights/AI agent | DONE | 2026-07-26T20:34:34+00:00 | Optional remote/local insight providers, encrypted credentials, consent, retries, numerical validation, and deterministic fallback passed. |
+| TASK-117 | Full Workspace Persistence | Workspace agent / orchestrator | DONE | 2026-07-26T20:45:29+00:00 | Exact versioned workspace autosave, checkpoints, resume routing, state-aware duplication, activity history, and failure retry passed. |
 | TASK-120 | Production Readiness | QA/orchestrator | NOT_STARTED | - | - |
 
 ## Current checkpoint
 
-- Last completed task: TASK-115
+- Last completed task: TASK-117
 - Active task: TASK-120
 - Exact next action: Start TASK-120
 - Resume prompt: Read AGENTS.md, the active task file, this status file, and the latest handoff; inspect Git before editing.

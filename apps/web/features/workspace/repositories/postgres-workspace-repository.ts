@@ -245,22 +245,48 @@ export class PostgresWorkspaceRepository {
     identity: WorkspaceIdentity,
     projectId: string,
   ): Promise<string | null> {
-    const [project] = await this.sql<{ id: string }[]>`
-      INSERT INTO projects (workspace_id, folder_id, name, description)
-      SELECT
-        p.workspace_id,
-        p.folder_id,
-        CONCAT(p.name, ' — Copy'),
-        p.description
-      FROM projects p
-      JOIN workspace_memberships m
-        ON m.workspace_id = p.workspace_id
-        AND m.user_id = ${identity.userId}::uuid
-        AND m.role IN ('owner', 'editor')
-      WHERE p.id = ${projectId}::uuid
-      RETURNING id
-    `;
-    return project?.id ?? null;
+    return this.sql.begin(async (transaction) => {
+      const [project] = await transaction<{ id: string }[]>`
+        INSERT INTO projects (workspace_id, folder_id, name, description)
+        SELECT
+          p.workspace_id,
+          p.folder_id,
+          CONCAT(p.name, ' — Copy'),
+          p.description
+        FROM projects p
+        JOIN workspace_memberships m
+          ON m.workspace_id = p.workspace_id
+          AND m.user_id = ${identity.userId}::uuid
+          AND m.role IN ('owner', 'editor')
+        WHERE p.id = ${projectId}::uuid
+        RETURNING id
+      `;
+      if (!project) return null;
+
+      const copied = await transaction`
+        INSERT INTO project_workspace_states (
+          project_id, revision, state_json, last_mutation_id, updated_by
+        )
+        SELECT
+          ${project.id}::uuid, 1, state_json, gen_random_uuid(),
+          ${identity.userId}::uuid
+        FROM project_workspace_states
+        WHERE project_id = ${projectId}::uuid
+        RETURNING project_id
+      `;
+      if (copied.length) {
+        await transaction`
+          INSERT INTO project_activity_events (
+            project_id, action, actor_id, revision, metadata_json
+          )
+          VALUES (
+            ${project.id}::uuid, 'duplicate', ${identity.userId}::uuid, 1,
+            jsonb_build_object('sourceProjectId', ${projectId})
+          )
+        `;
+      }
+      return project.id;
+    });
   }
 
   async setProjectStatus(
@@ -311,5 +337,23 @@ export class PostgresWorkspaceRepository {
         ) AS folder_name
     `;
     return row ? mapProject(row) : null;
+  }
+
+  async getResumeLocation(
+    identity: WorkspaceIdentity,
+    projectId: string,
+  ): Promise<string | null> {
+    const [row] = await this.sql<{ route: string | null }[]>`
+      SELECT s.state_json->'location'->>'route' AS route
+      FROM project_workspace_states s
+      JOIN projects p ON p.id = s.project_id
+      JOIN workspace_memberships m
+        ON m.workspace_id = p.workspace_id
+        AND m.user_id = ${identity.userId}::uuid
+      WHERE s.project_id = ${projectId}::uuid
+        AND p.status = 'active'
+    `;
+    const route = row?.route;
+    return route?.startsWith(`/projects/${projectId}`) ? route : null;
   }
 }
