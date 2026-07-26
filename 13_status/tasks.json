@@ -172,7 +172,7 @@
     "title": "Production Readiness",
     "owner": "QA/orchestrator",
     "status": "DONE",
-    "updated": "2026-07-26T23:32:47+00:00",
-    "notes": "Production readiness remains complete: security, governance, performance, accessibility/browser, backup/restore, and build gates pass; follow-up now isolates React/Turbopack unsafe-eval and websocket allowances to development only, preserves strict production CSP, and adds a validated branded favicon."
+    "updated": "2026-07-26T23:43:51+00:00",
+    "notes": "Production readiness remains complete. Post-release-readiness portability tooling now documents every repository area and provides a verified Windows launcher for one-click setup/start, safe source packaging, PostgreSQL backup, and database stop operations; a transfer test produced a 12.9 MB source ZIP while excluding generated caches, dependencies, secrets, uploads, and Git history."
   }
 ]

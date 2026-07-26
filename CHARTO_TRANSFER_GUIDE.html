@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Charto Designer — Folder, Transfer and Run Guide</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --aqua: #2ed0bf;
+        --coral: #cc2f67;
+        --deep: #014b63;
+        --gold: #ffcb1e;
+        --ink: #16313d;
+        --muted: #65738a;
+        --orange: #ff8707;
+        --page: #f3f8fa;
+        --soft: #e7f6f7;
+        --surface: #ffffff;
+        --teal: #087f86;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background:
+          radial-gradient(
+            circle at 8% 2%,
+            rgb(46 208 191 / 22%),
+            transparent 28rem
+          ),
+          radial-gradient(
+            circle at 94% 12%,
+            rgb(255 203 30 / 20%),
+            transparent 24rem
+          ),
+          var(--page);
+        color: var(--ink);
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        line-height: 1.55;
+        margin: 0;
+      }
+
+      header,
+      main,
+      footer {
+        margin: auto;
+        max-width: 1180px;
+        padding-inline: clamp(18px, 5vw, 64px);
+      }
+
+      header {
+        padding-block: clamp(48px, 9vw, 110px) 44px;
+      }
+
+      .brand {
+        align-items: center;
+        color: var(--deep);
+        display: flex;
+        font-weight: 950;
+        gap: 12px;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-mark {
+        background: conic-gradient(
+          var(--aqua) 0 38%,
+          transparent 38% 50%,
+          var(--deep) 50% 88%,
+          transparent 88%
+        );
+        border-radius: 50%;
+        height: 42px;
+        position: relative;
+        width: 42px;
+      }
+
+      .brand-mark::before {
+        background: var(--surface);
+        border-radius: 50%;
+        content: "";
+        inset: 10px;
+        position: absolute;
+      }
+
+      .brand-mark::after {
+        background: var(--gold);
+        border-radius: 50%;
+        box-shadow: 25px 24px 0 2px var(--aqua);
+        content: "";
+        height: 9px;
+        left: 28px;
+        position: absolute;
+        top: 1px;
+        width: 9px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--deep);
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+      }
+
+      h1 {
+        font-size: clamp(42px, 7vw, 78px);
+        margin: 32px 0 20px;
+        max-width: 850px;
+      }
+
+      h1 span {
+        background: linear-gradient(
+          90deg,
+          var(--coral),
+          var(--orange),
+          var(--gold)
+        );
+        background-clip: text;
+        color: transparent;
+      }
+
+      h2 {
+        font-size: clamp(28px, 4vw, 44px);
+        margin: 0 0 18px;
+      }
+
+      h3 {
+        font-size: 20px;
+        margin-top: 0;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 780px;
+      }
+
+      .hero-grid,
+      .cards {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stat,
+      .card,
+      section {
+        background: rgb(255 255 255 / 88%);
+        border: 1px solid rgb(255 255 255 / 94%);
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgb(20 40 80 / 9%);
+      }
+
+      .stat {
+        padding: 22px;
+      }
+
+      .stat strong {
+        color: var(--coral);
+        display: block;
+        font-size: 28px;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      section {
+        margin-bottom: 26px;
+        overflow: hidden;
+        padding: clamp(24px, 5vw, 48px);
+      }
+
+      .answer {
+        background:
+          radial-gradient(
+            circle at 100% 0%,
+            rgb(46 208 191 / 28%),
+            transparent 42%
+          ),
+          var(--deep);
+        color: white;
+      }
+
+      .answer h2,
+      .answer h3 {
+        color: white;
+      }
+
+      .answer p,
+      .answer li {
+        color: rgb(255 255 255 / 82%);
+      }
+
+      .answer code {
+        background: rgb(255 255 255 / 12%);
+        color: white;
+      }
+
+      .steps {
+        counter-reset: step;
+        display: grid;
+        gap: 14px;
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+      }
+
+      .steps li {
+        align-items: start;
+        counter-increment: step;
+        display: grid;
+        gap: 14px;
+        grid-template-columns: 38px minmax(0, 1fr);
+      }
+
+      .steps li::before {
+        align-items: center;
+        background: var(--aqua);
+        border-radius: 50%;
+        color: var(--deep);
+        content: counter(step);
+        display: flex;
+        font-weight: 950;
+        height: 38px;
+        justify-content: center;
+        width: 38px;
+      }
+
+      code {
+        background: var(--soft);
+        border-radius: 6px;
+        color: var(--deep);
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.9em;
+        padding: 2px 6px;
+      }
+
+      .callout {
+        background: rgb(255 203 30 / 16%);
+        border: 1px solid rgb(255 203 30 / 45%);
+        border-radius: 14px;
+        margin-block: 18px;
+        padding: 16px 18px;
+      }
+
+      .warning {
+        background: rgb(204 47 103 / 9%);
+        border-color: rgb(204 47 103 / 28%);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        border-collapse: collapse;
+        min-width: 820px;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #dbe6eb;
+        padding: 13px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--deep);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      td:first-child {
+        color: var(--deep);
+        font-family: Consolas, "Courier New", monospace;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .yes,
+      .no,
+      .optional {
+        border-radius: 999px;
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 900;
+        padding: 4px 9px;
+        text-transform: uppercase;
+      }
+
+      .yes {
+        background: rgb(46 208 191 / 18%);
+        color: #056c66;
+      }
+
+      .no {
+        background: rgb(204 47 103 / 12%);
+        color: var(--coral);
+      }
+
+      .optional {
+        background: rgb(255 203 30 / 22%);
+        color: #735900;
+      }
+
+      pre {
+        background: #0d2733;
+        border-radius: 14px;
+        color: #dffcf8;
+        overflow-x: auto;
+        padding: 18px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .card strong {
+        color: var(--deep);
+      }
+
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+        padding-block: 24px 56px;
+        text-align: center;
+      }
+
+      @media (max-width: 800px) {
+        .hero-grid,
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        section,
+        .card,
+        .stat {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Charto Designer</span>
+      </div>
+      <h1>Folder, transfer and <span>easy-run guide.</span></h1>
+      <p class="lead">
+        This page explains what every repository folder contains, what must move
+        to another computer, what should stay behind, and how to run the
+        application by double-clicking one Windows batch file.
+      </p>
+      <div class="hero-grid">
+        <div class="stat">
+          <strong>≈ 5.1 GB</strong><span>.turbo cache alone</span>
+        </div>
+        <div class="stat">
+          <strong>≈ 1.9 GB</strong><span>other generated dependencies</span>
+        </div>
+        <div class="stat">
+          <strong>1 ZIP</strong><span>recommended transfer file</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="answer">
+        <h2>Which file should I take to the other PC?</h2>
+        <p>
+          Double-click <code>RUN_CHARTO.bat</code>, choose
+          <strong>[2] Create the small portable source ZIP</strong>, then copy
+          this single generated file:
+        </p>
+        <h3>Charto_Designer_Portable_Source.zip</h3>
+        <p>
+          The ZIP is created in the folder immediately above the project. It
+          includes the source code, plans, documentation, references,
+          migrations, lockfile, and both helper files. It excludes several
+          gigabytes of generated content that the new PC can rebuild.
+        </p>
+        <div class="callout">
+          The source ZIP does <strong>not</strong> contain the PostgreSQL Docker
+          data. If you need your current projects and records, first choose
+          <strong>[3] Back up the local PostgreSQL data</strong> and copy
+          <code>Charto_Designer_Database_Backup.sql</code> too.
+        </div>
+      </section>
+
+      <section>
+        <h2>Fast transfer checklist</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              On the current PC, close active Charto command windows and
+              double-click
+              <code>RUN_CHARTO.bat</code>.
+            </div>
+          </li>
+          <li>
+            <div>
+              Choose option <strong>2</strong>. If existing database records
+              matter, also choose option <strong>3</strong>.
+            </div>
+          </li>
+          <li>
+            <div>
+              Copy <code>Charto_Designer_Portable_Source.zip</code> to the new
+              PC and extract it into a normal writable folder.
+            </div>
+          </li>
+          <li>
+            <div>
+              Install Node.js 24+, Python 3.13, Docker Desktop, and Git. Start
+              Docker Desktop.
+            </div>
+          </li>
+          <li>
+            <div>
+              Double-click <code>RUN_CHARTO.bat</code> in the extracted project
+              and choose option <strong>1</strong>. First setup downloads
+              dependencies and can take several minutes.
+            </div>
+          </li>
+          <li>
+            <div>
+              The launcher opens the frontend at
+              <code>http://localhost:3000</code> and API documentation at
+              <code>http://localhost:8000/docs</code>.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>What each folder contains</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Folder</th>
+                <th>Contents and purpose</th>
+                <th>Transfer?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>00_reference</td>
+                <td>
+                  Protected inspiration HTML and customer journey image.
+                  Read-only design and behavior source.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>01_product</td>
+                <td>
+                  Product requirements, scope, users, workflows, and acceptance
+                  direction.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>02_architecture</td>
+                <td>
+                  System architecture, repository structure, contracts, and
+                  technical boundaries.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>03_frontend</td>
+                <td>
+                  Frontend planning and experience specifications. Production
+                  React code is under <code>apps/web</code>.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>04_backend</td>
+                <td>
+                  Backend planning and API specifications. Production Python
+                  code is under <code>services/python-api</code>.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>05_data_setup</td>
+                <td>
+                  Upload, workbook inspection, column mapping, cleansing, and
+                  dataset-version plans.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>06_chart_engine</td>
+                <td>
+                  Chart specification, recommendation, rendering, editing, and
+                  chart migration plans.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>07_templates_export</td>
+                <td>
+                  Template import, slide canvas, PNG/PPTX/HTML/PDF, and export
+                  behavior plans.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>08_insights_ai</td>
+                <td>
+                  Deterministic insights and optional remote/local LLM provider
+                  planning.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>09_workspace_persistence</td>
+                <td>
+                  Autosave, checkpoints, project state, resume, duplication, and
+                  activity planning.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>10_security_quality</td>
+                <td>
+                  Security, governance, performance, accessibility, testing, and
+                  release requirements.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>11_deployment</td>
+                <td>
+                  Future staging and production deployment planning. Deployment
+                  itself has not started.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>12_agent_tasks</td>
+                <td>
+                  Task definitions and ownership boundaries used by Codex
+                  agents.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>13_status</td>
+                <td>
+                  Canonical plan status, task data, and append-only handoff
+                  history.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>14_prompts</td>
+                <td>
+                  Reusable prompts for continuing work with another AI/Codex
+                  account.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>apps</td>
+                <td>
+                  The Next.js web application, pages, components, tests, public
+                  templates, and browser tests.
+                </td>
+                <td><span class="yes">Yes, exclude .next</span></td>
+              </tr>
+              <tr>
+                <td>packages</td>
+                <td>
+                  Shared TypeScript contracts, design system, chart core, editor
+                  state, templates, and fixtures.
+                </td>
+                <td><span class="yes">Yes, exclude dist</span></td>
+              </tr>
+              <tr>
+                <td>services</td>
+                <td>
+                  FastAPI application, data processing, exports, insights,
+                  models, and backend tests.
+                </td>
+                <td><span class="yes">Yes, exclude caches</span></td>
+              </tr>
+              <tr>
+                <td>database</td>
+                <td>
+                  Alembic configuration and ordered PostgreSQL migrations.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>docs</td>
+                <td>
+                  Implementation, validation, security, export, persistence, and
+                  release documentation.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>scripts</td>
+                <td>
+                  Plan updater, plan validator, performance checks, and
+                  backup/restore validation helpers.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>tests</td>
+                <td>Repository-level fixtures and validation support.</td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>storage</td>
+                <td>
+                  Local runtime assets such as imported template data or
+                  uploads. Uploads may contain private user data.
+                </td>
+                <td><span class="optional">Review manually</span></td>
+              </tr>
+              <tr>
+                <td>.github</td>
+                <td>
+                  Continuous integration and repository workflow configuration.
+                </td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>.git</td>
+                <td>
+                  Git history, branches, tags, and local repository metadata.
+                  About 14 MB here.
+                </td>
+                <td><span class="optional">Optional</span></td>
+              </tr>
+              <tr>
+                <td>.turbo</td>
+                <td>
+                  Turborepo build cache. It is currently the largest folder at
+                  roughly 5.1 GB.
+                </td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>.venv</td>
+                <td>
+                  PC-specific Python virtual environment, currently roughly 551
+                  MB.
+                </td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>.pnpm-store</td>
+                <td>
+                  Download/cache store for JavaScript dependencies, roughly 548
+                  MB.
+                </td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>node_modules</td>
+                <td>
+                  Installed JavaScript dependencies and links, roughly 538 MB.
+                </td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>.local</td>
+                <td>Local helper binaries and old runtime logs.</td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>cache folders</td>
+                <td>
+                  <code>.mypy_cache</code>, <code>.ruff_cache</code>,
+                  <code>.pytest_cache</code>, <code>__pycache__</code>,
+                  coverage, and TypeScript build info.
+                </td>
+                <td><span class="no">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Important root files</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Build and dependencies</h3>
+            <p>
+              <code>package.json</code>, <code>pnpm-lock.yaml</code>,
+              <code>pnpm-workspace.yaml</code>, <code>turbo.json</code>, and
+              <code>tsconfig.base.json</code> reproduce the JavaScript
+              workspace.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Database and environment</h3>
+            <p>
+              <code>docker-compose.yml</code> starts PostgreSQL.
+              <code>.env.example</code> is the safe template for a new local
+              <code>.env</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Project continuity</h3>
+            <p>
+              <code>AGENTS.md</code>, <code>PLANS.md</code>,
+              <code>README.md</code>, and <code>13_status</code> tell another
+              developer or AI exactly where the project stopped.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What the batch launcher does</h2>
+        <p>
+          <code>RUN_CHARTO.bat</code> is designed for Windows. Option 1 performs
+          these actions automatically:
+        </p>
+        <ul>
+          <li>
+            Checks for Node.js 24+, Corepack, Python 3.13, and running Docker
+            Desktop.
+          </li>
+          <li>
+            Creates <code>.env</code> from <code>.env.example</code> when
+            missing.
+          </li>
+          <li>
+            Installs pnpm packages only when <code>node_modules</code> is
+            missing.
+          </li>
+          <li>
+            Creates and installs the Python virtual environment only when
+            missing.
+          </li>
+          <li>
+            Builds shared packages when their generated output is missing.
+          </li>
+          <li>Starts PostgreSQL and waits for its health check.</li>
+          <li>Applies every Alembic migration.</li>
+          <li>Starts frontend and backend in two visible command windows.</li>
+          <li>Opens the application and API documentation in your browser.</li>
+        </ul>
+        <div class="callout warning">
+          Keep the two Charto command windows open while using the application.
+          Closing those windows stops the frontend/backend. PostgreSQL remains
+          in Docker until you choose launcher option 4.
+        </div>
+      </section>
+
+      <section>
+        <h2>Secrets, authentication, and current data</h2>
+        <ul>
+          <li>
+            The portable ZIP deliberately excludes <code>.env</code>. Never send
+            a real environment file through an insecure channel.
+          </li>
+          <li>
+            The launcher creates a new local <code>.env</code>. Replace the
+            Supabase placeholder values with your real project URL and
+            publishable key if you want real login/authentication on the other
+            PC.
+          </li>
+          <li>
+            Docker's PostgreSQL named volume is outside the repository folder.
+            It is not transferred by copying the project.
+          </li>
+          <li>
+            Launcher option 3 exports current PostgreSQL records to
+            <code>Charto_Designer_Database_Backup.sql</code>. Treat it as
+            private because it may contain project and user information.
+          </li>
+          <li>
+            The portable ZIP excludes <code>storage/uploads</code> because
+            uploads may be large and private. Review and transfer required
+            runtime assets separately.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Manual commands if the launcher is unavailable</h2>
+        <p>Run these from the extracted repository root in Command Prompt:</p>
+        <pre>
+copy .env.example .env
+corepack pnpm install --frozen-lockfile
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -e "./services/python-api[dev]"
+docker compose up -d --wait
+.venv\Scripts\python.exe -m alembic -c database\alembic.ini upgrade head
+
+REM Window 1
+.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir services/python-api --reload --host 127.0.0.1 --port 8000
+
+REM Window 2
+corepack pnpm dev:web</pre>
+      </section>
+    </main>
+
+    <footer>
+      Charto Designer local transfer guide · Generated 27 July 2026 · Protected
+      reference files remain read-only.
+    </footer>
+  </body>
+</html>

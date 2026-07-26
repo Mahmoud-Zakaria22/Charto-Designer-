@@ -36,7 +36,7 @@
 | TASK-110 | Deterministic Insight Engine | Insights agent | DONE | 2026-07-26T20:03:23+00:00 | Pure offline deterministic insight engine, numerical evidence, edit/hide presentation surface, and full validation passed. |
 | TASK-115 | Optional Insight Providers | Insights/AI agent | DONE | 2026-07-26T20:34:34+00:00 | Optional remote/local insight providers, encrypted credentials, consent, retries, numerical validation, and deterministic fallback passed. |
 | TASK-117 | Full Workspace Persistence | Workspace agent / orchestrator | DONE | 2026-07-26T20:45:29+00:00 | Exact versioned workspace autosave, checkpoints, resume routing, state-aware duplication, activity history, and failure retry passed. |
-| TASK-120 | Production Readiness | QA/orchestrator | DONE | 2026-07-26T23:32:47+00:00 | Production readiness remains complete: security, governance, performance, accessibility/browser, backup/restore, and build gates pass; follow-up now isolates React/Turbopack unsafe-eval and websocket allowances to development only, preserves strict production CSP, and adds a validated branded favicon. |
+| TASK-120 | Production Readiness | QA/orchestrator | DONE | 2026-07-26T23:43:51+00:00 | Production readiness remains complete. Post-release-readiness portability tooling now documents every repository area and provides a verified Windows launcher for one-click setup/start, safe source packaging, PostgreSQL backup, and database stop operations; a transfer test produced a 12.9 MB source ZIP while excluding generated caches, dependencies, secrets, uploads, and Git history. |
 
 ## Current checkpoint
 

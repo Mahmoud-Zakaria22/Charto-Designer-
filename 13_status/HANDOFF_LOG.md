@@ -713,3 +713,22 @@ Known risks: Developers must restart an already-running `next dev` process after
 Known unfinished work: None within this startup correction. Phase 22 deployment remains separately authorized and was not started.
 Recommended next action: Stop any old frontend process, run `corepack pnpm dev:web`, open the reported localhost URL, and hard-refresh once. The Next.js issue badge should be absent.
 Git checkpoint: Commit message `fix: separate development CSP and add app icon`; tag `checkpoint/local-startup-errors-fixed`.
+
+---
+
+Date: 2026-07-27
+Phase: Post-Phase 21 local portability and startup tooling
+Task: TASK-120 follow-up
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: Root transfer/run documentation and Windows launcher; canonical task/status/handoff records. Protected references and product feature code were read-only.
+Changed files: Added `CHARTO_TRANSFER_GUIDE.html`; added `RUN_CHARTO.bat`; refreshed TASK-120 status notes; appended this handoff.
+Completed behavior: The self-contained branded HTML guide explains the purpose and transfer status of every repository folder and important root file, identifies generated content responsible for the multi-gigabyte working copy, and gives exact new-PC prerequisites and startup instructions. The Windows launcher offers setup/start, safe portable-source ZIP creation, PostgreSQL backup, PostgreSQL stop, and guide access. Setup checks Node.js 24+, Corepack, Python 3.13, running Docker Desktop, dependencies, shared-package builds, PostgreSQL health, and migrations before opening the frontend and API docs. Packaging builds its manifest from tracked and non-ignored source files, so it excludes generated dependencies/caches, build outputs, uploads, `.env` secrets, and Git history without traversing protected cache directories.
+Validation commands: `cmd /c "set CHARTO_NO_OPEN=1&& RUN_CHARTO.bat package .local\Charto_Designer_Portable_Test.zip"`; archive entry and exclusion assertions with `tar.exe -tf`; `cmd /c "RUN_CHARTO.bat exit"`; headless Chrome render of `CHARTO_TRANSFER_GUIDE.html`; Prettier check; `python scripts/validate_plan.py`; `git diff --check`; protected-reference diff review.
+Validation results: PASS — the launcher produced a 12,905,888-byte portable ZIP containing 531 source files, including both application manifests, Docker configuration, guide, and launcher. Assertions confirmed no `node_modules`, `.next`, `.turbo`, `.venv`, `.pnpm-store`, `.git`, `.env`, `dist`, Python caches, pytest caches, or uploaded runtime data. Command-line exit passed; the guide rendered cleanly at 1440 px in installed Chrome. Temporary validation ZIP and screenshot were removed.
+Contract approval: APPROVED. This follow-up adds local documentation and operational convenience only; it changes no product behavior, data contract, authentication logic, database migration, or protected reference.
+Known risks: First-time startup still requires internet access to download dependencies plus locally installed Node.js 24+, Python 3.13, Git, and running Docker Desktop. The source ZIP intentionally excludes secrets, uploads, and Docker volume contents. A database backup may contain private user/project information and must be transferred securely.
+Known unfinished work: None within portability/startup tooling. Phase 22 deployment remains separately authorized and was not started.
+Recommended next action: Double-click `RUN_CHARTO.bat`, choose option 2, and copy the generated `Charto_Designer_Portable_Source.zip` to the other PC. If existing database records are required, also choose option 3 and securely copy `Charto_Designer_Database_Backup.sql`. On the destination, extract the ZIP, install the documented prerequisites, start Docker Desktop, and choose launcher option 1.
+Git checkpoint: Commit message `docs: add portable transfer guide and launcher`; tag `checkpoint/portable-transfer-launcher`.
