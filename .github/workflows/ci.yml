@@ -74,3 +74,6 @@ jobs:
 
       - name: Validate foundation
         run: pnpm check
+
+      - name: Validate release performance budgets
+        run: python scripts/validate_performance.py

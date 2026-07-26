@@ -27,7 +27,7 @@ def test_exact_state_autosave_checkpoint_resume_duplicate_and_authorization() ->
         pytest.skip("PostgreSQL is unavailable")
     with connection:
         revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
-    assert revision == "20260726_0009"
+    assert revision == "20260726_0010"
 
     owner_id, outsider_id = uuid.uuid4(), uuid.uuid4()
     workspace_id = uuid.uuid4()

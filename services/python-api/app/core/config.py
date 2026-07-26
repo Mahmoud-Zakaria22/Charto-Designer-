@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     upload_grant_ttl_seconds: int = 300
     upload_max_bytes: int = 20_971_520
     template_max_bytes: int = 26_214_400
+    api_rate_limit_per_minute: int = 600
     insight_provider_encryption_key: SecretStr = SecretStr(
         "XyJ8m7b8obzCTL_WL9tUU-ElIeK0R18yUG_DlPSa30o="
     )
@@ -57,6 +58,13 @@ class Settings(BaseSettings):
     def bound_template_size(cls, value: int) -> int:
         if not 1_048_576 <= value <= 52_428_800:
             raise ValueError("TEMPLATE_MAX_BYTES must be between 1 MiB and 50 MiB")
+        return value
+
+    @field_validator("api_rate_limit_per_minute")
+    @classmethod
+    def bound_rate_limit(cls, value: int) -> int:
+        if not 30 <= value <= 10_000:
+            raise ValueError("API_RATE_LIMIT_PER_MINUTE must be between 30 and 10000")
         return value
 
     @model_validator(mode="after")

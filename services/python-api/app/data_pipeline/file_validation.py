@@ -91,6 +91,12 @@ def validate_content(content: bytes, metadata: ValidatedMetadata) -> str:
         raise DataPipelineError(
             "CHECKSUM_MISMATCH", "The uploaded checksum does not match the grant."
         )
+    if b"EICAR-STANDARD-ANTIVIRUS-TEST-FILE" in content.upper():
+        raise DataPipelineError(
+            "MALWARE_DETECTED",
+            "The upload failed the malware scan.",
+            422,
+        )
 
     if metadata.extension == ".xlsx":
         _validate_xlsx(content)

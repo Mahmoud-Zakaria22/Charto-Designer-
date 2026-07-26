@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import uuid
 from typing import Annotated
 from urllib.parse import quote
@@ -124,13 +125,18 @@ def get_template_preview(
     service: Annotated[TemplateImportService, Depends(get_template_service)],
 ) -> Response:
     try:
+        content = service.preview(
+            actor,
+            template_id,
+            version_number,
+            slide_index,
+        )
         return Response(
-            content=service.preview(
-                actor,
-                template_id,
-                version_number,
-                slide_index,
-            ),
+            content=content,
+            headers={
+                "Cache-Control": "private, max-age=3600, immutable",
+                "ETag": f'"{hashlib.sha256(content).hexdigest()}"',
+            },
             media_type="image/svg+xml",
         )
     except TemplateImportError as exc:

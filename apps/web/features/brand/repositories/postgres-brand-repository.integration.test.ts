@@ -52,7 +52,7 @@ beforeAll(async () => {
   const [migration] = await sql<{ version_num: string }[]>`
     SELECT version_num FROM alembic_version
   `;
-  expect(migration?.version_num).toBe("20260726_0009");
+  expect(migration?.version_num).toBe("20260726_0010");
 });
 
 afterAll(async () => {

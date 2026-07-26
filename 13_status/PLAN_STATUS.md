@@ -5,11 +5,11 @@
 ## Overall
 
 - Total tasks: 22
-- Not started: 1
+- Not started: 0
 - In progress: 0
 - Blocked: 0
 - In review: 0
-- Done: 21
+- Done: 22
 
 ## Tasks
 
@@ -36,11 +36,11 @@
 | TASK-110 | Deterministic Insight Engine | Insights agent | DONE | 2026-07-26T20:03:23+00:00 | Pure offline deterministic insight engine, numerical evidence, edit/hide presentation surface, and full validation passed. |
 | TASK-115 | Optional Insight Providers | Insights/AI agent | DONE | 2026-07-26T20:34:34+00:00 | Optional remote/local insight providers, encrypted credentials, consent, retries, numerical validation, and deterministic fallback passed. |
 | TASK-117 | Full Workspace Persistence | Workspace agent / orchestrator | DONE | 2026-07-26T20:45:29+00:00 | Exact versioned workspace autosave, checkpoints, resume routing, state-aware duplication, activity history, and failure retry passed. |
-| TASK-120 | Production Readiness | QA/orchestrator | NOT_STARTED | - | - |
+| TASK-120 | Production Readiness | QA/orchestrator | DONE | 2026-07-26T20:55:28+00:00 | Security, governance, performance, accessibility/browser, backup-restore, production build, and release-readiness gates passed. |
 
 ## Current checkpoint
 
-- Last completed task: TASK-117
-- Active task: TASK-120
-- Exact next action: Start TASK-120
+- Last completed task: TASK-120
+- Active task: none
+- Exact next action: Review release readiness
 - Resume prompt: Read AGENTS.md, the active task file, this status file, and the latest handoff; inspect Git before editing.

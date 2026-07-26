@@ -38,7 +38,7 @@ def test_export_jobs_persist_history_errors_retries_and_immutable_assets(
         pytest.skip("PostgreSQL is not available for the integration fixture")
     with connection:
         migration = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
-    assert migration == "20260726_0009"
+    assert migration == "20260726_0010"
 
     owner_id = uuid.uuid4()
     outsider_id = uuid.uuid4()

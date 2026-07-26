@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { projectIdSchema } from "@/features/workspace/schemas";
 import { getOptionalIdentity } from "@/lib/auth/session";
 import { DataApiRequestError, requestDataApi } from "@/lib/data-api/client";
+import { isSameOriginMutation } from "@/lib/security/same-origin";
 
 export async function GET(
   _request: NextRequest,
@@ -23,6 +24,8 @@ export async function PUT(
   request: NextRequest,
   context: { params: Promise<{ projectId: string }> },
 ) {
+  if (!isSameOriginMutation(request))
+    return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
   const identity = await getOptionalIdentity();
   if (!identity)
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
