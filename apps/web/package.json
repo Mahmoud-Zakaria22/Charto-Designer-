@@ -10,13 +10,15 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:visual": "node scripts/run-visual-tests.mjs"
+    "test:visual": "node scripts/run-visual-tests.mjs",
+    "test:workspace:integration": "vitest run --config vitest.workspace.config.ts"
   },
   "dependencies": {
     "@charto/design-system": "workspace:*",
     "@supabase/ssr": "catalog:",
     "@supabase/supabase-js": "catalog:",
     "next": "catalog:",
+    "postgres": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "zod": "catalog:"

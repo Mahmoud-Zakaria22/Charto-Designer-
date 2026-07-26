@@ -1,0 +1,227 @@
+.projectPage {
+  background:
+    radial-gradient(
+      circle at 12% 5%,
+      rgba(46, 208, 191, 0.2),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(255, 203, 30, 0.14),
+      transparent 25rem
+    ),
+    var(--charto-color-page);
+  min-block-size: 100svh;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.projectHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-inline-size: 90rem;
+}
+
+.projectHeader a {
+  text-decoration: none;
+}
+
+.backLink {
+  color: var(--charto-color-teal);
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.projectHero {
+  align-items: center;
+  display: grid;
+  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.85fr);
+  margin: clamp(4rem, 10vw, 9rem) auto 0;
+  max-inline-size: 90rem;
+}
+
+.projectKicker {
+  color: var(--charto-color-coral);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.projectSummary h1 {
+  color: var(--charto-color-deep-navy);
+  font-family: var(--charto-font-display);
+  font-size: clamp(3.4rem, 8vw, 7.5rem);
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+  margin: 1rem 0 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.projectSummary > p {
+  color: var(--charto-color-muted);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.7;
+  max-inline-size: 42rem;
+}
+
+.projectSummary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-block-start: 2rem;
+}
+
+.projectSummary dl div {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid white;
+  border-radius: var(--charto-radius-md);
+  min-inline-size: 11rem;
+  padding: 0.85rem 1rem;
+}
+
+.projectSummary dt {
+  color: var(--charto-color-muted);
+  font-size: 0.62rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.projectSummary dd {
+  color: var(--charto-color-deep-navy);
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin: 0.3rem 0 0;
+  text-transform: capitalize;
+}
+
+.resumeCard {
+  background:
+    linear-gradient(145deg, rgba(46, 208, 191, 0.1), transparent 42%), white;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--charto-radius-hero);
+  box-shadow: var(--charto-shadow-lg);
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem);
+  position: relative;
+}
+
+.resumeCard::before {
+  background: var(--charto-gradient-highlight);
+  block-size: 0.35rem;
+  border-radius: var(--charto-radius-pill);
+  content: "";
+  inline-size: 5rem;
+  inset: 1.3rem auto auto 2rem;
+  position: absolute;
+}
+
+.resumeMark {
+  align-items: center;
+  background: var(--charto-color-deep-navy);
+  block-size: 4rem;
+  border: 0.7rem solid rgba(46, 208, 191, 0.35);
+  border-radius: 50%;
+  color: var(--charto-color-aqua);
+  display: flex;
+  font-family: var(--charto-font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  inline-size: 4rem;
+  justify-content: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.resumeCard h2 {
+  color: var(--charto-color-deep-navy);
+  font-family: var(--charto-font-display);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  margin: 0.8rem 0 1rem;
+}
+
+.resumeCard > p {
+  color: var(--charto-color-muted);
+  line-height: 1.65;
+}
+
+.resumeSteps {
+  border-block: 1px solid var(--charto-color-border);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto 1fr;
+  margin: 1.5rem 0;
+  padding: 1.4rem 0;
+}
+
+.resumeSteps > span {
+  color: var(--charto-color-coral);
+  font-family: var(--charto-font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.resumeSteps div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.resumeSteps strong {
+  color: var(--charto-color-deep-navy);
+  font-size: 0.86rem;
+}
+
+.resumeSteps small {
+  color: var(--charto-color-muted);
+  line-height: 1.4;
+}
+
+.workspaceLink {
+  align-items: center;
+  background: var(--charto-gradient-brand);
+  border-radius: var(--charto-radius-pill);
+  color: white;
+  display: inline-flex;
+  font-size: 0.82rem;
+  font-weight: 850;
+  gap: 0.7rem;
+  padding: 0.85rem 1.2rem;
+  text-decoration: none;
+}
+
+.projectState {
+  align-items: center;
+  background: var(--charto-color-page);
+  display: flex;
+  justify-content: center;
+  min-block-size: 100svh;
+  padding: 2rem;
+}
+
+@media (max-width: 820px) {
+  .projectHero {
+    grid-template-columns: 1fr;
+    margin-block-start: 5rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .projectPage {
+    padding: 1rem;
+  }
+
+  .projectSummary h1 {
+    font-size: clamp(3rem, 18vw, 5rem);
+  }
+
+  .projectSummary dl {
+    display: grid;
+  }
+
+  .resumeCard {
+    padding: 2rem 1.4rem;
+  }
+}

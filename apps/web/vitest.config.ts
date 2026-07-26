@@ -13,7 +13,12 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    exclude: ["tests/visual/**", "node_modules/**", "../../node_modules/**"],
+    exclude: [
+      "**/*.integration.test.ts",
+      "tests/visual/**",
+      "node_modules/**",
+      "../../node_modules/**",
+    ],
     include: [
       "app/**/*.test.ts",
       "app/**/*.test.tsx",

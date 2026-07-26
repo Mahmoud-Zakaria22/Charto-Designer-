@@ -1,4 +1,4 @@
-const protectedPrefixes = ["/workspace"] as const;
+const protectedPrefixes = ["/workspace", "/projects"] as const;
 const publicAuthPrefixes = [
   "/login",
   "/forgot-password",

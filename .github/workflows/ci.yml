@@ -69,5 +69,8 @@ jobs:
       - name: Validate PostgreSQL connection
         run: pnpm db:check
 
+      - name: Apply database migrations
+        run: python -m alembic -c database/alembic.ini upgrade head
+
       - name: Validate foundation
         run: pnpm check
