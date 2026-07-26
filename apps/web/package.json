@@ -15,6 +15,7 @@
     "test:workspace:integration": "vitest run --config vitest.workspace.config.ts"
   },
   "dependencies": {
+    "@charto/contracts": "workspace:*",
     "@charto/design-system": "workspace:*",
     "@supabase/ssr": "catalog:",
     "@supabase/supabase-js": "catalog:",

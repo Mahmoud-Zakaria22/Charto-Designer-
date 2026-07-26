@@ -1,0 +1,315 @@
+{
+  "registries": {
+    "chartTypes": [
+      "advancedPie",
+      "area",
+      "bar",
+      "batteryKpi",
+      "bell",
+      "bellArea",
+      "bubble",
+      "bulletKpi",
+      "bumpChart",
+      "butterfly",
+      "columnCapsule",
+      "columnStackedCreative",
+      "columnWave",
+      "combo",
+      "controlChart",
+      "correlation",
+      "creativeArea",
+      "doughnut",
+      "dumbbell",
+      "funnel",
+      "gaugeSpeedometer",
+      "genderPercent",
+      "groupedBar",
+      "heatMap",
+      "heatMapMatrix",
+      "histogram",
+      "histogramBell",
+      "horizontalBar",
+      "kpiTiles",
+      "line",
+      "lollipop",
+      "marimekko",
+      "matrixDots",
+      "multiRing",
+      "nestedDonut",
+      "npsGauge",
+      "orbitBubble",
+      "pareto",
+      "percentChange",
+      "pie",
+      "polarArea",
+      "progressRing",
+      "proHeatMap",
+      "quartileBox",
+      "radar",
+      "radialBurst",
+      "radialRace",
+      "radialTreemap",
+      "rosePie",
+      "sankeyFlow",
+      "scatter",
+      "semiDonut",
+      "slopeRibbon",
+      "spaghetti",
+      "spiralBar",
+      "stacked100",
+      "stackedArea",
+      "stackedBar",
+      "stackedHorizontal",
+      "thermoKpi",
+      "thinRing",
+      "treemap",
+      "varianceBar",
+      "waffle",
+      "waterfall"
+    ],
+    "presets": [
+      "glassAqua",
+      "executive",
+      "editorial",
+      "fintech",
+      "pastelModern",
+      "darkGlow",
+      "printMinimal",
+      "boldPop",
+      "creativeLab",
+      "bold",
+      "minimal"
+    ]
+  },
+  "valid": [
+    {
+      "name": "bar chart with resolved style",
+      "spec": {
+        "version": 1,
+        "chartType": "bar",
+        "datasetVersionId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [{ "field": "revenue", "type": "number" }],
+          "series": null
+        },
+        "style": {
+          "preset": "executive",
+          "palette": ["#014b63", "#087f86", "#2ed0bf", "#ffcb1e", "#cc2f67"],
+          "showLegend": false,
+          "showLabels": true,
+          "showGrid": false,
+          "lockBrandColors": true
+        },
+        "content": {
+          "title": "Revenue by Month",
+          "subtitle": "",
+          "insight": ""
+        }
+      },
+      "datasetSchema": [
+        {
+          "name": "month",
+          "sourceName": "Month",
+          "inferredType": "text",
+          "nullable": false
+        },
+        {
+          "name": "revenue",
+          "sourceName": "Revenue",
+          "inferredType": "number",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "combo chart with Brand Pack inheritance",
+      "spec": {
+        "version": 1,
+        "chartType": "combo",
+        "datasetVersionId": "8f3ecda4-1a66-4aeb-9c89-4773c08e6fdd",
+        "encoding": {
+          "x": { "field": "quarter", "type": "temporal" },
+          "y": [
+            { "field": "revenue", "type": "number" },
+            { "field": "margin", "type": "number" }
+          ],
+          "series": { "field": "region", "type": "category" }
+        },
+        "style": {
+          "showLegend": true
+        },
+        "content": {
+          "title": "Revenue and Margin",
+          "subtitle": "Quarterly performance",
+          "insight": "Margin improved in the latest quarter."
+        }
+      },
+      "datasetSchema": [
+        {
+          "name": "quarter",
+          "sourceName": "Quarter",
+          "inferredType": "text",
+          "nullable": false
+        },
+        {
+          "name": "revenue",
+          "sourceName": "Revenue",
+          "inferredType": "integer",
+          "nullable": false
+        },
+        {
+          "name": "margin",
+          "sourceName": "Margin",
+          "inferredType": "number",
+          "nullable": true
+        },
+        {
+          "name": "region",
+          "sourceName": "Region",
+          "inferredType": "text",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "mutable dataset ID instead of version",
+      "spec": {
+        "version": 1,
+        "chartType": "bar",
+        "datasetId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [{ "field": "revenue", "type": "number" }],
+          "series": null
+        },
+        "style": {},
+        "content": { "title": "Revenue", "subtitle": "", "insight": "" }
+      }
+    },
+    {
+      "name": "future schema version",
+      "spec": {
+        "version": 2,
+        "chartType": "bar",
+        "datasetVersionId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [{ "field": "revenue", "type": "number" }],
+          "series": null
+        },
+        "style": {},
+        "content": { "title": "Revenue", "subtitle": "", "insight": "" }
+      }
+    },
+    {
+      "name": "unknown chart type",
+      "spec": {
+        "version": 1,
+        "chartType": "rawChartJs",
+        "datasetVersionId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [{ "field": "revenue", "type": "number" }],
+          "series": null
+        },
+        "style": {},
+        "content": { "title": "Revenue", "subtitle": "", "insight": "" }
+      }
+    },
+    {
+      "name": "raw engine options",
+      "spec": {
+        "version": 1,
+        "chartType": "bar",
+        "datasetVersionId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [{ "field": "revenue", "type": "number" }],
+          "series": null
+        },
+        "style": {},
+        "content": { "title": "Revenue", "subtitle": "", "insight": "" },
+        "options": { "plugins": { "legend": { "display": true } } }
+      }
+    },
+    {
+      "name": "duplicate field encoding",
+      "spec": {
+        "version": 1,
+        "chartType": "bar",
+        "datasetVersionId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [{ "field": "month", "type": "number" }],
+          "series": null
+        },
+        "style": {},
+        "content": { "title": "Revenue", "subtitle": "", "insight": "" }
+      }
+    },
+    {
+      "name": "invalid palette color",
+      "spec": {
+        "version": 1,
+        "chartType": "bar",
+        "datasetVersionId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [{ "field": "revenue", "type": "number" }],
+          "series": null
+        },
+        "style": { "palette": ["navy"] },
+        "content": { "title": "Revenue", "subtitle": "", "insight": "" }
+      }
+    }
+  ],
+  "bindingErrors": [
+    {
+      "name": "unknown and incompatible fields",
+      "spec": {
+        "version": 1,
+        "chartType": "line",
+        "datasetVersionId": "550e8400-e29b-41d4-a716-446655440000",
+        "encoding": {
+          "x": { "field": "month", "type": "category" },
+          "y": [
+            { "field": "revenue", "type": "number" },
+            { "field": "missing", "type": "number" }
+          ],
+          "series": null
+        },
+        "style": {},
+        "content": { "title": "Revenue", "subtitle": "", "insight": "" }
+      },
+      "datasetSchema": [
+        {
+          "name": "month",
+          "sourceName": "Month",
+          "inferredType": "text",
+          "nullable": false
+        },
+        {
+          "name": "revenue",
+          "sourceName": "Revenue",
+          "inferredType": "text",
+          "nullable": false
+        }
+      ],
+      "expectedIssues": [
+        {
+          "code": "INCOMPATIBLE_FIELD_TYPE",
+          "field": "revenue",
+          "path": "encoding.y[0]"
+        },
+        {
+          "code": "UNKNOWN_FIELD",
+          "field": "missing",
+          "path": "encoding.y[1]"
+        }
+      ]
+    }
+  ]
+}

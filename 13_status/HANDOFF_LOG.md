@@ -312,3 +312,59 @@ Known unfinished work: None within the declared Phase 8 backend scope. Phase 9 s
 Recommended next action: Stop. After separate explicit approval, first register/reconcile the missing Phase 9 task, then execute only Phase 9 — Shared Chart Specification. Define an engine-independent versioned contract that references immutable normalized dataset versions, supports encoding/style/content semantics, validates on both runtimes, and does not start Chart.js migration.
 Next exact action: Create and verify the Phase 8 completion commit and `checkpoint/data-cleansing-complete` annotated tag, then stop.
 Git checkpoint: Commit message `feat: deliver data cleansing and versioning`; tag `checkpoint/data-cleansing-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 9 — Shared Chart Specification
+Task: TASK-057
+Agent: Orchestrator and chart architect
+Status: IN_PROGRESS
+Branch or worktree: `phase-8-data-cleansing` (clean Phase 8 checkpoint; Phase 9 branch creation pending)
+Step completed: Verified the complete Phase 8 checkpoint and registered the missing canonical Phase 9 task before contract implementation.
+Changed files: `12_agent_tasks/TASK_057_SHARED_CHART_SPECIFICATION.md`; `13_status/tasks.json`; generated status pending; this append-only checkpoint.
+Completed behavior: No product behavior changed. Canonical tracking now places Phase 9 between completed `TASK-055` and Phase 10 `TASK-060`. The task records the engine-independent TypeScript/Python contract boundary, immutable dataset-version requirement, Brand Pack inheritance boundary, acceptance criteria, and validation gate.
+Validation: Clean baseline at `d6038f4`; Phase 5 and Phase 8 tags resolve to `b023a4d` and `d6038f4`; Docker/PostgreSQL healthy; Alembic `20260726_0004 (head)` with no drift; database connection valid; full pre-edit `pnpm check` passed with 54 web tests, 33 Python tests, integration suites, lint, typechecks, and production build; protected reference hashes unchanged.
+Decisions and assumptions: Phase 9 will require `datasetVersionId` instead of the older illustrative `datasetId` in `PLANS.md`, because Phase 8 established immutable dataset versions as the approved chart input. This narrows and strengthens the existing intent without changing Phase 8 persistence.
+Known risks: The audited prototype has 65 chart identifiers with varied data shapes. Phase 9 must define stable common semantics without embedding renderer options or prematurely implementing advanced-chart adapters.
+Unfinished work: Generate the canonical status; create the Phase 9 branch; implement shared TypeScript/Python validation and fixtures; promote Brand Pack merge semantics; add documentation; run the complete gate; mark DONE; create the checkpoint.
+Next exact action: Generate status for `TASK-057`, create the Phase 9 branch, and implement the smallest shared contract without starting Chart.js migration or recommendations.
+
+---
+
+Date: 2026-07-26
+Phase: 9 — Shared Chart Specification
+Task: TASK-057
+Agent: Orchestrator and chart architect
+Status: IN_PROGRESS
+Branch or worktree: `phase-9-shared-chart-specification`
+Step completed: Implemented the shared contract and passed the targeted cross-runtime compatibility gate.
+Changed files: Shared Zod schema/types/fixture/tests under `packages/contracts`; engine-neutral dataset binding validation/tests under `packages/chart-core`; Pydantic mirror and test under `services/python-api/app/chart_rendering` and `services/python-api/tests`; Phase 5 Brand Pack resolver bridge; shared contract documentation; corrected architecture example; dependency and quality wiring.
+Completed behavior: Version 1 strictly validates the audited chart identifier, immutable `datasetVersionId`, distinct x/y/series encodings, chart-level style overrides, and bounded content. It preserves all 65 audited chart identifiers and eleven approved/audited preset identifiers. TypeScript and Python validate the same valid/invalid fixtures and report matching ordered unknown/incompatible dataset field issues. Brand Pack resolution now delegates to a shared clone-and-merge function and does not mutate saved defaults.
+Validation: 10/10 contracts tests PASS; 3/3 chart-core binding tests PASS; 4/4 Python chart-specification tests PASS; targeted TypeScript lint/typecheck/build PASS for contracts and chart-core; targeted Ruff and strict mypy PASS. The existing Brand Pack test suite remained green in the first targeted run.
+Decisions and assumptions: `style` represents chart-local overrides, so `{}` intentionally means inherit when a chart is created. The full audited chart-type registry preserves stable saved identifiers but does not imply that Phase 9 renders them. Phase 8 currently stores temporal values as normalized text, so temporal encodings accept that type until a versioned dataset schema adds a native temporal type.
+Known risks: TypeScript and Python use native validators rather than generated code from one runtime; shared golden fixtures are therefore the required drift gate. Later changes must update both validators and the shared fixture atomically.
+Unfinished work: Full workspace/database validation, security and engine-leak review, final status/handoff, Git checkpoint and clean-worktree verification.
+Next exact action: Run the complete Phase 9 validation matrix and resolve only contract/integration defects.
+
+---
+
+Date: 2026-07-26
+Phase: 9 — Shared Chart Specification
+Task: TASK-057
+Agent: Orchestrator and chart architect
+Status: DONE
+Branch or worktree: `phase-9-shared-chart-specification`
+Allowed paths: `12_agent_tasks/TASK_057_SHARED_CHART_SPECIFICATION.md`; canonical task/status and append-only handoff; `packages/contracts/**`; engine-independent `packages/chart-core/**`; Python chart-specification mirror and test; `docs/chart-specification/**`; `02_architecture/API_CONTRACTS.md`; the exact Phase 5 Brand Pack type bridge; web/root package manifests, lockfile, and root formatting wiring required for the shared package; Git checkpoint metadata.
+Changed files: Registered `TASK-057`; added the version 1 Zod contract, 65 chart identifiers, eleven preset identifiers, shared golden registries/valid/invalid/binding fixtures, contract tests, and exports in `@charto/contracts`; added engine-neutral normalized-dataset binding validation and tests in `@charto/chart-core`; added the Pydantic mirror, bindings validator, exports, and shared-fixture tests in the Python chart-rendering boundary; promoted Phase 5 Brand Pack inheritance through `resolveChartStyle`; replaced the obsolete mutable `datasetId` architecture example; added Phase 9 documentation; wired package dependencies/tests/formatting; updated canonical status and this handoff.
+Completed behavior: TypeScript and Python now share a strictly validated declarative chart specification with explicit schema version `1`, stable chart and preset identifiers, immutable `datasetVersionId`, distinct x/y/series encodings, bounded chart-local style overrides, and bounded title/subtitle/insight content. Unknown properties, future versions, raw engine options, invalid UUIDs/types/colors, duplicate bindings, and malformed content are rejected. Both runtimes validate normalized field existence/type compatibility and return the same ordered issue contract. Brand Pack defaults resolve into a cloned chart style; chart overrides and palettes never mutate the saved Brand Pack. The contract includes every audited chart identifier without claiming renderer support. No renderer, recommendation, chart UI, persistence, API endpoint, or later-phase behavior was added.
+Validation commands: frozen offline pnpm install; Docker Compose health; Alembic `upgrade head`, `current`, and `check`; `charto-check-database`; contracts lint/typecheck/test/build; chart-core lint/typecheck/test/build; Brand Pack bridge tests; targeted Python Ruff/mypy/pytest; complete `pnpm check`; `python scripts/validate_plan.py`; `git diff --check`; exact registry parity; engine/raw-data implementation leak scan; added-secret scan; changed-path review; protected-reference diff and SHA-256 checks.
+Validation results: PASS — PostgreSQL healthy; Alembic remains `20260726_0004 (head)` with no metadata drift; database connection valid; frozen dependency graph; 10/10 shared contracts tests; 3/3 chart-core binding tests; 4/4 targeted Python contract tests; 37/37 complete Python tests; 54/54 web tests; 4/4 workspace and 3/3 Brand Pack live PostgreSQL tests; 9/9 design-system tests; all seven workspace lint/typecheck/build tasks; strict mypy across 39 Python source files; optimized Next.js build; valid plan package with 17 tasks; no source engine/raw-upload/cleaning leakage; no added credential assignments; no whitespace errors. TypeScript and Python match the exact 65 chart and eleven preset identifiers and consume the same eight structural plus three binding fixtures. Protected references have no diff and retain SHA-256 `02B81ECB790BB3A03D23E14614499E00AF4D28F62229618EB40D343E9F51FCE5` and `37645D878892DD98F49F0F0FB092F114F504E6494CC8A2C89C3ED2BAB791CC64`.
+Screenshots or output evidence: No UI changed in Phase 9, so no new screenshot is required. Canonical contract guidance is in `docs/chart-specification/SHARED_CHART_SPECIFICATION.md`; cross-runtime evidence is in `packages/contracts/fixtures/chart-specification.json`, the contracts/chart-core tests, and `services/python-api/tests/test_chart_specification.py`.
+Contract approval: APPROVED by the Phase 9 orchestrator. Phases 10 and 11 may consume version 1 without redefining it.
+Contract changes requested: None. Later contract changes require an explicit schema version or a backward-compatible addition validated in both runtimes and the shared fixture.
+Known risks: Native Zod and Pydantic validators could drift if changed independently, so the shared registry/fixture tests are mandatory for every contract edit. Phase 8 currently represents temporal values as normalized text; a future native temporal dataset type requires a versioned data-contract change before binding compatibility changes. Registry inclusion does not mean every chart has a Phase 10 adapter; adapters must publish supported subsets and fallbacks. The existing upstream Starlette/httpx deprecation warning and Turborepo test-output warnings remain non-failing.
+Known unfinished work: None within Phase 9. Chart.js migration, chart state/controls/help/undo-redo, chart recommendations, saved charts, dashboards, templates, exports, insights, and every later feature remain unstarted.
+Recommended next action: Stop. After separate explicit approval, execute only Phase 10 / `TASK-060` — Existing Chart Engine Migration. Consume `ChartSpecification` and `validateChartDatasetBindings`, declare the adapter-supported subset, preserve the audited Tier 1 visuals/presets/controls/help/undo-redo, and keep raw Chart.js options internal to the adapter. Do not start Phase 11 recommendations.
+Next exact action: Create and verify the Phase 9 completion commit and annotated `checkpoint/shared-chart-specification-complete` tag, then stop.
+Git checkpoint: Commit message `feat: establish shared chart specification`; tag `checkpoint/shared-chart-specification-complete`.

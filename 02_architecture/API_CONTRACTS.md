@@ -60,10 +60,10 @@
 {
   "version": 1,
   "chartType": "bar",
-  "datasetId": "uuid",
+  "datasetVersionId": "uuid",
   "encoding": {
-    "x": {"field": "month", "type": "category"},
-    "y": [{"field": "revenue", "type": "number"}],
+    "x": { "field": "month", "type": "category" },
+    "y": [{ "field": "revenue", "type": "number" }],
     "series": null
   },
   "style": {
@@ -81,4 +81,11 @@
 }
 ```
 
-The chart specification is independent from Chart.js or Plotly. Adapters translate it into engine-specific options.
+`datasetVersionId` binds the chart to an immutable, normalized Phase 8 dataset
+version. A chart specification never points at a raw upload or implicitly runs
+cleansing.
+
+The chart specification is independent from Chart.js or Plotly. Adapters
+translate it into engine-specific options. The canonical schema, runtime
+validators, fixtures, and versioning rules are documented in
+`docs/chart-specification/SHARED_CHART_SPECIFICATION.md`.

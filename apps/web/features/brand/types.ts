@@ -1,3 +1,9 @@
+import {
+  resolveChartStyle,
+  type ChartStyleDefaults,
+  type ChartStyleOverride,
+} from "@charto/contracts";
+
 export const DEFAULT_BRAND_PALETTE = [
   "#014B63",
   "#087F86",
@@ -94,18 +100,11 @@ export interface ValidatedBrandLogo {
   sha256: string;
 }
 
-export interface ChartBrandOverride {
-  lockBrandColors?: boolean;
-  palette?: string[];
-  preset?: BrandPreset;
-  showGrid?: boolean;
-  showLabels?: boolean;
-  showLegend?: boolean;
-}
+export type ChartBrandOverride = ChartStyleOverride<BrandPreset>;
 
-export interface ResolvedChartBrandDefaults extends BrandChartDefaults {
+export type ResolvedChartBrandDefaults = ChartStyleDefaults<BrandPreset> & {
   palette: string[];
-}
+};
 
 export const DEFAULT_BRAND_TYPOGRAPHY: BrandTypography = {
   bodyFont: "Inter",
@@ -124,9 +123,11 @@ export function resolveChartBrandDefaults(
   brandPack: Pick<BrandPackVersion, "chartDefaults" | "palette">,
   override: ChartBrandOverride = {},
 ): ResolvedChartBrandDefaults {
-  return {
-    ...brandPack.chartDefaults,
-    ...override,
-    palette: override.palette ?? [...brandPack.palette],
-  };
+  return resolveChartStyle(
+    {
+      ...brandPack.chartDefaults,
+      palette: brandPack.palette,
+    },
+    override,
+  );
 }

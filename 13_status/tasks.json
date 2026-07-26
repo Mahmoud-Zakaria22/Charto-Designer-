@@ -72,6 +72,14 @@
     "notes": "Phase 8 complete: 14 deterministic cleaning rules, stable findings, explicit approve/reject decisions, destructive confirmation, immutable Parquet versions, audit events, reopen and cross-user authorization; 33 backend tests and full quality gate pass"
   },
   {
+    "id": "TASK-057",
+    "title": "Shared Chart Specification",
+    "owner": "Orchestrator and chart architect",
+    "status": "DONE",
+    "updated": "2026-07-26T14:39:18+00:00",
+    "notes": "Phase 9 complete: versioned engine-independent chart spec, immutable dataset-version bindings, exact TypeScript/Python fixture parity, Brand Pack inheritance, 17 contract tests, and full quality gate pass"
+  },
+  {
     "id": "TASK-060",
     "title": "Existing Chart Engine Migration",
     "owner": "Chart frontend agent",
