@@ -1,0 +1,311 @@
+{
+  "cases": [
+    {
+      "name": "time_series",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000001",
+        "rowCount": 6,
+        "columns": [
+          {
+            "name": "period",
+            "sourceName": "Month",
+            "inferredType": "text",
+            "nullable": false
+          },
+          {
+            "name": "revenue",
+            "sourceName": "Revenue",
+            "inferredType": "number",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "period": "Jan", "revenue": 120.0 },
+          { "period": "Feb", "revenue": 135.0 },
+          { "period": "Mar", "revenue": 142.0 },
+          { "period": "Apr", "revenue": 158.0 },
+          { "period": "May", "revenue": 171.0 },
+          { "period": "Jun", "revenue": 184.0 }
+        ]
+      },
+      "expectedTop": "line",
+      "excluded": ["doughnut", "scatter", "histogram", "waterfall"]
+    },
+    {
+      "name": "many_categories",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000002",
+        "rowCount": 9,
+        "columns": [
+          {
+            "name": "region",
+            "sourceName": "Region",
+            "inferredType": "text",
+            "nullable": false
+          },
+          {
+            "name": "sales",
+            "sourceName": "Sales",
+            "inferredType": "integer",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "region": "North", "sales": 84 },
+          { "region": "South", "sales": 72 },
+          { "region": "East", "sales": 91 },
+          { "region": "West", "sales": 66 },
+          { "region": "Central", "sales": 77 },
+          { "region": "Online", "sales": 99 },
+          { "region": "Partner", "sales": 58 },
+          { "region": "Enterprise", "sales": 87 },
+          { "region": "Retail", "sales": 69 }
+        ]
+      },
+      "expectedTop": "horizontalBar",
+      "excluded": ["doughnut", "line", "scatter", "waterfall"]
+    },
+    {
+      "name": "part_to_whole",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000003",
+        "rowCount": 4,
+        "columns": [
+          {
+            "name": "channel",
+            "sourceName": "Channel",
+            "inferredType": "text",
+            "nullable": false
+          },
+          {
+            "name": "share_value",
+            "sourceName": "Revenue",
+            "inferredType": "integer",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "channel": "Direct", "share_value": 42 },
+          { "channel": "Partner", "share_value": 28 },
+          { "channel": "Retail", "share_value": 18 },
+          { "channel": "Other", "share_value": 12 }
+        ]
+      },
+      "expectedTop": "doughnut",
+      "excluded": ["line", "scatter", "waterfall"]
+    },
+    {
+      "name": "correlation",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000004",
+        "rowCount": 8,
+        "columns": [
+          {
+            "name": "ad_spend",
+            "sourceName": "Ad spend",
+            "inferredType": "number",
+            "nullable": false
+          },
+          {
+            "name": "revenue",
+            "sourceName": "Revenue",
+            "inferredType": "number",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "ad_spend": 10.0, "revenue": 24.0 },
+          { "ad_spend": 12.0, "revenue": 27.0 },
+          { "ad_spend": 15.0, "revenue": 31.0 },
+          { "ad_spend": 18.0, "revenue": 37.0 },
+          { "ad_spend": 21.0, "revenue": 41.0 },
+          { "ad_spend": 24.0, "revenue": 47.0 },
+          { "ad_spend": 27.0, "revenue": 52.0 },
+          { "ad_spend": 30.0, "revenue": 58.0 }
+        ]
+      },
+      "expectedTop": "scatter",
+      "excluded": ["doughnut", "line", "pie", "waterfall"]
+    },
+    {
+      "name": "distribution",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000005",
+        "rowCount": 12,
+        "columns": [
+          {
+            "name": "response_time",
+            "sourceName": "Response time",
+            "inferredType": "number",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "response_time": 1.2 },
+          { "response_time": 1.4 },
+          { "response_time": 1.7 },
+          { "response_time": 1.9 },
+          { "response_time": 2.1 },
+          { "response_time": 2.3 },
+          { "response_time": 2.6 },
+          { "response_time": 2.8 },
+          { "response_time": 3.0 },
+          { "response_time": 3.3 },
+          { "response_time": 3.7 },
+          { "response_time": 4.1 }
+        ]
+      },
+      "expectedTop": "histogram",
+      "excluded": ["doughnut", "line", "pie", "scatter"]
+    },
+    {
+      "name": "kpi_with_target",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000006",
+        "rowCount": 1,
+        "columns": [
+          {
+            "name": "actual",
+            "sourceName": "Actual revenue",
+            "inferredType": "number",
+            "nullable": false
+          },
+          {
+            "name": "target",
+            "sourceName": "Revenue target",
+            "inferredType": "number",
+            "nullable": false
+          }
+        ],
+        "rows": [{ "actual": 84.0, "target": 100.0 }],
+        "targetField": "target"
+      },
+      "expectedTop": "bulletKpi",
+      "excluded": ["doughnut", "histogram", "line", "scatter"]
+    },
+    {
+      "name": "multi_series",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000007",
+        "rowCount": 5,
+        "columns": [
+          {
+            "name": "product",
+            "sourceName": "Product",
+            "inferredType": "text",
+            "nullable": false
+          },
+          {
+            "name": "revenue",
+            "sourceName": "Revenue",
+            "inferredType": "integer",
+            "nullable": false
+          },
+          {
+            "name": "cost",
+            "sourceName": "Cost",
+            "inferredType": "integer",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "product": "Alpha", "revenue": 120, "cost": 72 },
+          { "product": "Beta", "revenue": 98, "cost": 61 },
+          { "product": "Gamma", "revenue": 143, "cost": 83 },
+          { "product": "Delta", "revenue": 111, "cost": 70 },
+          { "product": "Epsilon", "revenue": 132, "cost": 78 }
+        ]
+      },
+      "expectedTop": "groupedBar",
+      "excluded": ["doughnut", "line", "pie", "waterfall"]
+    },
+    {
+      "name": "percentage_composition",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000008",
+        "rowCount": 5,
+        "columns": [
+          {
+            "name": "segment",
+            "sourceName": "Segment",
+            "inferredType": "text",
+            "nullable": false
+          },
+          {
+            "name": "mobile_share",
+            "sourceName": "Mobile share",
+            "inferredType": "number",
+            "nullable": false
+          },
+          {
+            "name": "desktop_share",
+            "sourceName": "Desktop share",
+            "inferredType": "number",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "segment": "A", "mobile_share": 0.62, "desktop_share": 0.38 },
+          { "segment": "B", "mobile_share": 0.54, "desktop_share": 0.46 },
+          { "segment": "C", "mobile_share": 0.71, "desktop_share": 0.29 },
+          { "segment": "D", "mobile_share": 0.47, "desktop_share": 0.53 },
+          { "segment": "E", "mobile_share": 0.66, "desktop_share": 0.34 }
+        ]
+      },
+      "expectedTop": "stacked100",
+      "excluded": ["doughnut", "line", "pie", "waterfall"]
+    },
+    {
+      "name": "positive_and_negative",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000009",
+        "rowCount": 5,
+        "columns": [
+          {
+            "name": "driver",
+            "sourceName": "Driver",
+            "inferredType": "text",
+            "nullable": false
+          },
+          {
+            "name": "variance",
+            "sourceName": "Variance",
+            "inferredType": "integer",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "driver": "Volume", "variance": 42 },
+          { "driver": "Price", "variance": -18 },
+          { "driver": "Mix", "variance": 11 },
+          { "driver": "FX", "variance": -9 },
+          { "driver": "Other", "variance": 6 }
+        ]
+      },
+      "expectedTop": "waterfall",
+      "excluded": ["doughnut", "line", "pie", "scatter"]
+    },
+    {
+      "name": "insufficient_text_only",
+      "input": {
+        "datasetVersionId": "10000000-0000-4000-8000-000000000010",
+        "rowCount": 3,
+        "columns": [
+          {
+            "name": "comment",
+            "sourceName": "Comment",
+            "inferredType": "text",
+            "nullable": false
+          }
+        ],
+        "rows": [
+          { "comment": "Good" },
+          { "comment": "Neutral" },
+          { "comment": "Needs review" }
+        ]
+      },
+      "expectedTop": null,
+      "excluded": ["bar", "doughnut", "histogram", "line", "scatter"]
+    }
+  ]
+}

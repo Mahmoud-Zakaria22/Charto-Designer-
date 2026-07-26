@@ -424,3 +424,59 @@ Known unfinished work: None within Phase 10. Ranked recommendations, saved chart
 Recommended next action: Stop. After separate explicit approval, execute only Phase 11 / `TASK-070` — Auto Chart Recommendations. Consume the approved immutable normalized dataset-version boundary and shared specification, produce explainable ranked candidates deterministically, and do not start saved charts or dashboards.
 Next exact action: Create and verify the Phase 10 completion commit and annotated `checkpoint/chartjs-migration-complete` tag, then stop.
 Git checkpoint: Commit message `feat: migrate existing Chart.js engine`; tag `checkpoint/chartjs-migration-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 11 — Auto Chart Recommendation
+Task: TASK-070
+Agent: Recommendation agent / orchestrator
+Status: IN_PROGRESS
+Branch or worktree: `phase-11-auto-chart-recommendation`
+Step completed: Verified the approved Phase 8 and Phase 9 dependencies, declared the exact Phase 11 boundary, passed the clean baseline, and activated the canonical task before recommendation implementation.
+Changed files: Updated `TASK-070` dependencies, paths, status, and validation; generated canonical status; this append-only checkpoint.
+Completed behavior: No product behavior changed. Phase 11 is isolated to deterministic Python recommendation rules, golden fixtures, tests, and documentation over immutable normalized dataset-version inputs.
+Validation: Clean baseline at `463aca7`; Phase 8 and Phase 9 tags resolve to `d6038f4` and `da85c79`; Docker/PostgreSQL healthy; Alembic `20260726_0004 (head)` with no drift; database connection valid; complete pre-edit `pnpm check` passed with 26 chart-core tests, 57 web tests, 37 Python tests, integration suites, lint, strict typechecks, and production build.
+Decisions and assumptions: Recommendation output will follow the exact Phase 11 `chartType`, `score`, `reason`, and `warnings` boundary and use only the approved Phase 9 chart identifiers. The pure service accepts bounded normalized schema/rows after caller authorization; it does not expose an endpoint or read uploads.
+Known risks: The shared chart registry contains types beyond the current 13-type browser adapter. Phase 11 ranks analytically suitable product identifiers independently of renderer availability; later integration must handle supported adapters explicitly without changing recommendation rules.
+Unfinished work: Implement strict input/output contracts, deterministic feature profiling and rules, approved golden fixtures, targeted/full validation, documentation, final status/handoff, and Git checkpoint.
+Next exact action: Implement the pure normalized-dataset profiler and stable ranked recommendation engine without changing data, chart, API, or UI contracts.
+
+---
+
+Date: 2026-07-26
+Phase: 11 — Auto Chart Recommendation
+Task: TASK-070
+Agent: Recommendation agent / orchestrator
+Status: IN_PROGRESS
+Branch or worktree: `phase-11-auto-chart-recommendation`
+Step completed: Implemented the strict normalized-input contract, deterministic feature profiler and ranked rules engine; approved the major-pattern fixtures; passed the targeted quality gate.
+Changed files: Python recommendation contracts/profiling/rules/exports; ten-case golden fixture; targeted recommendation tests; Phase 11 engine and fixture-approval documentation.
+Completed behavior: The pure service validates immutable dataset-version identity, exact normalized schema/rows, bounded samples and optional numeric targets. It profiles every planned feature and returns at most five unique approved Phase 9 chart identifiers with stable bounded scores, plain-language reasons, deterministic warnings, and rules version `1.0.0`. Suitability guards exclude invalid time, part-to-whole, correlation, distribution, KPI and sign-dependent charts. No raw parser, endpoint, database, renderer, persistence, AI, or frontend behavior was added.
+Validation: PASS — Ruff format/lint; strict mypy across 42 Python source files; 18/18 targeted tests. Approved fixtures cover time series, many categories, part-to-whole, correlation, distribution, target KPI, multi-series, percentage composition, positive/negative drivers, and insufficient text-only data. Contract tests reject raw-style fields, mismatched types, unknown fields/targets, and inconsistent row counts.
+Decisions and assumptions: The response follows the planned `chartType`, `score`, `reason`, and `warnings` shape and adds dataset identity, rules version, and the deterministic profile envelope. Analytical suitability remains independent of renderer support; Phase 12 must surface availability rather than alter scores or substitute charts silently.
+Known risks: Only a bounded normalized sample is accepted; callers must authorize the immutable version and choose a deterministic sample before invocation. Statistical rules are descriptive and warnings explicitly avoid causal or normality claims.
+Unfinished work: Complete Python/repository/database validation, boundary and protected-reference audit, final status/handoff, and Git checkpoint.
+Next exact action: Run the complete Phase 11 validation matrix and resolve only recommendation-boundary defects.
+
+---
+
+Date: 2026-07-26
+Phase: 11 — Auto Chart Recommendation
+Task: TASK-070
+Agent: Recommendation agent / orchestrator
+Status: DONE
+Branch or worktree: `phase-11-auto-chart-recommendation`
+Allowed paths: `services/python-api/app/chart_recommendation/**`; `services/python-api/tests/test_chart_recommendation.py`; `services/python-api/tests/fixtures/recommendations/**`; `docs/chart-recommendation/**`; `TASK-070`; canonical task/status and append-only handoff; Git checkpoint metadata.
+Changed files: Replaced the reserved recommendation boundary with strict Pydantic input/output contracts, deterministic profiling and rules modules, and public exports; added ten approved major-pattern fixtures and 19 targeted tests; added Phase 11 behavior and fixture-approval documentation; updated task/status/handoff tracking.
+Completed behavior: Authorized callers can pass an immutable normalized dataset-version ID, exact normalized schema, total row count, at most 10,000 bounded normalized rows, and an optional numeric target. The profiler deterministically reports row/sample size, numeric count, cardinality, temporal/ordered fields, signs, targets, percentages, distribution suitability, correlation pairs, part-to-whole pairs, multi-series suitability, and missingness. Rules version `1.0.0` returns at most five unique shared Phase 9 chart identifiers, descending bounded scores with stable identifier tie-breaking, readable structural reasons, and deterministic data warnings. Explicit suitability guards prevent invalid temporal, correlation, distribution, part-to-whole, KPI, sign, percentage, and multi-series recommendations. Repeated calls serialize identically, insufficient/empty data returns no chart, and responses never echo sampled raw values. No AI, raw parser, cleansing, endpoint, persistence, database, renderer, API route, UI, or later-phase behavior was added.
+Validation commands: Docker Compose health; Alembic `upgrade head`, `current`, and `check`; `charto-check-database`; frozen offline pnpm install; targeted Ruff format/lint; strict mypy; targeted recommendation pytest; complete Python pytest; targeted Prettier for task/docs; complete `pnpm check`; `python scripts/validate_plan.py`; `git diff --check`; changed-path, forbidden-import, later-phase, secret-term, raw-value, fixture-JSON, protected-reference diff, and SHA-256 reviews.
+Validation results: PASS — PostgreSQL healthy; Alembic `20260726_0004 (head)` with no metadata drift; database connection valid; frozen dependency graph; 19/19 recommendation tests; 56/56 complete Python tests; 57/57 web tests; 26/26 chart-core tests; 10/10 contracts tests; 9/9 design-system tests; 4/4 workspace and 3/3 Brand Pack live integration tests; Ruff format/lint; strict mypy across 42 Python source files; all seven workspace package lint/typecheck/build tasks; optimized Next.js build; valid 17-task plan package; no forbidden imports, later-phase paths, credential terms, raw-value echo, or whitespace errors. Protected references have no diff and retain SHA-256 `02B81ECB790BB3A03D23E14614499E00AF4D28F62229618EB40D343E9F51FCE5` and `37645D878892DD98F49F0F0FB092F114F504E6494CC8A2C89C3ED2BAB791CC64`.
+Screenshots or output evidence: No UI changed, so no screenshot is required. Approved rules and boundaries are documented in `docs/chart-recommendation/PHASE_11_AUTO_CHART_RECOMMENDATION.md`; the golden gate and expected top/excluded results are recorded in `docs/chart-recommendation/FIXTURE_APPROVAL.md` and `services/python-api/tests/fixtures/recommendations/major_patterns.json`.
+Contract approval: APPROVED for Phase 11. The approved Phase 9 `ChartType` enum is consumed without modification. Rule behavior and fixtures are versioned as `1.0.0`; output does not embed a renderer configuration or redefine `ChartSpecification`.
+Contract changes requested: Phase 12 should add only a frontend consumption boundary for the approved response, preserve ranking/reasons/warnings, check renderer availability explicitly, and create charts through the shared specification. It must not copy rules into React or silently substitute unsupported chart identifiers.
+Known risks: Recommendation quality depends on the caller supplying an authorized deterministic normalized sample representative of the declared row count. Advanced analytically suitable identifiers can exceed the current Phase 10 Tier 1 browser subset; the later interface must show availability/fallback explicitly rather than alter the ranking. Pearson correlation is descriptive and warnings prohibit causal interpretation. The existing Starlette/httpx deprecation warning and sandbox-only pytest cache-write warning remain non-failing and unrelated.
+Known unfinished work: None within Phase 11. The recommended-charts interface, manual builder, saved charts, dashboard, templates, exports, insights, persistence, and all later phases remain unstarted. Canonical tracking currently jumps from `TASK-070` to `TASK-080` (Saved Charts and Dashboard), while `PLANS.md` requires Phase 12 — Recommended Charts Interface and Phase 13 — Manual Chart Builder first. Those missing task records must be reconciled before any later implementation.
+Recommended next action: Stop. After separate explicit approval for Phase 12, first register/reconcile a canonical Phase 12 task (and preserve Phase 13 before the existing Phase 14 `TASK-080`), then execute only Recommended Charts Interface using the approved Phase 10 renderer and Phase 11 response. Do not start `TASK-080`, saved charts, dashboard, or the manual builder.
+Next exact action: Create and verify the Phase 11 completion commit and annotated `checkpoint/auto-chart-recommendation-complete` tag, then stop.
+Git checkpoint: Commit message `feat: add deterministic chart recommendations`; tag `checkpoint/auto-chart-recommendation-complete`.

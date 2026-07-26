@@ -5,11 +5,11 @@
 ## Overall
 
 - Total tasks: 17
-- Not started: 6
+- Not started: 5
 - In progress: 0
 - Blocked: 0
 - In review: 0
-- Done: 11
+- Done: 12
 
 ## Tasks
 
@@ -26,7 +26,7 @@
 | TASK-055 | Data Cleansing and Dataset Versioning | Data backend agent | DONE | 2026-07-26T14:16:34+00:00 | Phase 8 complete: 14 deterministic cleaning rules, stable findings, explicit approve/reject decisions, destructive confirmation, immutable Parquet versions, audit events, reopen and cross-user authorization; 33 backend tests and full quality gate pass |
 | TASK-057 | Shared Chart Specification | Orchestrator and chart architect | DONE | 2026-07-26T14:39:18+00:00 | Phase 9 complete: versioned engine-independent chart spec, immutable dataset-version bindings, exact TypeScript/Python fixture parity, Brand Pack inheritance, 17 contract tests, and full quality gate pass |
 | TASK-060 | Existing Chart Engine Migration | Chart frontend agent | DONE | 2026-07-26T15:21:08+00:00 | Phase 10 complete: typed internal Chart.js adapter for all 13 Tier 1 charts, audited presets and editor controls, deterministic Auto Design, complete help, 60-snapshot undo/redo, specification-only serialization, responsive visual approval, 26 chart-core tests, 57 web tests, 7 browser regressions, and full quality gate pass |
-| TASK-070 | Auto Chart Recommendations | Recommendation agent | NOT_STARTED | - | - |
+| TASK-070 | Auto Chart Recommendations | Recommendation agent | DONE | 2026-07-26T15:38:57+00:00 | Phase 11 complete: strict normalized-dataset recommendation contract, deterministic feature profiling and ranked rules with readable reasons/warnings, 10 approved major-pattern fixtures, 19 targeted tests, 56 Python tests, and full quality gate pass |
 | TASK-080 | Saved Charts and Dashboard | Workspace/chart agent | NOT_STARTED | - | - |
 | TASK-090 | PPT Template Catalog and Canvas | Template agent | NOT_STARTED | - | - |
 | TASK-100 | Export Engine | Export agent | NOT_STARTED | - | - |
@@ -35,7 +35,7 @@
 
 ## Current checkpoint
 
-- Last completed task: TASK-060
-- Active task: TASK-070
-- Exact next action: Start TASK-070
+- Last completed task: TASK-070
+- Active task: TASK-080
+- Exact next action: Start TASK-080
 - Resume prompt: Read AGENTS.md, the active task file, this status file, and the latest handoff; inspect Git before editing.
