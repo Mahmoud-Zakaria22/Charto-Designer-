@@ -693,3 +693,23 @@ Known risks: The Brand Pack page remains authentication/project/database gated a
 Known unfinished work: None within this visual fidelity correction. Phase 22 deployment remains separately authorized and was not started.
 Recommended next action: Manually inspect the landing hero at `/`, hover or keyboard-focus the chart to see the switch and emitted color wave, then open an authenticated project Brand Pack to move the pointer across the live palette waves. Do not start deployment without separate authorization.
 Git checkpoint: Commit message `fix: restore reference motion and brand waves`; tag `checkpoint/reference-motion-fidelity-restored`.
+
+---
+
+Date: 2026-07-27
+Phase: Post-Phase 21 local startup correction
+Task: TASK-120 follow-up
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: Next.js security-header configuration and tests; public app metadata asset; browser release-readiness regression; canonical task/status/handoff records.
+Changed files: Added environment-aware CSP construction and focused security tests; added the Charto SVG application icon; extended the release browser gate to verify the production CSP excludes `unsafe-eval` and the generated icon route resolves; updated canonical status and handoff records.
+Completed behavior: `next dev` now permits React/Turbopack's development-only stack reconstruction and HMR connections without weakening production. Development responses add `'unsafe-eval'` to `script-src` and `ws: wss:` to `connect-src`; production responses retain the prior strict directives and explicitly omit them. The app now publishes a generated `/icon.svg` metadata route based on the approved Charto mark, eliminating the browser's missing-favicon 404.
+Validation commands: Live `next dev` on port 3101; HTTP CSP inspection; headless installed-Chrome console/page-error/HTTP trace; focused CSP unit test; forced shared-package declaration rebuild after clean pnpm bootstrap; complete `corepack pnpm check`; complete no-update Playwright comparison; `git diff --check`; protected-reference diff review.
+Validation results: PASS — live development page returned 200 with the expected development CSP, HMR connected, branded icon loaded, and zero browser warnings/errors/page errors/failed responses. Production CSP regression confirms no `'unsafe-eval'`; icon route resolves. Full formatting, lint, strict TypeScript/Python typecheck, all seven workspace builds, 82/82 web tests, four live web integration suites, 84/84 backend tests, performance budgets, valid 22-task plan, optimized production build, and 22/22 browser regressions passed. Existing Starlette/httpx deprecation and sandbox-only pytest-cache warnings remain non-failing. `00_reference` has no diff.
+Screenshots or output evidence: Executable CSP assertions in `apps/web/next-config-security.test.ts`; live production header/icon assertions in `apps/web/tests/visual/release-readiness.spec.ts`; branded metadata asset at `apps/web/app/icon.svg`.
+Contract approval: APPROVED. Development-only CSP allowances are not emitted by the production build, and no authentication, API, database, chart, Brand Pack, or reference contract changed.
+Known risks: Developers must restart an already-running `next dev` process after pulling this change because `next.config.ts` is loaded at server startup. Browser cache may retain the former error overlay until a hard refresh.
+Known unfinished work: None within this startup correction. Phase 22 deployment remains separately authorized and was not started.
+Recommended next action: Stop any old frontend process, run `corepack pnpm dev:web`, open the reported localhost URL, and hard-refresh once. The Next.js issue badge should be absent.
+Git checkpoint: Commit message `fix: separate development CSP and add app icon`; tag `checkpoint/local-startup-errors-fixed`.

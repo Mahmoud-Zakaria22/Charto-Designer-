@@ -1,5 +1,18 @@
 import type { NextConfig } from "next";
 
+export function buildContentSecurityPolicy(isDevelopment: boolean) {
+  const developmentScriptSources = isDevelopment ? " 'unsafe-eval'" : "";
+  const developmentConnectionSources = isDevelopment ? " ws: wss:" : "";
+
+  return (
+    "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; " +
+    "form-action 'self'; img-src 'self' data: blob:; " +
+    "font-src 'self' data:; style-src 'self' 'unsafe-inline'; " +
+    `script-src 'self' 'unsafe-inline'${developmentScriptSources}; ` +
+    `connect-src 'self'${developmentConnectionSources}`
+  );
+}
+
 const nextConfig: NextConfig = {
   ...(process.env.CHARTO_VISUAL_TEST === "1"
     ? {}
@@ -18,11 +31,9 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value:
-              "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; " +
-              "form-action 'self'; img-src 'self' data: blob:; " +
-              "font-src 'self' data:; style-src 'self' 'unsafe-inline'; " +
-              "script-src 'self' 'unsafe-inline'; connect-src 'self'",
+            value: buildContentSecurityPolicy(
+              process.env.NODE_ENV === "development",
+            ),
           },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           {

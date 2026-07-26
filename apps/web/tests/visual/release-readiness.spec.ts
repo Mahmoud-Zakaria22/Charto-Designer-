@@ -6,11 +6,17 @@ test("public shell has secure headers, landmarks, focus, and mobile containment"
   const response = await page.goto("/");
   expect(response?.headers()["x-content-type-options"]).toBe("nosniff");
   expect(response?.headers()["x-frame-options"]).toBe("DENY");
-  expect(response?.headers()["content-security-policy"]).toContain(
-    "frame-ancestors 'none'",
-  );
+  const contentSecurityPolicy =
+    response?.headers()["content-security-policy"] ?? "";
+  expect(contentSecurityPolicy).toContain("frame-ancestors 'none'");
+  expect(contentSecurityPolicy).not.toContain("'unsafe-eval'");
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("navigation")).toBeVisible();
+
+  const iconHref = await page.locator('link[rel="icon"]').getAttribute("href");
+  expect(iconHref).toBeTruthy();
+  const iconResponse = await page.request.get(iconHref!);
+  expect(iconResponse.ok()).toBe(true);
 
   await page.keyboard.press("Tab");
   const focused = page.locator(":focus");

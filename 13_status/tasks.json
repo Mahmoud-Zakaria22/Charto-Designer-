@@ -172,7 +172,7 @@
     "title": "Production Readiness",
     "owner": "QA/orchestrator",
     "status": "DONE",
-    "updated": "2026-07-26T20:55:28+00:00",
-    "notes": "Security, governance, performance, accessibility/browser, backup-restore, production build, and release-readiness gates passed."
+    "updated": "2026-07-26T23:32:47+00:00",
+    "notes": "Production readiness remains complete: security, governance, performance, accessibility/browser, backup/restore, and build gates pass; follow-up now isolates React/Turbopack unsafe-eval and websocket allowances to development only, preserves strict production CSP, and adds a validated branded favicon."
   }
 ]
