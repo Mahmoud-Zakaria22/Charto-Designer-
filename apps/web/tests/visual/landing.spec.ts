@@ -34,6 +34,38 @@ test("landing and chart showcase remain responsive on mobile", async ({
   });
 });
 
+test("hero chart hover activates the source switch and color wave", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 1000, width: 1440 });
+  await page.goto("/");
+
+  const chart = page.locator("[data-hero-chart]");
+  const toggle = page.locator("[data-hero-toggle]");
+  const bubble = page.locator("[data-hero-bubble]").first();
+  const knob = toggle.locator("span");
+  const initialLeft = await knob.evaluate(
+    (element) => getComputedStyle(element).left,
+  );
+
+  await chart.hover();
+
+  await expect
+    .poll(() => knob.evaluate((element) => getComputedStyle(element).left))
+    .not.toBe(initialLeft);
+  await expect
+    .poll(() =>
+      bubble.evaluate((element) => getComputedStyle(element).animationName),
+    )
+    .toContain("bubbleWave");
+  await page.waitForTimeout(700);
+  await page.addStyleTag({
+    content:
+      "[data-hero-chart] * { animation-play-state: paused !important; transition: none !important; }",
+  });
+  await expect(chart).toHaveScreenshot("landing-hero-hover.png");
+});
+
 test("login preserves the Charto identity", async ({ page }) => {
   await page.setViewportSize({ height: 1000, width: 1440 });
   await page.goto("/login");

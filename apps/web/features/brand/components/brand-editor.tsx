@@ -14,6 +14,7 @@ import {
   saveBrandPackAction,
 } from "@/features/brand/actions";
 import { BrandSubmitButton } from "@/features/brand/components/brand-submit-button";
+import { BrandWavePreview } from "@/features/brand/components/brand-wave-preview";
 import {
   BRAND_BODY_FONTS,
   BRAND_HEADING_FONTS,
@@ -341,6 +342,7 @@ export function BrandEditor({ data }: BrandEditorProps) {
       </section>
 
       <aside className={styles.previewColumn}>
+        <BrandWavePreview colors={previewPalette} />
         <section className={styles.previewShell} style={previewStyle}>
           <div className={styles.previewToolbar}>
             <span>Live brand preview</span>

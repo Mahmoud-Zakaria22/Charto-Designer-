@@ -387,260 +387,700 @@
   inline-size: min(100%, 38rem);
   justify-content: center;
   min-block-size: 34rem;
+  outline: none;
   position: relative;
 }
 
-.chartHalo {
-  animation: haloBreathe 6s ease-in-out infinite;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.76) 0 38%, transparent 39%),
-    conic-gradient(
-      rgba(46, 208, 191, 0.22),
-      rgba(255, 203, 30, 0.25),
-      rgba(204, 47, 103, 0.2),
-      rgba(1, 75, 99, 0.2),
-      rgba(46, 208, 191, 0.22)
-    );
-  block-size: 31rem;
+.chartScene:focus-visible {
   border-radius: 50%;
-  inline-size: 31rem;
-  opacity: 0.72;
+  outline: 3px solid var(--charto-color-aqua);
+  outline-offset: 0.5rem;
+}
+
+.chartShowcase {
+  animation:
+    chartGlow 6.5s ease-in-out infinite,
+    auroraTurn 18s linear infinite;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.7) 0 23%,
+      rgba(255, 255, 255, 0.28) 24% 41%,
+      transparent 42%
+    ),
+    conic-gradient(
+      from 210deg,
+      rgba(46, 208, 191, 0.28),
+      rgba(255, 203, 30, 0.2),
+      rgba(204, 47, 103, 0.24),
+      rgba(1, 75, 99, 0.14),
+      rgba(46, 208, 191, 0.28)
+    );
+  block-size: clamp(21.25rem, 36vw, 29.375rem);
+  border-radius: 50%;
+  box-shadow:
+    0 36px 100px rgba(20, 40, 80, 0.16),
+    0 0 70px rgba(46, 208, 191, 0.22),
+    0 0 120px rgba(204, 47, 103, 0.12),
+    inset 0 0 90px rgba(255, 255, 255, 0.58);
+  display: grid;
+  inline-size: clamp(21.25rem, 36vw, 29.375rem);
+  isolation: isolate;
+  place-items: center;
   position: absolute;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 0.7s ease;
+}
+
+.chartShowcase::before,
+.chartShowcase::after {
+  border-radius: 50%;
+  content: "";
+  inset: -7%;
+  pointer-events: none;
+  position: absolute;
+}
+
+.chartShowcase::before {
+  background:
+    radial-gradient(
+      circle at 24% 22%,
+      rgba(46, 208, 191, 0.36),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 78% 30%,
+      rgba(255, 203, 30, 0.26),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 68% 80%,
+      rgba(204, 47, 103, 0.28),
+      transparent 32%
+    );
+  animation: auroraBloom 7.2s ease-in-out infinite;
+  filter: blur(30px) saturate(1.16);
+  z-index: -1;
+}
+
+.chartShowcase::after {
+  animation: polarScan 16s linear infinite;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18),
+      transparent 34%,
+      rgba(255, 255, 255, 0.16)
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.22) 0deg 1deg,
+      transparent 1deg 20deg
+    );
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  inset: 4%;
+  mask: radial-gradient(circle, transparent 0 50%, #000 51%);
+}
+
+.chartScene:hover .chartShowcase,
+.chartScene:focus .chartShowcase {
+  box-shadow:
+    0 48px 120px rgba(20, 40, 80, 0.2),
+    0 0 92px rgba(46, 208, 191, 0.34),
+    0 0 140px rgba(204, 47, 103, 0.18),
+    inset 0 0 95px rgba(255, 255, 255, 0.7);
+  transform: translateY(-4px) scale(1.035);
 }
 
 .chartOrbit {
   animation: orbitTurn 24s linear infinite;
+  border: 1px solid rgba(1, 75, 99, 0.07);
+  border-radius: 50%;
+  inset: 11%;
+  position: absolute;
+}
+
+.chartOrbit::before,
+.chartOrbit::after {
+  block-size: 0.7rem;
+  border-radius: 50%;
+  box-shadow: 0 0 18px currentColor;
+  content: "";
+  inline-size: 0.7rem;
+  position: absolute;
+}
+
+.chartOrbit::before {
+  background: var(--charto-color-aqua);
+  color: var(--charto-color-aqua);
+  inset: -0.35rem auto auto 50%;
+}
+
+.chartOrbit::after {
+  background: var(--charto-color-gold);
+  color: var(--charto-color-gold);
+  inset: auto 10% 18% auto;
+}
+
+.chartLight {
+  background: linear-gradient(
+    transparent,
+    rgba(255, 255, 255, 0.92),
+    transparent
+  );
+  block-size: 15%;
+  border-radius: var(--charto-radius-pill);
+  filter: drop-shadow(0 0 10px var(--charto-color-aqua));
+  inline-size: 2px;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 0.35s ease;
+}
+
+.chartLight:nth-of-type(1) {
+  transform: rotate(0deg) translateY(-13rem);
+}
+
+.chartLight:nth-of-type(2) {
+  transform: rotate(60deg) translateY(-13rem);
+}
+
+.chartLight:nth-of-type(3) {
+  transform: rotate(120deg) translateY(-13rem);
+}
+
+.chartLight:nth-of-type(4) {
+  transform: rotate(180deg) translateY(-13rem);
+}
+
+.chartLight:nth-of-type(5) {
+  transform: rotate(240deg) translateY(-13rem);
+}
+
+.chartLight:nth-of-type(6) {
+  transform: rotate(300deg) translateY(-13rem);
+}
+
+.chartScene:hover .chartLight,
+.chartScene:focus .chartLight {
+  animation: lightPulse 1.15s ease-in-out infinite alternate;
+  opacity: 0.86;
+}
+
+.interactivePie {
+  animation:
+    pieFloat 4.8s ease-in-out infinite,
+    chartWheelShift 14s linear infinite;
   background:
-    repeating-conic-gradient(
-      from 2deg,
-      rgba(255, 255, 255, 0.4) 0 1deg,
-      transparent 1deg 13deg
+    radial-gradient(
+      circle at 42% 38%,
+      rgba(255, 255, 255, 0.28),
+      transparent 24%
     ),
-    rgba(255, 255, 255, 0.16);
-  block-size: 28rem;
-  border: 1px solid rgba(255, 255, 255, 0.58);
+    conic-gradient(
+      from -32deg,
+      var(--charto-color-aqua) 0 24%,
+      var(--charto-color-teal) 24% 49%,
+      var(--charto-color-coral) 49% 70%,
+      var(--charto-color-orange) 70% 86%,
+      var(--charto-color-gold) 86% 100%
+    );
+  block-size: 66%;
   border-radius: 50%;
   box-shadow:
-    0 28px 70px rgba(20, 40, 80, 0.16),
-    inset 0 0 0 1.1rem rgba(255, 255, 255, 0.12);
-  inline-size: 28rem;
-  position: absolute;
-}
-
-.orbitTick {
-  background: rgba(255, 255, 255, 0.5);
-  block-size: 50%;
-  inline-size: 1px;
-  inset: 0 auto auto 50%;
-  position: absolute;
-  transform-origin: 50% 100%;
-}
-
-.orbitTick:nth-child(2) {
-  transform: rotate(45deg);
-}
-
-.orbitTick:nth-child(3) {
-  transform: rotate(90deg);
-}
-
-.orbitTick:nth-child(4) {
-  transform: rotate(135deg);
-}
-
-.orbitTick:nth-child(5) {
-  transform: rotate(180deg);
-}
-
-.orbitTick:nth-child(6) {
-  transform: rotate(225deg);
-}
-
-.orbitTick:nth-child(7) {
-  transform: rotate(270deg);
-}
-
-.orbitTick:nth-child(8) {
-  transform: rotate(315deg);
-}
-
-.chartShowcase {
-  animation: chartBreathe 6s ease-in-out infinite;
-  block-size: 20rem;
-  filter: drop-shadow(0 28px 40px rgba(1, 75, 99, 0.2));
-  inline-size: 20rem;
+    0 28px 70px rgba(20, 40, 80, 0.2),
+    0 0 70px rgba(46, 208, 191, 0.2),
+    inset 0 0 30px rgba(255, 255, 255, 0.26);
+  display: grid;
+  inline-size: 66%;
+  place-items: center;
   position: relative;
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1),
+    box-shadow 0.7s ease;
 }
 
-.donut {
-  animation: donutTurn 18s linear infinite;
-  background: conic-gradient(
-    from -30deg,
-    var(--charto-color-aqua) 0 15%,
-    var(--charto-color-teal) 15% 42%,
-    var(--charto-color-coral) 42% 60%,
-    var(--charto-color-orange) 60% 74%,
-    var(--charto-color-gold) 74% 86%,
-    var(--charto-color-aqua) 86% 100%
-  );
-  block-size: 100%;
+.interactivePie::before {
+  background:
+    radial-gradient(
+      circle at 38% 30%,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0.9)
+    ),
+    linear-gradient(135deg, rgba(46, 208, 191, 0.08), rgba(204, 47, 103, 0.08));
   border-radius: 50%;
-  inline-size: 100%;
-  position: relative;
-}
-
-.donut::after {
-  background: rgba(255, 255, 255, 0.9);
-  block-size: 58%;
-  border-radius: 50%;
-  box-shadow: inset 0 0 36px rgba(1, 75, 99, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(16, 32, 51, 0.06);
   content: "";
-  inline-size: 58%;
-  inset: 21%;
+  inset: 18%;
   position: absolute;
 }
 
-.donutCore {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  inset: 50% auto auto 50%;
+.chartScene:hover .interactivePie,
+.chartScene:focus .interactivePie {
+  box-shadow:
+    0 32px 70px rgba(20, 40, 80, 0.2),
+    0 0 95px rgba(46, 208, 191, 0.26);
+  transform: scale(1.045) rotate(20deg);
+}
+
+.pieSheen {
+  animation: sheenSweep 5.5s ease-in-out infinite;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 42%,
+    transparent 58%
+  );
+  border-radius: 50%;
+  inset: 5%;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  pointer-events: none;
   position: absolute;
-  transform: translate(-50%, -42%);
-  z-index: 2;
+  transform: translateX(-38%) rotate(18deg);
 }
 
 .chartToggle {
-  align-items: center;
-  background: rgba(255, 255, 255, 0.9);
-  block-size: 4.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.38);
+  block-size: 4.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: var(--charto-radius-pill);
-  box-shadow: var(--charto-shadow-md);
-  display: flex;
-  inline-size: 8.5rem;
-  justify-content: center;
+  box-shadow:
+    inset 0 0 30px rgba(255, 255, 255, 0.36),
+    0 18px 38px rgba(20, 40, 80, 0.18),
+    0 0 26px rgba(46, 208, 191, 0.12);
+  inline-size: 43%;
+  min-inline-size: 8.875rem;
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
 }
 
-.chartMonogram {
+.chartToggle::before {
+  background: linear-gradient(
+    90deg,
+    var(--charto-color-aqua),
+    rgba(255, 255, 255, 0.72)
+  );
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-100%);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toggleButton {
   align-items: center;
   background: white;
-  block-size: 3rem;
+  block-size: 3.75rem;
   border-radius: 50%;
-  box-shadow: 0 8px 20px rgba(20, 40, 80, 0.14);
+  box-shadow: 0 10px 22px rgba(20, 40, 80, 0.2);
   color: var(--charto-color-deep-navy);
-  display: inline-flex;
+  display: flex;
   font-family: var(--charto-font-display);
-  font-size: 1.75rem;
+  font-size: 2.25rem;
   font-weight: 950;
-  inline-size: 3rem;
+  inline-size: 3.75rem;
+  inset: 0.4375rem auto auto 0.4375rem;
   justify-content: center;
+  letter-spacing: -0.12em;
+  line-height: 1;
+  position: absolute;
+  transition:
+    left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.7s ease;
+  z-index: 2;
+}
+
+.chartScene:hover .chartToggle::before,
+.chartScene:focus .chartToggle::before {
+  transform: translateX(0);
+}
+
+.chartScene:hover .toggleButton,
+.chartScene:focus .toggleButton {
+  box-shadow:
+    0 0 25px rgba(46, 208, 191, 0.58),
+    0 0 70px rgba(46, 208, 191, 0.26),
+    0 0 110px rgba(204, 47, 103, 0.18);
+  left: calc(100% - 4.1875rem);
+  transform: rotate(12deg);
 }
 
 .miniBars {
   align-items: end;
+  block-size: 2.125rem;
   display: flex;
-  gap: 0.45rem;
-  margin-block-start: 1.65rem;
+  gap: 0.375rem;
+  inset: auto 22% 22%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
 }
 
-.miniBars span {
-  animation: barPulse 1.8s ease-in-out infinite alternate;
+.miniBars i {
+  animation: miniBarDance 2.8s ease-in-out infinite;
   background: linear-gradient(
     180deg,
-    var(--charto-color-aqua),
-    var(--charto-color-deep-navy)
+    var(--charto-color-deep-navy),
+    var(--charto-color-aqua)
   );
-  block-size: 1.6rem;
-  border-radius: var(--charto-radius-pill) var(--charto-radius-pill) 0 0;
-  inline-size: 2.5rem;
+  block-size: 36%;
+  border-radius: var(--charto-radius-pill) var(--charto-radius-pill) 0.25rem
+    0.25rem;
+  box-shadow: 0 8px 16px rgba(1, 75, 99, 0.16);
+  flex: 1;
 }
 
-.miniBars span:nth-child(2) {
+.miniBars i:nth-child(2) {
   animation-delay: 180ms;
   background: linear-gradient(
     180deg,
     var(--charto-color-coral),
     var(--charto-color-orange)
   );
-  block-size: 2.4rem;
+  block-size: 76%;
 }
 
-.miniBars span:nth-child(3) {
+.miniBars i:nth-child(3) {
   animation-delay: 360ms;
   background: linear-gradient(
     180deg,
     var(--charto-color-gold),
     var(--charto-color-orange)
   );
-  block-size: 1.8rem;
+  block-size: 54%;
 }
 
-.miniBars span:nth-child(4) {
+.miniBars i:nth-child(4) {
   animation-delay: 540ms;
-  block-size: 3rem;
+  block-size: 92%;
 }
 
 .orbitLabel {
-  background: rgba(255, 255, 255, 0.88);
+  animation: labelOrbit 6.8s ease-in-out infinite;
+  background: rgba(255, 255, 255, 0.78);
   border-radius: var(--charto-radius-pill);
-  box-shadow: var(--charto-shadow-xs);
+  box-shadow: 0 10px 24px rgba(20, 40, 80, 0.14);
   color: var(--charto-color-deep-navy);
   font-size: 0.62rem;
-  font-weight: 900;
-  padding: 0.35rem 0.6rem;
+  font-weight: 950;
+  padding: 0.3125rem 0.5rem;
   position: absolute;
+  z-index: 6;
 }
 
 .orbitLabelBrand {
-  inset: 30% auto auto -3%;
+  inset: 36% auto auto 6%;
 }
 
 .orbitLabelMotion {
-  inset: 42% -7% auto auto;
+  animation-delay: -2.4s;
+  inset: 56% 5% auto auto;
 }
 
 .metricCard {
-  animation: metricFloat 5s ease-in-out infinite;
-  backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: metricFloat 5.8s ease-in-out infinite;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: var(--charto-radius-md);
-  box-shadow: var(--charto-shadow-md);
+  box-shadow:
+    0 18px 38px rgba(20, 40, 80, 0.16),
+    inset 0 0 18px rgba(255, 255, 255, 0.52);
   display: grid;
-  padding: 0.75rem 0.9rem;
+  min-inline-size: 5.125rem;
+  padding: 0.625rem 0.75rem;
   position: absolute;
-  z-index: 4;
+  z-index: 8;
 }
 
 .metricCard strong {
   color: var(--charto-color-deep-navy);
   font-family: var(--charto-font-display);
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   line-height: 1;
 }
 
 .metricCard span {
   color: var(--charto-color-muted);
-  font-size: 0.57rem;
+  font-size: 0.625rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
-  margin-block-start: 0.25rem;
+  letter-spacing: 0.04em;
+  margin-block-start: 0.1rem;
   text-transform: uppercase;
 }
 
 .metricReady {
-  inset: 17% auto auto 2%;
+  inset: 18% auto auto -8%;
 }
 
 .metricColors {
-  animation-delay: 700ms;
-  inset: 24% 1% auto auto;
+  animation-delay: -1.3s;
+  inset: 28% -9% auto auto;
 }
 
 .metricExport {
+  animation-delay: -2.2s;
+  inset: auto 2% 2% auto;
+}
+
+.chartBubble {
+  --bubble-size: 0.625rem;
+  --s1: 0.58;
+  --s2: 1.08;
+  --s3: 0.46;
+  --x1: -3rem;
+  --x2: -9.5rem;
+  --x3: -16.875rem;
+  --y1: -5.75rem;
+  --y2: -11.875rem;
+  --y3: -20.625rem;
+  background: currentColor;
+  block-size: var(--bubble-size);
+  border-radius: 50%;
+  box-shadow: 0 0 18px currentColor;
+  inline-size: var(--bubble-size);
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 10;
+}
+
+.chartBubble:nth-child(1) {
+  --bubble-size: 0.9375rem;
+  --s1: 0.72;
+  --s2: 1.18;
+  --s3: 0.5;
+  --x1: -9.375rem;
+  --x2: -22.5rem;
+  --x3: -40.625rem;
+  --y1: -2.375rem;
+  --y2: -7.625rem;
+  --y3: -14.6875rem;
+  color: var(--charto-color-aqua);
+  inset: 25% auto auto 30%;
+}
+
+.chartBubble:nth-child(2) {
+  --bubble-size: 0.4375rem;
+  --s1: 0.62;
+  --s2: 1.35;
+  --s3: 0.42;
+  --x1: -11.5625rem;
+  --x2: -26.875rem;
+  --x3: -43.75rem;
+  --y1: -3.125rem;
+  --y2: -2.25rem;
+  --y3: -10.9375rem;
+  color: var(--charto-color-gold);
+  inset: 22% auto auto 65%;
+}
+
+.chartBubble:nth-child(3) {
+  --bubble-size: 1.125rem;
+  --s1: 0.54;
+  --s2: 1;
+  --s3: 0.36;
+  --x1: -13.125rem;
+  --x2: -28.4375rem;
+  --x3: -47.8125rem;
+  --y1: -4.375rem;
+  --y2: -10.75rem;
+  --y3: -18.75rem;
+  color: var(--charto-color-coral);
+  inset: 50% auto auto 74%;
+}
+
+.chartBubble:nth-child(4) {
+  --bubble-size: 0.6875rem;
+  --s1: 0.7;
+  --s2: 1.22;
+  --s3: 0.46;
+  --x1: -10.3125rem;
+  --x2: -25.625rem;
+  --x3: -43.125rem;
+  --y1: -6.125rem;
+  --y2: -5.375rem;
+  --y3: -17.1875rem;
+  color: var(--charto-color-orange);
+  inset: 74% auto auto 55%;
+}
+
+.chartBubble:nth-child(5) {
+  --bubble-size: 0.3125rem;
+  --s1: 0.95;
+  --s2: 1.7;
+  --s3: 0.55;
+  --x1: -8.4375rem;
+  --x2: -24.375rem;
+  --x3: -45.9375rem;
+  --y1: -2.625rem;
+  --y2: -9.25rem;
+  --y3: -16.25rem;
+  color: var(--charto-color-aqua);
+  inset: 61% auto auto 24%;
+}
+
+.chartBubble:nth-child(6) {
+  --bubble-size: 0.5625rem;
+  --s1: 0.66;
+  --s2: 1.1;
+  --s3: 0.4;
+  --x1: -10.9375rem;
+  --x2: -21.875rem;
+  --x3: -39.375rem;
+  --y1: -1.75rem;
+  --y2: -6.5625rem;
+  --y3: -13.75rem;
+  color: var(--charto-color-gold);
+  inset: 42% auto auto 45%;
+}
+
+.chartBubble:nth-child(7) {
+  --bubble-size: 0.8125rem;
+  --s1: 0.58;
+  --s2: 1.24;
+  --s3: 0.42;
+  --x1: -14.375rem;
+  --x2: -31.875rem;
+  --x3: -52.1875rem;
+  --y1: -1.125rem;
+  --y2: -7.75rem;
+  --y3: -12.8125rem;
+  color: var(--charto-color-aqua);
+  inset: 28% auto auto 52%;
+}
+
+.chartBubble:nth-child(8) {
+  --bubble-size: 0.375rem;
+  --s1: 0.9;
+  --s2: 1.55;
+  --s3: 0.52;
+  --x1: -12.8125rem;
+  --x2: -30.3125rem;
+  --x3: -49.375rem;
+  --y1: -2.25rem;
+  --y2: -3rem;
+  --y3: -10.9375rem;
+  color: var(--charto-color-coral);
+  inset: 33% auto auto 43%;
+}
+
+.chartBubble:nth-child(9) {
+  --bubble-size: 1.25rem;
+  --s1: 0.45;
+  --s2: 0.96;
+  --s3: 0.28;
+  --x1: -16.25rem;
+  --x2: -34.6875rem;
+  --x3: -56.25rem;
+  --y1: -3.25rem;
+  --y2: -10rem;
+  --y3: -20.625rem;
+  color: var(--charto-color-gold);
+  inset: 58% auto auto 58%;
+}
+
+.chartBubble:nth-child(10) {
+  --bubble-size: 0.5rem;
+  --s1: 0.78;
+  --s2: 1.42;
+  --s3: 0.38;
+  --x1: -11.875rem;
+  --x2: -29.375rem;
+  --x3: -48.75rem;
+  --y1: -5.5rem;
+  --y2: -6.375rem;
+  --y3: -19.375rem;
+  color: var(--charto-color-orange);
+  inset: 67% auto auto 39%;
+}
+
+.chartBubble:nth-child(11) {
+  --bubble-size: 0.75rem;
+  --s1: 0.54;
+  --s2: 1.18;
+  --s3: 0.34;
+  --x1: -17.1875rem;
+  --x2: -36.5625rem;
+  --x3: -60rem;
+  --y1: -1.25rem;
+  --y2: -5.25rem;
+  --y3: -12.5rem;
+  color: var(--charto-color-aqua);
+  inset: 50% auto auto 50%;
+}
+
+.chartBubble:nth-child(12) {
+  --bubble-size: 0.25rem;
+  --s1: 1.2;
+  --s2: 2.1;
+  --s3: 0.64;
+  --x1: -15rem;
+  --x2: -34.0625rem;
+  --x3: -57.8125rem;
+  --y1: 0.5rem;
+  --y2: -2.25rem;
+  --y3: -7.8125rem;
+  color: var(--charto-color-gold);
+  inset: 47% auto auto 47%;
+}
+
+.chartScene:hover .chartBubble,
+.chartScene:focus .chartBubble {
+  animation: bubbleWave 3.2s cubic-bezier(0.2, 0.78, 0.18, 1) infinite;
+}
+
+.chartBubble:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.chartBubble:nth-child(2) {
+  animation-delay: 0.28s;
+}
+
+.chartBubble:nth-child(3) {
+  animation-delay: 0.51s;
+}
+
+.chartBubble:nth-child(4) {
+  animation-delay: 0.74s;
+}
+
+.chartBubble:nth-child(5) {
+  animation-delay: 0.97s;
+}
+
+.chartBubble:nth-child(6) {
   animation-delay: 1.2s;
-  inset: auto 9% 16% auto;
+}
+
+.chartBubble:nth-child(7) {
+  animation-delay: 0.14s;
+}
+
+.chartBubble:nth-child(8) {
+  animation-delay: 0.39s;
+}
+
+.chartBubble:nth-child(9) {
+  animation-delay: 0.64s;
+}
+
+.chartBubble:nth-child(10) {
+  animation-delay: 0.89s;
+}
+
+.chartBubble:nth-child(11) {
+  animation-delay: 1.14s;
+}
+
+.chartBubble:nth-child(12) {
+  animation-delay: 1.39s;
 }
 
 .analyticsPill {
@@ -803,10 +1243,9 @@
   }
 }
 
-@keyframes haloBreathe {
+@keyframes chartGlow {
   50% {
-    opacity: 0.9;
-    transform: scale(1.04);
+    filter: saturate(1.12) brightness(1.02);
   }
 }
 
@@ -816,27 +1255,133 @@
   }
 }
 
-@keyframes chartBreathe {
-  50% {
-    transform: translateY(-8px) scale(1.02);
+@keyframes auroraTurn {
+  to {
+    filter: hue-rotate(12deg) saturate(1.08);
   }
 }
 
-@keyframes donutTurn {
+@keyframes auroraBloom {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.98) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08) rotate(16deg);
+  }
+}
+
+@keyframes polarScan {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes barPulse {
-  to {
+@keyframes pieFloat {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes chartWheelShift {
+  0%,
+  100% {
+    filter: saturate(1) brightness(1);
+  }
+
+  50% {
+    filter: saturate(1.18) brightness(1.04);
+  }
+}
+
+@keyframes sheenSweep {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(-42%) rotate(18deg);
+  }
+
+  45% {
+    opacity: 0.72;
+    transform: translateX(42%) rotate(18deg);
+  }
+}
+
+@keyframes miniBarDance {
+  0%,
+  100% {
     transform: scaleY(0.72);
+  }
+
+  50% {
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes labelOrbit {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(10px, -12px, 0);
+  }
+}
+
+@keyframes lightPulse {
+  to {
+    filter: drop-shadow(0 0 18px var(--charto-color-aqua)) brightness(1.18);
+    opacity: 1;
   }
 }
 
 @keyframes metricFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes bubbleWave {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.42) rotate(0deg);
+  }
+
+  10% {
+    opacity: 0.96;
+    transform: translate3d(-54px, 6px, 0) scale(0.58) rotate(8deg);
+  }
+
+  28% {
+    transform: translate3d(var(--x1), var(--y1), 0) scale(var(--s1))
+      rotate(18deg);
+  }
+
+  52% {
+    opacity: 0.88;
+    transform: translate3d(var(--x2), var(--y2), 0) scale(var(--s2))
+      rotate(-18deg);
+  }
+
+  76% {
+    opacity: 0.52;
+    transform: translate3d(var(--x3), var(--y3), 0) scale(var(--s3))
+      rotate(28deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--x3) - 180px), calc(var(--y3) - 40px), 0)
+      scale(0.22) rotate(48deg);
   }
 }
 
@@ -961,14 +1506,37 @@
 @media (prefers-reduced-motion: reduce) {
   .heroAura,
   .badge span,
-  .chartHalo,
   .chartOrbit,
   .chartShowcase,
-  .donut,
-  .miniBars span,
+  .chartShowcase::before,
+  .chartShowcase::after,
+  .interactivePie,
+  .pieSheen,
+  .miniBars i,
+  .orbitLabel,
   .metricCard,
-  .spark {
+  .spark,
+  .chartBubble,
+  .chartLight {
     animation: none;
+  }
+
+  .chartScene:hover .chartShowcase,
+  .chartScene:focus .chartShowcase,
+  .chartScene:hover .interactivePie,
+  .chartScene:focus .interactivePie {
+    transform: none;
+  }
+
+  .chartScene:hover .toggleButton,
+  .chartScene:focus .toggleButton {
+    left: 0.4375rem;
+    transform: none;
+  }
+
+  .chartScene:hover .chartToggle::before,
+  .chartScene:focus .chartToggle::before {
+    transform: translateX(-100%);
   }
 
   .launchLink:hover,

@@ -673,3 +673,23 @@ Known risks: Production still requires TLS termination, managed unique secrets a
 Known unfinished work: Phase 22 staging and production deployment only. No Phase 22 files, infrastructure, public domains, staging/production secrets, or deployments were created.
 Recommended next action: STOP. Under separate explicit authorization, execute only Phase 22 — Staging and Production Deployment. Begin from checkpoint `checkpoint/production-readiness-complete`, supply real infrastructure choices and secrets through managed deployment configuration, run staging smoke tests, then obtain launch approval.
 Git checkpoint: Commit message `chore: complete production readiness`; tag `checkpoint/production-readiness-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: Post-Phase 21 visual fidelity correction — Hero and Brand Pack
+Task: TASK-020 / TASK-030 follow-up
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: Landing hero component/styles/tests/snapshots; Brand Pack editor component/styles/tests; canonical task/status/handoff records.
+Changed files: Rebuilt the landing hero chart composition from the protected reference behavior; added a palette-driven interactive Brand Pack wave canvas; expanded unit and Playwright regression coverage; refreshed the approved desktop/mobile landing baselines and added a hover-state baseline; updated TASK-020 and TASK-030 completion notes.
+Completed behavior: The hero now preserves the source multi-layer pie, aurora/orbit motion, floating metrics, sheen, dancing mini-bars, radial lights, and 12 staggered color bubbles. Hovering or focusing the chart activates the color-bubble wave and moves the Charto switch knob from left to right with the source 700 ms emphasized timing and glow treatment. The Brand Pack now displays the source-inspired layered wavy palette stage; it redraws immediately from the six live Brand Pack colors, follows the pointer with eased ripple/bulge behavior, updates its primary/color metrics, and keeps a static attractive composition when reduced motion is requested.
+Validation commands: `corepack pnpm --filter @charto/web typecheck`; `corepack pnpm --filter @charto/web lint`; `corepack pnpm --filter @charto/web test`; Playwright snapshot update followed by no-update comparison; complete `corepack pnpm check` with the repository `.venv/Scripts` on `PATH`; `git diff --check`; protected-reference diff/hash review.
+Validation results: PASS — 38/38 web test files and 82/82 tests; all seven workspace package lint/typecheck/build tasks; four live web integration suites; 84/84 Python tests; 22/22 Playwright desktop/mobile/interaction/reduced-motion/security regressions; optimized Next.js production build; performance budgets; valid 22-task plan; no whitespace errors. Existing Starlette/httpx deprecation and sandbox-only pytest-cache warnings remain non-failing. Protected references have no diff and retain SHA-256 `02B81ECB790BB3A03D23E14614499E00AF4D28F62229618EB40D343E9F51FCE5` and `37645D878892DD98F49F0F0FB092F114F504E6494CC8A2C89C3ED2BAB791CC64`.
+Screenshots or output evidence: `apps/web/tests/visual/landing.spec.ts-snapshots/landing-desktop-win32.png`; `apps/web/tests/visual/landing.spec.ts-snapshots/landing-mobile-win32.png`; `apps/web/tests/visual/landing.spec.ts-snapshots/landing-hero-hover-win32.png`; executable hover assertions in `apps/web/tests/visual/landing.spec.ts`; Brand Pack wave assertions in `apps/web/features/brand/components/brand-editor.test.tsx`.
+Contract approval: APPROVED. The correction changes presentation only; it does not alter Brand Pack persistence, chart specifications, data contracts, authentication, or protected references.
+Known risks: The Brand Pack page remains authentication/project/database gated as designed. Its wave canvas is covered by component behavior tests; the public hero has the direct browser visual baseline because it is available without seeded authenticated state.
+Known unfinished work: None within this visual fidelity correction. Phase 22 deployment remains separately authorized and was not started.
+Recommended next action: Manually inspect the landing hero at `/`, hover or keyboard-focus the chart to see the switch and emitted color wave, then open an authenticated project Brand Pack to move the pointer across the live palette waves. Do not start deployment without separate authorization.
+Git checkpoint: Commit message `fix: restore reference motion and brand waves`; tag `checkpoint/reference-motion-fidelity-restored`.

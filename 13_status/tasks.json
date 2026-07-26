@@ -28,8 +28,8 @@
     "title": "Landing and Authentication",
     "owner": "Landing/auth agent",
     "status": "DONE",
-    "updated": "2026-07-26T00:26:48+00:00",
-    "notes": "Preserved Charto landing hero, managed Supabase SSR authentication, recovery, protected workspace boundary, responsive/reduced-motion behavior, 16 auth/UI tests, and 4 production visual regressions completed"
+    "updated": "2026-07-26T21:13:25+00:00",
+    "notes": "Preserved Charto landing hero, managed Supabase SSR authentication, recovery, protected workspace boundary, responsive/reduced-motion behavior, and production visual regressions; post-completion fidelity correction restores the original hero switch, hover color-bubble wave, radial lights, and mini-bars."
   },
   {
     "id": "TASK-025",
@@ -44,8 +44,8 @@
     "title": "Brand Pack Setup",
     "owner": "Brand agent",
     "status": "DONE",
-    "updated": "2026-07-26T04:34:13+00:00",
-    "notes": "Phase 5 complete: authorized project-specific versioned Brand Packs, preserved transparent PNG/SVG originals, live palette/typography/chart-default preview, chart override contract, 35 web tests and 3 live Brand Pack authorization tests pass"
+    "updated": "2026-07-26T21:13:25+00:00",
+    "notes": "Authorized project-specific versioned Brand Packs preserve original logos, palette, typography, chart defaults, and overrides; post-completion fidelity correction adds the interactive palette-driven wave canvas, pointer ripple, live metrics, focus support, and reduced-motion fallback."
   },
   {
     "id": "TASK-040",

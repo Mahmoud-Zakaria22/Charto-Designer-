@@ -37,6 +37,14 @@ describe("BrandEditor", () => {
       ).getAllByText("42")[0],
     ).toBeVisible();
     expect(
+      screen.getByRole("img", { name: "Interactive brand color waves" }),
+    ).toBeVisible();
+    expect(
+      within(
+        screen.getByRole("img", { name: "Interactive brand color waves" }),
+      ).getByText("6"),
+    ).toBeVisible();
+    expect(
       container.querySelector('input[name="lockBrandColors"]'),
     ).toBeChecked();
   });
