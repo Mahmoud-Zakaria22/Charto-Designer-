@@ -1,0 +1,17 @@
+{
+  "categoryField": "month",
+  "correlationField": "marketDemand",
+  "datasetVersionId": "50000000-0000-0000-0000-000000000001",
+  "driverFields": ["campaignSpend", "marketDemand", "priceIndex"],
+  "rows": [
+    {"campaignSpend": 1, "marketDemand": 20, "month": "Jan", "priceIndex": 102, "revenue": 10},
+    {"campaignSpend": 2, "marketDemand": 24, "month": "Feb", "priceIndex": 95, "revenue": 12},
+    {"campaignSpend": 3, "marketDemand": 28, "month": "Mar", "priceIndex": 108, "revenue": 14},
+    {"campaignSpend": 4, "marketDemand": 32, "month": "Apr", "priceIndex": 91, "revenue": 16},
+    {"campaignSpend": 5, "marketDemand": 36, "month": "May", "priceIndex": 105, "revenue": 18},
+    {"campaignSpend": 6, "marketDemand": 40, "month": "Jun", "priceIndex": 99, "revenue": 20},
+    {"campaignSpend": 20, "marketDemand": 200, "month": "Jul", "priceIndex": 101, "revenue": 100}
+  ],
+  "targetValue": 80,
+  "valueField": "revenue"
+}

@@ -145,11 +145,19 @@
   },
   {
     "id": "TASK-110",
-    "title": "Insights Providers",
+    "title": "Deterministic Insight Engine",
     "owner": "Insights agent",
+    "status": "DONE",
+    "updated": "2026-07-26T20:03:23+00:00",
+    "notes": "Pure offline deterministic insight engine, numerical evidence, edit/hide presentation surface, and full validation passed."
+  },
+  {
+    "id": "TASK-115",
+    "title": "Optional Insight Providers",
+    "owner": "Insights/AI agent",
     "status": "NOT_STARTED",
     "updated": "",
-    "notes": ""
+    "notes": "Tracking-only Phase 19 placeholder; no implementation authorized."
   },
   {
     "id": "TASK-120",

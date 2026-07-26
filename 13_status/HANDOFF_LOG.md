@@ -600,3 +600,23 @@ Known risks: The process route is the explicit worker claim boundary; production
 Known unfinished work: None within Phase 17. Deterministic insight generation, editable/hideable insight UI, AI assistance, collaboration, billing, observability, and every later phase remain unstarted.
 Recommended next action: Under the user’s explicit sequential authorization, create and verify the Phase 17 checkpoint, then execute only Phase 18 — Deterministic Insight Engine. Keep calculations pure, reproducible, numerically tested, editable/hideable, and fully usable with AI disabled.
 Git checkpoint: Commit message `feat: add deterministic export engine`; tag `checkpoint/export-engine-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 18 — Deterministic Insight Engine
+Task: TASK-110
+Agent: Insights agent / orchestrator
+Status: DONE
+Branch or worktree: `phase-18-deterministic-insights`
+Allowed paths: `services/python-api/app/insights/**`; deterministic insight fixtures and tests; `apps/web/features/insights/**`; visual-test-only `apps/web/app/insights/**`; `docs/insights/**`; `TASK-110`; tracking-only `TASK-115`; canonical status and append-only handoff; narrow quality wiring.
+Changed files: Added pure, typed deterministic insight contracts and a numerical engine; a business-performance fixture and fail-safe/reproducibility tests; a visual-review-only insight panel with editable display copy, hide/restore controls, expandable evidence, and an explicit AI-disabled status; Phase 18 documentation; a tracking-only Phase 19 provider placeholder; and canonical status/quality updates.
+Completed behavior: From normalized rows and declared column mappings, the engine deterministically produces highest/lowest value, absolute/percentage change, trend direction, target variance, contribution share, concentration, outliers, correlation warnings, top category, and top driver. Evidence contains calculation metadata and remains immutable. Output ordering and identifiers derive from canonical inputs, so equivalent requests produce byte-stable structured output. The UI allows presentation text edits and hide/restore actions without altering the deterministic evidence. No model, provider configuration, prompt, network call, or AI dependency is present; insight behavior remains usable with AI disabled.
+Validation commands: `pnpm check`; `python scripts/validate_plan.py`; `git diff --check`; protected-reference diff review.
+Validation results: PASS — Prettier check, lint, strict TypeScript/Python type checks, 35 web test files / 77 tests, four workspace integration suites, 72 Python tests including four Phase 18 deterministic insight tests, and the optimized Next.js production build all passed. The plan package validates with 21 tasks; whitespace validation passed; `00_reference` has no diff. The existing Starlette/httpx deprecation and sandbox-only pytest cache-write warnings remain non-failing.
+Screenshots or output evidence: The gated review route is `apps/web/app/insights/page.tsx`; behavior assertions are in `apps/web/features/insights/insight-panel.test.tsx`; engine evidence is in `services/python-api/tests/test_deterministic_insights.py`; operating boundaries are documented in `docs/insights/README.md`.
+Contract approval: APPROVED. Phase 19 may add optional provider adapters only behind this deterministic foundation. It must retain the offline result as functional without a provider, never mutate numerical evidence, and keep external/provider access explicitly optional.
+Known risks: The visual route is deliberately gated by `CHARTO_VISUAL_TEST=1` pending a future authorized production workspace integration. Persisting user-specific insight display edits/hide choices is later workspace-persistence work and is not implied by this Phase 18 in-session panel.
+Known unfinished work: Optional insight providers, any LLM configuration, provider networking, persistence of presentation preferences, and every Phase 19+ feature remain NOT_STARTED.
+Recommended next action: STOP. Under separate explicit authorization, execute only Phase 19 / `TASK-115` — Optional Insight Providers. Preserve deterministic offline operation, provider opt-in, evidence immutability, and clear disabled/failure UX. Do not start Phase 20.
+Git checkpoint: Commit message `feat: deliver deterministic insight engine`; tag `checkpoint/deterministic-insights-complete`.

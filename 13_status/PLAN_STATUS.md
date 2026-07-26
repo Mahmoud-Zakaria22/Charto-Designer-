@@ -4,12 +4,12 @@
 
 ## Overall
 
-- Total tasks: 20
+- Total tasks: 21
 - Not started: 2
 - In progress: 0
 - Blocked: 0
 - In review: 0
-- Done: 18
+- Done: 19
 
 ## Tasks
 
@@ -33,12 +33,13 @@
 | TASK-090 | Template Import Foundation | Template backend agent / orchestrator | DONE | 2026-07-26T17:06:51+00:00 | Phase 15 complete: admin-authorized immutable PPTX import, safe OPC inspection, theme/media/slot extraction, SVG previews, append-only versions, publish lifecycle, real two-slide PostgreSQL gate, 60 Python tests, and full quality gate pass |
 | TASK-095 | Template Catalog and Slide Canvas | Template frontend agent | DONE | 2026-07-26T18:53:47+00:00 | Published catalog, editable snapping canvas, immutable autosave/reopen, authorization, UI/DB/visual gates passed. |
 | TASK-100 | Export Engine | Export agent | DONE | 2026-07-26T19:09:27+00:00 | PNG/SVG/PDF, editable/fallback PPTX, self-contained HTML/dashboard, async jobs/history/retry, golden and live gates passed. |
-| TASK-110 | Insights Providers | Insights agent | NOT_STARTED | - | - |
+| TASK-110 | Deterministic Insight Engine | Insights agent | DONE | 2026-07-26T20:03:23+00:00 | Pure offline deterministic insight engine, numerical evidence, edit/hide presentation surface, and full validation passed. |
+| TASK-115 | Optional Insight Providers | Insights/AI agent | NOT_STARTED | - | Tracking-only Phase 19 placeholder; no implementation authorized. |
 | TASK-120 | Production Readiness | QA/orchestrator | NOT_STARTED | - | - |
 
 ## Current checkpoint
 
-- Last completed task: TASK-100
-- Active task: TASK-110
-- Exact next action: Start TASK-110
+- Last completed task: TASK-110
+- Active task: TASK-115
+- Exact next action: Start TASK-115
 - Resume prompt: Read AGENTS.md, the active task file, this status file, and the latest handoff; inspect Git before editing.

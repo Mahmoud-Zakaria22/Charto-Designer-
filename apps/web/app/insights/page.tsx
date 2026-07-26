@@ -1,0 +1,8 @@
+import { notFound } from "next/navigation";
+
+import { InsightPanel } from "@/features/insights/insight-panel";
+
+export default function InsightsPage() {
+  if (process.env.CHARTO_VISUAL_TEST !== "1") notFound();
+  return <InsightPanel />;
+}
