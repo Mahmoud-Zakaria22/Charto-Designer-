@@ -15,6 +15,7 @@
     "test:workspace:integration": "vitest run --config vitest.workspace.config.ts"
   },
   "dependencies": {
+    "@charto/chart-core": "workspace:*",
     "@charto/contracts": "workspace:*",
     "@charto/design-system": "workspace:*",
     "@supabase/ssr": "catalog:",
@@ -23,6 +24,7 @@
     "postgres": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "chart.js": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

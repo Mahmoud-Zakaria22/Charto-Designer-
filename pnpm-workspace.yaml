@@ -16,6 +16,9 @@ catalog:
   "@types/node": 26.1.1
   "@types/react": 19.2.17
   "@types/react-dom": 19.2.3
+  chart.js: 4.5.1
+  chartjs-chart-treemap: 4.2.0
+  chartjs-plugin-datalabels: 2.2.0
   eslint: 9.39.5
   eslint-config-next: 16.2.12
   jsdom: 29.1.1

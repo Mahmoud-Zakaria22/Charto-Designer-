@@ -18,7 +18,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "dependencies": {
-    "@charto/contracts": "workspace:*"
+    "@charto/contracts": "workspace:*",
+    "chart.js": "catalog:",
+    "chartjs-chart-treemap": "catalog:",
+    "chartjs-plugin-datalabels": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

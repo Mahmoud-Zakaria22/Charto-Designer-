@@ -368,3 +368,59 @@ Known unfinished work: None within Phase 9. Chart.js migration, chart state/cont
 Recommended next action: Stop. After separate explicit approval, execute only Phase 10 / `TASK-060` — Existing Chart Engine Migration. Consume `ChartSpecification` and `validateChartDatasetBindings`, declare the adapter-supported subset, preserve the audited Tier 1 visuals/presets/controls/help/undo-redo, and keep raw Chart.js options internal to the adapter. Do not start Phase 11 recommendations.
 Next exact action: Create and verify the Phase 9 completion commit and annotated `checkpoint/shared-chart-specification-complete` tag, then stop.
 Git checkpoint: Commit message `feat: establish shared chart specification`; tag `checkpoint/shared-chart-specification-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 10 — Existing Chart.js Migration
+Task: TASK-060
+Agent: Chart frontend agent / orchestrator
+Status: IN_PROGRESS
+Branch or worktree: `phase-10-chartjs-migration`
+Step completed: Verified the approved Phase 2 and Phase 9 dependency checkpoints, declared the Phase 10 boundary, and activated the canonical task before implementation.
+Changed files: Updated `TASK-060` ownership/dependencies/validation; generated canonical status; this append-only checkpoint.
+Completed behavior: No product behavior changed. Phase 10 is isolated to typed Chart.js adapter/editor modules, its comparison surface, tests, documentation, and narrowly required dependency wiring. The approved Phase 9 schema remains immutable.
+Validation: Clean baseline at `da85c79`; Phase 2 and Phase 9 tags resolve to `cc60885` and `da85c79`; Docker/PostgreSQL healthy; Alembic `20260726_0004 (head)` with no drift; database connection valid; complete pre-edit `pnpm check` passed with 10 contracts tests, 3 chart-core tests, 54 web tests, 37 Python tests, integration suites, lint, typechecks, and production build; protected hashes unchanged.
+Decisions and assumptions: The Phase 10 visual-review route will be available only under the existing visual-test environment flag. It is evidence for adapter migration, not the Phase 13 production manual builder. Auto Design will remain a deterministic editor-local transformation and will not rank recommendations or inspect raw uploads.
+Known risks: Treemap and data-label behavior require Chart.js-compatible extensions. Versions will be pinned and kept behind the adapter boundary.
+Unfinished work: Install the approved Chart.js dependencies; implement Tier 1 adapters, presets, controls, visibility, help, Auto Design, undo/redo and serialization; build the comparison surface; add unit and visual tests; complete validation/status/handoff/checkpoint.
+Next exact action: Implement the engine-neutral editor modules and internal Chart.js adapter without changing the shared chart specification or starting Phase 11.
+
+---
+
+Date: 2026-07-26
+Phase: 10 — Existing Chart.js Migration
+Task: TASK-060
+Agent: Chart frontend agent / orchestrator
+Status: IN_PROGRESS
+Branch or worktree: `phase-10-chartjs-migration`
+Step completed: Implemented the complete Tier 1 engine/editor boundary and passed its targeted TypeScript and web validation.
+Changed files: Added typed chart-core adapter/editor modules and tests; added a visual-test-only chart migration workspace and behavior tests; pinned Chart.js, data-label, and treemap dependencies; updated narrow package/format wiring.
+Completed behavior: All 13 Tier 1 chart identifiers render through a public lifecycle-only Chart.js adapter while raw engine configuration remains private. The adapter consumes the approved shared `ChartSpecification` and authorized chart-ready normalized rows, enforces dataset-version identity, applies the audited Executive and Creative Lab presets, and supports type/style/palette/labels/legend/grid/axis/element/data-item visibility. Editor state has deterministic Auto Design, complete chart help, bounded 60-snapshot undo/redo with keyboard shortcuts, and shared-specification-only serialization. The review workspace demonstrates every adapter without exposing a production manual builder or raw-upload path.
+Validation: PASS — chart-core lint, strict TypeScript, build, and 25/25 tests; web ESLint and TypeScript; optimized Next.js build; 27/27 web files with 57/57 tests. Unit coverage verifies all 13 mappings, specification immutability, dataset-version rejection, private serialization, presets, complete help, Auto Design, visibility, branching history, and the 60-snapshot bound.
+Decisions and assumptions: The comparison route remains gated by `CHARTO_VISUAL_TEST=1`. Chart.js 4.5.1, chartjs-plugin-datalabels 2.2.0, and chartjs-chart-treemap 4.2.0 are confined behind `@charto/chart-core`; later features consume the public adapter rather than engine options.
+Known risks: Browser screenshots have not yet been generated or visually approved. Full repository/database/security validation, final documentation/status, and the Git checkpoint remain pending.
+Unfinished work: Generate desktop/mobile visual baselines, inspect and document approval, run the complete Phase 10 validation matrix, mark DONE, append the final handoff, and create the checkpoint.
+Next exact action: Run the Phase 10 Playwright visual suite with new baselines, inspect both screenshots, and correct only migration-surface defects.
+
+---
+
+Date: 2026-07-26
+Phase: 10 — Existing Chart.js Migration
+Task: TASK-060
+Agent: Chart frontend agent / orchestrator
+Status: DONE
+Branch or worktree: `phase-10-chartjs-migration`
+Allowed paths: `packages/chart-core/**`; `apps/web/features/chart-editor/**`; visual-test-only `apps/web/app/chart-migration/**`; Phase 10 web behavior/visual tests and snapshots; `docs/chart-engine/**`; `TASK-060`; canonical task/status and append-only handoff; narrowly required package manifests, catalog, lockfile, root formatting wiring, and Git checkpoint metadata.
+Changed files: Added the public lifecycle adapter and private Chart.js translator, typed editor data/state/history/visibility, nine audited presets, complete Tier 1 help, deterministic editor Auto Design, adapter/editor tests, a gated responsive review workspace, behavior and Playwright tests, desktop/mobile baselines, and Phase 10 engine/visual documentation. Pinned the three engine dependencies and updated task/status/handoff tracking.
+Completed behavior: All 13 Tier 1 identifiers (`bar`, `horizontalBar`, `line`, `area`, `doughnut`, `pie`, `scatter`, `bubble`, `stackedBar`, `combo`, `radar`, `polarArea`, and `treemap`) translate internally to Chart.js while the approved shared version 1 specification remains unchanged. The adapter enforces immutable dataset-version identity and consumes only chart-ready normalized rows. Presets, palettes, chart type, labels, legend, grid, axes, title/subtitle/type badge, individual data visibility, complete chart help, deterministic Auto Design, bounded 60-snapshot undo/redo, keyboard shortcuts, and specification-only serialization work. Raw Chart.js configuration is private. Reduced-motion users receive no chart animation. The review route is available only under `CHARTO_VISUAL_TEST=1` and is not the production manual builder.
+Validation commands: Docker Compose health; Alembic `upgrade head`, `current`, and `check`; `charto-check-database`; frozen offline pnpm install; chart-core lint/typecheck/test/build; web lint/typecheck/test/build; Playwright snapshot generation and final no-update run; complete `pnpm check` with the project virtual environment on `PATH`; `python scripts/validate_plan.py`; `git diff --check`; changed-path, later-phase source, public engine-export, added-secret, protected-reference diff, and SHA-256 reviews.
+Validation results: PASS — PostgreSQL healthy; Alembic `20260726_0004 (head)` with no metadata drift; database connection valid; frozen dependency graph; 26/26 chart-core tests; 57/57 web tests across 27 files; 7/7 Playwright regressions; 10/10 contracts tests; 9/9 design-system tests; 4/4 workspace and 3/3 Brand Pack live integration tests; 37/37 Python tests; all seven workspace package lint/typecheck/build tasks; Ruff format/lint; strict mypy across 39 Python source files; optimized Next.js build; valid 17-task plan package; no later-phase implementation or added secret matches; no whitespace errors. Protected references have no diff and retain SHA-256 `02B81ECB790BB3A03D23E14614499E00AF4D28F62229618EB40D343E9F51FCE5` and `37645D878892DD98F49F0F0FB092F114F504E6494CC8A2C89C3ED2BAB791CC64`.
+Screenshots or output evidence: Approved desktop and mobile baselines are under `apps/web/tests/visual/chart-migration.spec.ts-snapshots/`. Adapter and boundary guidance is in `docs/chart-engine/PHASE_10_CHARTJS_MIGRATION.md`; pixel review and approval are in `docs/chart-engine/VISUAL_APPROVAL.md`.
+Contract approval: APPROVED for Phase 10. The approved Phase 9 `ChartSpecification` was consumed without modification; raw engine options and editor history are not serializable.
+Contract changes requested: None. Phase 11 may return ranked candidates using the shared chart identifiers/encodings and authorized normalized dataset-version schema/data. It must not parse raw uploads, rerun cleansing, mutate versions, persist saved charts, import private Chart.js configuration, or redefine adapter behavior.
+Known risks: The adapter has an intentionally limited 13-type subset while the shared registry contains 65 stable identifiers; unsupported types fail closed and require explicit later adapters/fallbacks. Engine upgrades require rerunning the unit and visual gates. The existing Starlette/httpx deprecation warning and sandbox-only pytest cache-write warning remain non-failing and unrelated to Phase 10 behavior.
+Known unfinished work: None within Phase 10. Ranked recommendations, saved charts, dashboards, templates, exports, insights, the production manual builder, and all later phases remain unstarted.
+Recommended next action: Stop. After separate explicit approval, execute only Phase 11 / `TASK-070` — Auto Chart Recommendations. Consume the approved immutable normalized dataset-version boundary and shared specification, produce explainable ranked candidates deterministically, and do not start saved charts or dashboards.
+Next exact action: Create and verify the Phase 10 completion commit and annotated `checkpoint/chartjs-migration-complete` tag, then stop.
+Git checkpoint: Commit message `feat: migrate existing Chart.js engine`; tag `checkpoint/chartjs-migration-complete`.
