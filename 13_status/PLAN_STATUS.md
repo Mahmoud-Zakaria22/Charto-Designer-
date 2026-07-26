@@ -4,12 +4,12 @@
 
 ## Overall
 
-- Total tasks: 15
+- Total tasks: 16
 - Not started: 7
 - In progress: 0
 - Blocked: 0
 - In review: 0
-- Done: 8
+- Done: 9
 
 ## Tasks
 
@@ -23,6 +23,7 @@
 | TASK-030 | Brand Pack Setup | Brand agent | DONE | 2026-07-26T04:34:13+00:00 | Phase 5 complete: authorized project-specific versioned Brand Packs, preserved transparent PNG/SVG originals, live palette/typography/chart-default preview, chart override contract, 35 web tests and 3 live Brand Pack authorization tests pass |
 | TASK-040 | Data Pipeline Backend | Data backend agent | DONE | 2026-07-26T05:12:13+00:00 | Phase 6 complete: authorized signed XLSX/XLS/CSV intake, immutable originals, bounded workbook inspection/profiling, security fixtures, migration 0003, and full quality gate pass |
 | TASK-050 | Data Setup UI | Data frontend agent | DONE | 2026-07-26T05:48:29+00:00 | Phase 7 complete: project-scoped copy/paste, Excel/CSV upload, 10 templates, workbook/sheet/range review, retained column mapping, profiling, explicit no-op cleansing review, and reviewed-dataset gate; 54 web tests, 4 browser regressions, full quality gate, and PostgreSQL/Alembic validation pass |
+| TASK-055 | Data Cleansing and Dataset Versioning | Data backend agent | DONE | 2026-07-26T14:16:34+00:00 | Phase 8 complete: 14 deterministic cleaning rules, stable findings, explicit approve/reject decisions, destructive confirmation, immutable Parquet versions, audit events, reopen and cross-user authorization; 33 backend tests and full quality gate pass |
 | TASK-060 | Existing Chart Engine Migration | Chart frontend agent | NOT_STARTED | - | - |
 | TASK-070 | Auto Chart Recommendations | Recommendation agent | NOT_STARTED | - | - |
 | TASK-080 | Saved Charts and Dashboard | Workspace/chart agent | NOT_STARTED | - | - |
@@ -33,7 +34,7 @@
 
 ## Current checkpoint
 
-- Last completed task: TASK-050
+- Last completed task: TASK-055
 - Active task: TASK-060
 - Exact next action: Start TASK-060
 - Resume prompt: Read AGENTS.md, the active task file, this status file, and the latest handoff; inspect Git before editing.

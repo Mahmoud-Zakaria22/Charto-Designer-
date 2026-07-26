@@ -1,0 +1,101 @@
+{
+  "sheet": "Sales",
+  "sourceRange": "A1:N5",
+  "minColumn": 1,
+  "headerRow": 1,
+  "headers": [
+    "Name",
+    "Name",
+    "",
+    "Amount",
+    "Percent",
+    "Date",
+    "Flag",
+    "Formula",
+    "Empty",
+    "Whitespace",
+    "DuplicateMarker",
+    "MalformedDate",
+    "Currency",
+    "NumericText"
+  ],
+  "rows": [
+    {
+      "rowNumber": 2,
+      "values": [
+        " Alice ",
+        "A",
+        "",
+        "1,200",
+        "25%",
+        "2024-01-01",
+        "true",
+        "=SUM(A1:A2)",
+        null,
+        " padded ",
+        "unique",
+        "2024-02-30",
+        "$2,450",
+        "42"
+      ]
+    },
+    {
+      "rowNumber": 3,
+      "values": [
+        "Bob",
+        "B",
+        "",
+        0.5,
+        0.5,
+        "01/02/2024",
+        "yes",
+        "#DIV/0!",
+        null,
+        "clean",
+        "duplicate",
+        "2024-02-29",
+        "€3,000",
+        "7"
+      ]
+    },
+    {
+      "rowNumber": 4,
+      "values": [
+        "Bob",
+        "B",
+        "",
+        0.5,
+        0.5,
+        "01/02/2024",
+        "yes",
+        "#DIV/0!",
+        null,
+        "clean",
+        "duplicate",
+        "2024-02-29",
+        "€3,000",
+        "7"
+      ]
+    },
+    {
+      "rowNumber": 5,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "mergedCells": ["A2:B2"]
+}

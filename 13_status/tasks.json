@@ -64,6 +64,14 @@
     "notes": "Phase 7 complete: project-scoped copy/paste, Excel/CSV upload, 10 templates, workbook/sheet/range review, retained column mapping, profiling, explicit no-op cleansing review, and reviewed-dataset gate; 54 web tests, 4 browser regressions, full quality gate, and PostgreSQL/Alembic validation pass"
   },
   {
+    "id": "TASK-055",
+    "title": "Data Cleansing and Dataset Versioning",
+    "owner": "Data backend agent",
+    "status": "DONE",
+    "updated": "2026-07-26T14:16:34+00:00",
+    "notes": "Phase 8 complete: 14 deterministic cleaning rules, stable findings, explicit approve/reject decisions, destructive confirmation, immutable Parquet versions, audit events, reopen and cross-user authorization; 33 backend tests and full quality gate pass"
+  },
+  {
     "id": "TASK-060",
     "title": "Existing Chart Engine Migration",
     "owner": "Chart frontend agent",

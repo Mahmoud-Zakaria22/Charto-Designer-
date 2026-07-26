@@ -257,3 +257,58 @@ Expected baseline: clean worktree; checkpoint resolves to `1be93f998e5edcdfdbe97
 If the user explicitly authorizes Phase 8, the first Phase 8 action is tracking reconciliation, not chart work: create/register an orchestrator-approved Phase 8 task and task file so status generation follows `PLANS.md`. Then declare Phase 8 dependencies, objective, exact allowed paths, forbidden paths, acceptance criteria, and validation commands before editing implementation files. Use `scripts/update_plan.py` for status transitions.
 
 Phase 8 objective and gate: implement deterministic, auditable cleansing findings with severity, explanations, suggested actions, approve-selected, approve-all and reject behavior; create normalized Parquet-backed immutable dataset versions and audit events; never mutate the original upload; require approval for destructive changes; allow versions to reopen; and pass golden cleaning fixtures. Do not start Phase 9, Phase 10, shared chart contracts, chart rendering, recommendations, dashboards, templates, exports, or any interface redesign.
+
+---
+
+Date: 2026-07-26
+Phase: 8 — Data Cleansing and Dataset Versioning
+Task: TASK-055
+Agent: Orchestrator / data backend
+Status: IN_PROGRESS
+Branch or worktree: `phase-8-data-cleansing`
+Step completed: Verified the clean Phase 7 baseline and registered the missing canonical Phase 8 task before implementation.
+Changed files: `12_agent_tasks/TASK_055_DATA_CLEANSING.md`; `13_status/tasks.json`; generated `13_status/PLAN_STATUS.md`; this append-only checkpoint.
+Completed behavior: No product behavior changed. Canonical tracking now places Phase 8 between completed `TASK-050` and the still-unstarted Phase 10 `TASK-060`. Dependencies, scope, allowed/forbidden paths, acceptance criteria, and validation commands were declared before implementation.
+Validation: Clean baseline at `0dcf577`; Phase 7 tag resolves to `1be93f9`; Docker/PostgreSQL healthy; Alembic `20260726_0003 (head)` with no drift; database connection valid; full pre-edit `pnpm check` passed with 54 web tests, 24 Python tests, integration suites, typechecks, lint, and production build.
+Decisions and assumptions: Phase 8 is a Python data-backend and persistence boundary. It will expose decisions through authorized APIs and will not add or redesign React UI. `TASK-055` preserves the existing numbering and prevents the generated plan from skipping to Phase 10.
+Known risks: The normalized Parquet binary remains bounded PostgreSQL storage in this phase, matching the approved bounded upload-storage precedent; an S3 adapter is a later infrastructure concern.
+Unfinished work: Deterministic rule engine, source extraction, dataset/run/version models, migration, Parquet normalization, authorized API, audit events, golden fixtures, full validation, final status, handoff, and checkpoint.
+Next exact action: Implement the Phase 8 persistence contract and deterministic cleansing engine without modifying the original upload or any frontend product interface.
+
+---
+
+Date: 2026-07-26
+Phase: 8 — Data Cleansing and Dataset Versioning
+Task: TASK-055
+Agent: Orchestrator / data backend
+Status: IN_PROGRESS
+Branch or worktree: `phase-8-data-cleansing`
+Step completed: Implemented the Phase 8 backend core and passed its first golden/live integration gate.
+Changed files: New dataset, cleaning-run, dataset-version, and audit models; migration `20260726_0004`; dataset contracts, extraction, deterministic cleaning, Parquet normalization, repository, service, API routes, golden JSON fixtures, unit/model/Parquet tests, live PostgreSQL test; API schema assertion; two prior-phase migration-head assertions.
+Completed behavior: Inspected XLSX/XLS/CSV selections can be persisted as project-owned datasets. Fourteen ordered rules emit deterministic UUID findings with severity, explanation, suggested action, location, destructive/actionable flags, and stable input hashes. Authorized editors can create runs, approve all or selected findings, reject findings, and must confirm destructive actions. Approved results become immutable Parquet-backed versions with safe reopen previews and audit events; project members can reopen versions while outsiders receive not-found responses.
+Validation: Ruff format/lint PASS; strict mypy PASS for 38 Python source files; Alembic upgraded to `20260726_0004 (head)` and reports no drift; 5/5 targeted golden, application, Parquet, model, and live PostgreSQL tests PASS. The integration test proves identical run hashes, approve-all, reject-all, destructive confirmation, version 1/2 history, reopen, cross-user denial, original byte/hash preservation, audit events, and database-trigger immutability.
+Decisions and assumptions: Missing/duplicate source headers retain explicit source-to-storage schema names when rejected so Parquet remains addressable; the schema exposes both names. Review-only merged-cell findings are non-actionable. Every actionable finding must be approved or rejected before finalization.
+Known risks: The first live fixture run exposed cleanup ordering with `created_by RESTRICT`; the test now deletes its exact workspace before test users. The exact leaked test-only workspace and two generated users were verified, removed, and the rerun passed. The upstream Starlette TestClient warning remains non-failing.
+Unfinished work: Broader API decision tests, complete backend suite, documentation, audit/security review, full repository validation, final status/handoff, and Git checkpoint.
+Next exact action: Strengthen contract/error coverage, document the Phase 8 API and invariants, then run the complete validation gate.
+
+---
+
+Date: 2026-07-26
+Phase: 8 — Data Cleansing and Dataset Versioning
+Task: TASK-055
+Agent: Orchestrator / data backend
+Status: DONE
+Branch or worktree: `phase-8-data-cleansing`
+Allowed paths: Phase 8 task/status/handoff; Python dataset and data-pipeline internals; dataset API wiring; dataset models; ordered migration `20260726_0004`; backend fixtures/tests; two prior-phase migration-head assertions; `docs/data-cleansing/**`; Git checkpoint metadata.
+Changed files: Registered `TASK-055`; added `Dataset`, `CleaningRun`, `DatasetVersion`, and `AuditEvent` models; added migration `20260726_0004`; added dataset contracts, bounded source extraction, deterministic cleaning, Parquet normalization, authorization repository/service, and five dataset/version endpoints; added golden JSON fixtures and nine Phase 8 tests; updated OpenAPI and migration-head assertions; added Phase 8 documentation; updated canonical status and this append-only handoff.
+Completed behavior: Authorized project owners/editors can persist a reviewed inspected sheet/range/header/mapping, create repeatable cleaning runs, receive stable UUIDv5 findings for all 14 initial rules, approve all or selected actions, reject actions, and finalize only after every actionable finding is decided. Approved destructive actions require explicit confirmation. Results are normalized into typed Zstandard-compressed Parquet, saved as immutable dataset-local versions, hashed, audited, listed, and reopened with a bounded safe preview. Owners/editors/viewers can read versions; outsiders receive the same not-found boundary. Rejected actions do not transform values. Formulas are preserved as text during extraction, never executed, and only replaced after destructive consent. No chart or later-phase behavior was added.
+Validation commands: Docker Compose health; Alembic `upgrade head`, `current`, and `check`; `charto-check-database`; targeted golden/model/Parquet/live integration tests; complete Python pytest; Ruff format/lint; strict mypy; existing workspace and Brand Pack PostgreSQL integration suites; direct Prettier checks for the Phase 8 task/docs; full `pnpm check`; `python scripts/validate_plan.py`; `git diff --check`; secret-pattern, raw-data logging, and later-phase implementation scans; changed-path review; protected-reference diff and SHA-256 checks.
+Validation results: PASS — PostgreSQL healthy; Alembic `20260726_0004 (head)` with no metadata drift; database connection valid; 33/33 Python tests; 26/26 web test files with 54/54 tests; 4/4 workspace and 3/3 Brand Pack live PostgreSQL tests; 9/9 design-system tests; all seven workspace lint/typecheck/build tasks; strict mypy across 38 Python source files; optimized Next.js production build; valid 16-task plan package; no secret, raw-data logging, or later-phase implementation matches; no whitespace errors. Golden fixtures cover all 14 rules and deterministic equality/IDs. The live Phase 8 fixture proves stable hashes, approve-all, approve-selected, rejection, incomplete-decision rejection, destructive confirmation, two-version history, Parquet reopen, audit events, cross-user denial, original upload byte/hash preservation, version-update rejection, and absence of a raw marker from logs. Protected references have no diff and retain SHA-256 `02B81ECB790BB3A03D23E14614499E00AF4D28F62229618EB40D343E9F51FCE5` and `37645D878892DD98F49F0F0FB092F114F504E6494CC8A2C89C3ED2BAB791CC64`.
+Screenshots or output evidence: No UI was changed in this backend phase, so no new screenshot baseline is required. Contract and security evidence is in `docs/data-cleansing/PHASE_8_DATA_CLEANSING.md`; golden inputs/expectations are under `services/python-api/tests/fixtures/cleaning`; end-to-end persistence evidence is in `services/python-api/tests/test_dataset_postgres_integration.py`.
+Contract changes requested: Phase 9 must reference a saved immutable `datasetVersionId`, consume its normalized schema and authorized safe data adapter, and remain independent of browser/Python chart engines. It must not accept raw uploads, implicitly rerun cleaning, mutate versions, or redefine Phase 8 rules. Before Phase 9 implementation, register the missing canonical Phase 9 task so generated status does not skip to the Phase 10 `TASK-060`.
+Known risks: Parquet content is stored as bounded PostgreSQL binary data in this phase, consistent with the approved Phase 6 storage adapter precedent; S3-compatible storage remains a later infrastructure adapter. Synchronous cleansing is capped at 250,000 selected cells; larger work requires a future approved job boundary. The Phase 8 contract is exposed through the trusted FastAPI boundary; no React approval screen or Next.js BFF integration was added because the data-backend ownership rule forbids UI work. A later explicitly authorized data-frontend integration can consume these endpoints without moving cleaning algorithms into React. The existing Starlette TestClient deprecation warning remains non-failing.
+Known unfinished work: None within the declared Phase 8 backend scope. Phase 9 shared chart specification, its missing task registration, any Phase 8 browser integration, chart adapters, recommendations, dashboards, templates, exports, and later work remain unstarted.
+Recommended next action: Stop. After separate explicit approval, first register/reconcile the missing Phase 9 task, then execute only Phase 9 — Shared Chart Specification. Define an engine-independent versioned contract that references immutable normalized dataset versions, supports encoding/style/content semantics, validates on both runtimes, and does not start Chart.js migration.
+Next exact action: Create and verify the Phase 8 completion commit and `checkpoint/data-cleansing-complete` annotated tag, then stop.
+Git checkpoint: Commit message `feat: deliver data cleansing and versioning`; tag `checkpoint/data-cleansing-complete`.

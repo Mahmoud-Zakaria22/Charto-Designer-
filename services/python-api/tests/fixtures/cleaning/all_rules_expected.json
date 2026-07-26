@@ -1,0 +1,20 @@
+{
+  "rulesVersion": "2026.1",
+  "findingCount": 26,
+  "ruleCounts": {
+    "empty_row": 1,
+    "empty_column": 2,
+    "duplicate_row": 1,
+    "duplicate_header": 1,
+    "missing_header": 1,
+    "whitespace": 2,
+    "numeric_text": 4,
+    "inconsistent_percentage": 1,
+    "malformed_date": 1,
+    "mixed_date_format": 3,
+    "invalid_boolean": 2,
+    "currency_symbol": 3,
+    "formula_or_error": 3,
+    "merged_cell": 1
+  }
+}
