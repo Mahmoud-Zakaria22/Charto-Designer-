@@ -131,9 +131,9 @@
     "id": "TASK-095",
     "title": "Template Catalog and Slide Canvas",
     "owner": "Template frontend agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-26T18:53:47+00:00",
+    "notes": "Published catalog, editable snapping canvas, immutable autosave/reopen, authorization, UI/DB/visual gates passed."
   },
   {
     "id": "TASK-100",

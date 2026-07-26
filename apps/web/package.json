@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:brand:integration": "vitest run --config vitest.brand.config.ts",
     "test:charts:integration": "vitest run --config vitest.charts.config.ts",
+    "test:presentations:integration": "vitest run --config vitest.presentations.config.ts",
     "test:watch": "vitest",
     "test:visual": "node scripts/run-visual-tests.mjs",
     "test:workspace:integration": "vitest run --config vitest.workspace.config.ts"
@@ -19,6 +20,7 @@
     "@charto/chart-core": "workspace:*",
     "@charto/contracts": "workspace:*",
     "@charto/design-system": "workspace:*",
+    "@charto/template-core": "workspace:*",
     "@supabase/ssr": "catalog:",
     "@supabase/supabase-js": "catalog:",
     "next": "catalog:",

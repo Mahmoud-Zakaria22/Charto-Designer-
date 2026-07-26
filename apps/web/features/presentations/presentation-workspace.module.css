@@ -1,0 +1,369 @@
+.catalog {
+  min-height: 100vh;
+  padding: 52px clamp(24px, 6vw, 92px);
+  color: #014b63;
+  background: linear-gradient(145deg, #f4fbfa, #fff9e9 70%);
+}
+
+.catalog header {
+  max-width: 680px;
+}
+
+.catalog header span {
+  color: #cc2f67;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.catalog header strong {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1;
+}
+
+.catalog header p {
+  color: #496a75;
+  font-size: 18px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 34px 0 22px;
+  flex-wrap: wrap;
+}
+
+.filters input {
+  min-width: 250px;
+  padding: 12px 14px;
+  border: 1px solid #b9cecf;
+  border-radius: 12px;
+}
+
+.filters button,
+.addRow button,
+.nudges button {
+  padding: 9px 14px;
+  border: 1px solid #c5d7d8;
+  border-radius: 999px;
+  color: #014b63;
+  background: white;
+  font-weight: 700;
+}
+
+.filters button[aria-pressed="true"] {
+  color: white;
+  background: #014b63;
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.catalogGrid article {
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.catalogGrid article.templateSelected {
+  border-color: #2ed0bf;
+}
+
+.preview {
+  display: flex;
+  width: 100%;
+  padding: 24px;
+  aspect-ratio: 16/10;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border: 0;
+  border-radius: 14px;
+  color: white;
+  text-align: left;
+  background: linear-gradient(145deg, #014b63, #087f86);
+}
+
+.preview b {
+  max-width: 220px;
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.catalogGrid article > div {
+  display: flex;
+  gap: 6px;
+  padding: 10px 4px 2px;
+  flex-wrap: wrap;
+}
+
+.catalogGrid article > div span {
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: #e8f5f3;
+  font-size: 12px;
+}
+
+.primary {
+  margin-top: 24px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: #cc2f67;
+  font-weight: 800;
+}
+
+.workspace {
+  display: grid;
+  min-height: 100vh;
+  grid-template: 64px 1fr / 190px minmax(0, 1fr) 270px;
+  color: #173a47;
+  background: #e9eff0;
+}
+
+.toolbar {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  color: white;
+  background: #014b63;
+}
+
+.toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.toolbar b {
+  color: #ffcb1e;
+  font-size: 22px;
+}
+
+.toolbar button {
+  border: 1px solid #6f96a2;
+  border-radius: 6px;
+  color: white;
+  background: transparent;
+}
+
+.toolbar button:disabled {
+  opacity: 0.4;
+}
+
+.toolbar span {
+  font-size: 12px;
+}
+
+.slides,
+.inspector {
+  padding: 14px;
+  overflow: auto;
+  background: #f8fbfb;
+}
+
+.slides {
+  border-right: 1px solid #d5e1e2;
+}
+
+.slides > button {
+  display: flex;
+  width: 100%;
+  min-height: 72px;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  text-align: left;
+  background: white;
+}
+
+.slides > button[aria-current="true"] {
+  border-color: #2ed0bf;
+}
+
+.slides span {
+  color: #758e96;
+}
+
+.stage {
+  display: grid;
+  padding: 34px;
+  place-items: center;
+  overflow: auto;
+}
+
+.canvas {
+  position: relative;
+  width: min(100%, 960px);
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 16px 50px rgba(1, 75, 99, 0.18);
+}
+
+.element {
+  position: absolute;
+  display: grid;
+  border: 1px solid transparent;
+  cursor: move;
+  overflow: hidden;
+  place-items: center;
+  user-select: none;
+}
+
+.element.selected {
+  outline: 2px solid #2ed0bf;
+  outline-offset: 2px;
+}
+
+.resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid white;
+  background: #cc2f67;
+  cursor: nwse-resize;
+}
+
+.chartMock {
+  position: relative;
+  display: flex;
+  width: 82%;
+  height: 74%;
+  gap: 7%;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20px;
+}
+
+.chartMock i {
+  width: 12%;
+  border-radius: 6px 6px 0 0;
+  background: #2ed0bf;
+}
+
+.chartMock i:nth-child(2),
+.chartMock i:nth-child(4) {
+  background: #014b63;
+}
+
+.chartMock em {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.inspector {
+  border-left: 1px solid #d5e1e2;
+}
+
+.inspector h2 {
+  margin: 20px 0 8px;
+  color: #708a92;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.addRow,
+.swatches,
+.nudges {
+  display: flex;
+  gap: 7px;
+}
+
+.libraryItem {
+  display: flex;
+  width: 100%;
+  margin-bottom: 7px;
+  padding: 10px;
+  flex-direction: column;
+  border: 1px solid #d5e1e2;
+  border-radius: 8px;
+  text-align: left;
+  background: white;
+}
+
+.libraryItem span {
+  margin-top: 3px;
+  color: #71878e;
+  font-size: 11px;
+}
+
+.swatches button {
+  width: 28px;
+  height: 28px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #b9cbcd;
+}
+
+.layer {
+  display: grid;
+  margin-bottom: 4px;
+  grid-template-columns: 1fr 32px;
+}
+
+.layer button {
+  padding: 7px;
+  border: 0;
+  text-align: left;
+  background: white;
+}
+
+.nudges {
+  margin-top: 14px;
+}
+
+.inspector label {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .catalogGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace {
+    grid-template: 56px 100px minmax(420px, 1fr) auto / 1fr;
+  }
+
+  .slides {
+    display: flex;
+    grid-row: 2;
+    gap: 8px;
+    border: 0;
+  }
+
+  .slides > button {
+    min-width: 160px;
+  }
+
+  .stage {
+    grid-row: 3;
+    padding: 18px;
+  }
+
+  .inspector {
+    grid-row: 4;
+    border: 0;
+  }
+}

@@ -119,6 +119,9 @@ importers:
       '@charto/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
+      '@charto/template-core':
+        specifier: workspace:*
+        version: link:../../packages/template-core
       '@supabase/ssr':
         specifier: 'catalog:'
         version: 0.12.3(@supabase/supabase-js@2.110.8)
@@ -275,6 +278,9 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.10(@types/node@26.1.1)(jsdom@29.1.1)(vite@8.1.5(@types/node@26.1.1))
 
   packages/test-fixtures:
     devDependencies:
