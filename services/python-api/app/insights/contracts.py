@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import uuid
+from datetime import datetime
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import Field, field_validator
 
@@ -71,3 +72,58 @@ class InsightResult(ContractModel):
     rules_version: str = "deterministic-insights/1.0"
     dataset_version_id: uuid.UUID
     insights: list[DeterministicInsight]
+
+
+class ProviderMode(StrEnum):
+    DISABLED = "disabled"
+    REMOTE = "remote"
+    LOCAL = "local"
+
+
+class ProviderSelection(ContractModel):
+    mode: ProviderMode = ProviderMode.DISABLED
+    fallback_mode: ProviderMode = ProviderMode.DISABLED
+    privacy_consent: bool = False
+
+
+class InsightEnhancementRequest(ContractModel):
+    deterministic_result: InsightResult
+    provider: ProviderSelection = Field(default_factory=ProviderSelection)
+
+
+class ProviderInsight(ContractModel):
+    source_insight_id: str = Field(min_length=24, max_length=64)
+    title: str = Field(min_length=1, max_length=160)
+    text: str = Field(min_length=1, max_length=1_000)
+    claimed_value: float
+
+
+class ProviderJsonOutput(ContractModel):
+    insights: list[ProviderInsight] = Field(max_length=24)
+
+
+class ProviderAttempt(ContractModel):
+    provider: ProviderMode
+    model: str
+    status: Literal["disabled", "healthy", "failed", "invalid", "completed"]
+    attempts: int = Field(ge=0, le=4)
+    prompt_sha256: str | None = Field(default=None, min_length=64, max_length=64)
+    error_code: str | None = Field(default=None, max_length=80)
+
+
+class EnhancedInsight(ContractModel):
+    source: DeterministicInsight
+    provider_title: str
+    provider_text: str
+    provider: ProviderMode
+    model: str
+    approved: bool = False
+
+
+class InsightEnhancementResult(ContractModel):
+    deterministic_result: InsightResult
+    enhanced_insights: list[EnhancedInsight]
+    attempts: list[ProviderAttempt]
+    fallback_used: bool
+    privacy_warning: str
+    generated_at: datetime

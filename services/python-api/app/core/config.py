@@ -22,6 +22,14 @@ class Settings(BaseSettings):
     upload_grant_ttl_seconds: int = 300
     upload_max_bytes: int = 20_971_520
     template_max_bytes: int = 26_214_400
+    insight_provider_encryption_key: SecretStr = SecretStr(
+        "XyJ8m7b8obzCTL_WL9tUU-ElIeK0R18yUG_DlPSa30o="
+    )
+    insight_remote_provider_url: str | None = None
+    insight_remote_provider_model: str = "configured-remote-model"
+    insight_remote_provider_api_key: SecretStr | None = None
+    insight_local_provider_url: str | None = None
+    insight_local_provider_model: str = "configured-local-model"
 
     @field_validator("database_url")
     @classmethod
@@ -58,6 +66,7 @@ class Settings(BaseSettings):
         secrets = (
             self.data_api_internal_secret.get_secret_value(),
             self.upload_signing_secret.get_secret_value(),
+            self.insight_provider_encryption_key.get_secret_value(),
         )
         if any(value.startswith("charto_local_") or len(value) < 32 for value in secrets):
             raise ValueError(

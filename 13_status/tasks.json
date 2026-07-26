@@ -155,9 +155,9 @@
     "id": "TASK-115",
     "title": "Optional Insight Providers",
     "owner": "Insights/AI agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": "Tracking-only Phase 19 placeholder; no implementation authorized."
+    "status": "DONE",
+    "updated": "2026-07-26T20:34:34+00:00",
+    "notes": "Optional remote/local insight providers, encrypted credentials, consent, retries, numerical validation, and deterministic fallback passed."
   },
   {
     "id": "TASK-120",

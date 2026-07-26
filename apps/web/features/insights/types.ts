@@ -29,3 +29,14 @@ export interface DeterministicInsightView {
   title: string;
   type: InsightType;
 }
+
+export type InsightProviderMode = "disabled" | "local" | "remote";
+
+export interface ProviderInsightView {
+  approved: boolean;
+  model: string;
+  provider: Exclude<InsightProviderMode, "disabled">;
+  providerText: string;
+  providerTitle: string;
+  source: DeterministicInsightView;
+}

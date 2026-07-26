@@ -620,3 +620,20 @@ Known risks: The visual route is deliberately gated by `CHARTO_VISUAL_TEST=1` pe
 Known unfinished work: Optional insight providers, any LLM configuration, provider networking, persistence of presentation preferences, and every Phase 19+ feature remain NOT_STARTED.
 Recommended next action: STOP. Under separate explicit authorization, execute only Phase 19 / `TASK-115` — Optional Insight Providers. Preserve deterministic offline operation, provider opt-in, evidence immutability, and clear disabled/failure UX. Do not start Phase 20.
 Git checkpoint: Commit message `feat: deliver deterministic insight engine`; tag `checkpoint/deterministic-insights-complete`.
+
+---
+
+Date: 2026-07-26
+Phase: 19 — API and Local LLM Providers
+Task: TASK-115
+Agent: AI integration agent / orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: Insight provider backend/API/tests, insight provider review UI, central server-only provider settings, provider documentation/task/status/handoff, and narrow orchestrator-owned dependency wiring.
+Changed files: Added disabled/remote/local provider contracts, a bounded structured prompt, strict JSON and numerical-claim validation, retry/timeout and remote-to-local fallback service, trusted enhancement and health routes, authenticated Fernet credential vault, server-only provider settings, consent/regenerate/edit/approve review controls, six backend tests, two UI tests, documentation, and status records.
+Completed behavior: AI remains disabled by default. Remote and local endpoints use a shared provider interface; endpoint/model/credential configuration stays server-side. Provider prompts include at most 24 deterministic fact summaries and exclude raw rows, labels, workbooks, and uploads. Unknown IDs, duplicate IDs, invalid JSON, changed numbers, timeouts, or unavailable providers fail closed to the unchanged deterministic result. Attempts record provider, model, count, status, prompt digest, and bounded error code without logging credentials or raw output. The review UI requires explicit consent and preserves immutable numerical evidence.
+Validation results: PASS — 6/6 focused provider backend/API/vault tests; 36 web suites / 79 tests; 78 complete Python tests; Ruff format/lint; strict mypy across 64 Python source files; all workspace lint/typecheck/integration/build tasks; optimized Next.js production build; valid 21-task plan; whitespace and protected-reference review passed. Existing Starlette/httpx and sandbox pytest-cache warnings remain non-failing.
+Contract approval: APPROVED. Phase 20 may persist provider selections, consent records, approved/edited display copy, and the current workspace location. It must not persist plaintext provider credentials or allow provider output to replace deterministic evidence.
+Known unfinished work: Full application-state autosave/recovery, activity history, project-state duplication, and failed-autosave UX remain Phase 20. Phase 21 production-readiness work remains unstarted.
+Recommended next action: Under the user’s explicit sequential authorization, create the Phase 19 checkpoint, then execute only Phase 20 — Full Workspace Persistence.
+Git checkpoint: Commit message `feat: add optional insight providers`; tag `checkpoint/optional-insight-providers-complete`.
