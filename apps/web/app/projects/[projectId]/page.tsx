@@ -90,6 +90,12 @@ export default async function ProjectResumePage({
           <div className={styles.resumeActions}>
             <Link
               className={styles.workspaceLink}
+              href={`/projects/${project.id}/data`}
+            >
+              Set up project data <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              className={styles.workspaceLink}
               href={`/projects/${project.id}/brand`}
             >
               Configure Brand Pack <span aria-hidden="true">→</span>

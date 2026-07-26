@@ -1,0 +1,6 @@
+Source,Target,Value
+Website,Trial,420
+Referral,Trial,180
+Trial,Subscribed,240
+Trial,Inactive,360
+Subscribed,Renewed,190

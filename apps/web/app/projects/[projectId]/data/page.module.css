@@ -1,0 +1,137 @@
+.dataPage {
+  background:
+    radial-gradient(
+      circle at 8% 4%,
+      rgba(46, 208, 191, 0.2),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 92% 25%,
+      rgba(255, 203, 30, 0.15),
+      transparent 25rem
+    ),
+    var(--charto-color-page);
+  min-block-size: 100svh;
+  padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+}
+
+.dataHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-inline-size: 92rem;
+}
+
+.dataHeader a {
+  text-decoration: none;
+}
+
+.dataHeader nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: flex-end;
+}
+
+.dataHeader nav a {
+  border: 1px solid var(--charto-color-border);
+  border-radius: var(--charto-radius-pill);
+  color: var(--charto-color-teal);
+  font-size: 0.7rem;
+  font-weight: 850;
+  padding: 0.58rem 0.75rem;
+}
+
+.dataHeader nav a:focus-visible {
+  outline: 3px solid var(--charto-color-aqua);
+  outline-offset: 2px;
+}
+
+.dataHero {
+  align-items: end;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: clamp(3.5rem, 8vw, 7rem) auto clamp(2rem, 5vw, 4rem);
+  max-inline-size: 92rem;
+}
+
+.dataHero h1 {
+  color: var(--charto-color-deep-navy);
+  font-family: var(--charto-font-display);
+  font-size: clamp(3rem, 7vw, 6.8rem);
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+  margin: 0.8rem 0 1.35rem;
+  max-inline-size: 70rem;
+}
+
+.dataHero p {
+  color: var(--charto-color-muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  margin: 0;
+  max-inline-size: 50rem;
+}
+
+.dataHero p strong {
+  color: var(--charto-color-teal);
+}
+
+.heroStatus {
+  background: var(--charto-color-deep-navy);
+  border-radius: var(--charto-radius-lg);
+  box-shadow: var(--charto-shadow-md);
+  display: grid;
+  gap: 0.3rem;
+  min-inline-size: 15rem;
+  padding: 1rem 1.2rem;
+}
+
+.heroStatus > span {
+  color: var(--charto-color-aqua);
+  font-size: 0.63rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heroStatus strong {
+  color: white;
+  font-family: var(--charto-font-display);
+}
+
+.heroStatus small {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+@media (max-width: 820px) {
+  .dataHero {
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+
+  .heroStatus {
+    min-inline-size: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .dataHeader {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .dataHeader nav {
+    max-inline-size: 14rem;
+  }
+
+  .dataHero {
+    margin-block-start: 4rem;
+  }
+
+  .dataHero h1 {
+    font-size: clamp(3rem, 17vw, 5rem);
+  }
+}

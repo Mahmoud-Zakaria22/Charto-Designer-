@@ -59,9 +59,9 @@
     "id": "TASK-050",
     "title": "Data Setup UI",
     "owner": "Data frontend agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-26T05:48:29+00:00",
+    "notes": "Phase 7 complete: project-scoped copy/paste, Excel/CSV upload, 10 templates, workbook/sheet/range review, retained column mapping, profiling, explicit no-op cleansing review, and reviewed-dataset gate; 54 web tests, 4 browser regressions, full quality gate, and PostgreSQL/Alembic validation pass"
   },
   {
     "id": "TASK-060",
