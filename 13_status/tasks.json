@@ -96,6 +96,22 @@
     "notes": "Phase 11 complete: strict normalized-dataset recommendation contract, deterministic feature profiling and ranked rules with readable reasons/warnings, 10 approved major-pattern fixtures, 19 targeted tests, 56 Python tests, and full quality gate pass"
   },
   {
+    "id": "TASK-075",
+    "title": "Recommended Charts Interface",
+    "owner": "Chart frontend agent / orchestrator",
+    "status": "DONE",
+    "updated": "2026-07-26T16:14:04+00:00",
+    "notes": "Phase 12 complete: ranked recommendation grid, exact reasons/warnings, Brand Pack previews, explicit advanced fallbacks, reject/select/customize/save-ready draft interactions, 63 web tests, 10 browser regressions, and full quality gate pass"
+  },
+  {
+    "id": "TASK-077",
+    "title": "Manual Chart Builder",
+    "owner": "Chart frontend agent",
+    "status": "NOT_STARTED",
+    "updated": "",
+    "notes": ""
+  },
+  {
     "id": "TASK-080",
     "title": "Saved Charts and Dashboard",
     "owner": "Workspace/chart agent",
