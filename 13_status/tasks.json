@@ -139,9 +139,9 @@
     "id": "TASK-100",
     "title": "Export Engine",
     "owner": "Export agent",
-    "status": "NOT_STARTED",
-    "updated": "",
-    "notes": ""
+    "status": "DONE",
+    "updated": "2026-07-26T19:09:27+00:00",
+    "notes": "PNG/SVG/PDF, editable/fallback PPTX, self-contained HTML/dashboard, async jobs/history/retry, golden and live gates passed."
   },
   {
     "id": "TASK-110",

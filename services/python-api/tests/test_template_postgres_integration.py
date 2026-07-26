@@ -21,7 +21,7 @@ def test_real_pptx_import_versioning_previews_and_admin_authorization() -> None:
         pytest.skip("PostgreSQL is not available for the integration fixture")
     with connection:
         migration = connection.scalar(text("SELECT version_num FROM alembic_version"))
-    assert migration == "20260726_0007"
+    assert migration == "20260726_0008"
 
     admin_id = uuid.uuid4()
     outsider_id = uuid.uuid4()

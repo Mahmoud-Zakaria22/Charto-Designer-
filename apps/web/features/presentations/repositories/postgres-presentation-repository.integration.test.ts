@@ -194,7 +194,7 @@ beforeAll(async () => {
   const [migration] = await sql<{ version_num: string }[]>`
     SELECT version_num FROM alembic_version
   `;
-  expect(migration?.version_num).toBe("20260726_0007");
+  expect(migration?.version_num).toBe("20260726_0008");
   await sql`
     DELETE FROM presentations
     WHERE created_by IN (

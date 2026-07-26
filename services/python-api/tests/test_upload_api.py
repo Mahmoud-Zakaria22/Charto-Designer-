@@ -124,6 +124,10 @@ def test_api_schema_exposes_approved_data_and_template_import_routes_only() -> N
     assert "/v1/admin/templates" in paths
     assert "/v1/admin/templates/{template_id}/versions" in paths
     assert "/v1/admin/templates/{template_id}/publish" in paths
+    assert "/v1/exports" in paths
+    assert "/v1/exports/{job_id}/process" in paths
+    assert "/v1/exports/{job_id}/retry" in paths
+    assert "/v1/exports/{job_id}/download" in paths
     assert "/v1/datasets/{dataset_id}/recommendations" not in paths
     assert "/v1/projects/{project_id}/charts" not in paths
     assert "/v1/templates" not in paths

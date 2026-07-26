@@ -2,6 +2,7 @@ from app.models.base import Base
 from app.models.brand import BrandLogoAsset, BrandPackVersion
 from app.models.chart import Chart, ChartVersion, Dashboard, DashboardItem
 from app.models.dataset import AuditEvent, CleaningRun, Dataset, DatasetVersion
+from app.models.export import ExportAsset, ExportJob
 from app.models.presentation import Presentation, PresentationVersion
 from app.models.template import (
     Template,
@@ -34,6 +35,8 @@ __all__ = [
     "DataUpload",
     "Dashboard",
     "DashboardItem",
+    "ExportAsset",
+    "ExportJob",
     "Project",
     "ProjectFolder",
     "Presentation",
