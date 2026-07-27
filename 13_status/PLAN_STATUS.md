@@ -36,7 +36,7 @@
 | TASK-110 | Deterministic Insight Engine | Insights agent | DONE | 2026-07-26T20:03:23+00:00 | Pure offline deterministic insight engine, numerical evidence, edit/hide presentation surface, and full validation passed. |
 | TASK-115 | Optional Insight Providers | Insights/AI agent | DONE | 2026-07-26T20:34:34+00:00 | Optional remote/local insight providers, encrypted credentials, consent, retries, numerical validation, and deterministic fallback passed. |
 | TASK-117 | Full Workspace Persistence | Workspace agent / orchestrator | DONE | 2026-07-26T20:45:29+00:00 | Exact versioned workspace autosave, checkpoints, resume routing, state-aware duplication, activity history, and failure retry passed. |
-| TASK-120 | Production Readiness | QA/orchestrator | DONE | 2026-07-26T23:43:51+00:00 | Production readiness remains complete. Post-release-readiness portability tooling now documents every repository area and provides a verified Windows launcher for one-click setup/start, safe source packaging, PostgreSQL backup, and database stop operations; a transfer test produced a 12.9 MB source ZIP while excluding generated caches, dependencies, secrets, uploads, and Git history. |
+| TASK-120 | Production Readiness | QA/orchestrator | DONE | 2026-07-27T00:10:38+00:00 | Production readiness remains complete. The verified portability guide is now also a beginner-facing product and technology handbook covering implemented capabilities and limitations, system architecture, Next.js/React, Chart.js, FastAPI/Python data engines, PostgreSQL, Supabase authentication and roles, Docker, deterministic/optional-AI boundaries, exports, presentation talking points, transfer, startup, folders, and glossary. |
 
 ## Current checkpoint
 

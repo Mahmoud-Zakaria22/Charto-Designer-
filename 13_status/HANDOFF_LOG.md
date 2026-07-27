@@ -732,3 +732,22 @@ Known risks: First-time startup still requires internet access to download depen
 Known unfinished work: None within portability/startup tooling. Phase 22 deployment remains separately authorized and was not started.
 Recommended next action: Double-click `RUN_CHARTO.bat`, choose option 2, and copy the generated `Charto_Designer_Portable_Source.zip` to the other PC. If existing database records are required, also choose option 3 and securely copy `Charto_Designer_Database_Backup.sql`. On the destination, extract the ZIP, install the documented prerequisites, start Docker Desktop, and choose launcher option 1.
 Git checkpoint: Commit message `docs: add portable transfer guide and launcher`; tag `checkpoint/portable-transfer-launcher`.
+
+---
+
+Date: 2026-07-27
+Phase: Post-Phase 21 beginner product and technology documentation
+Task: TASK-120 follow-up
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: Root beginner/transfer guide and canonical task/status/handoff records. Application code, dependencies, infrastructure configuration, migrations, authentication behavior, and protected references were read-only.
+Changed files: Expanded `CHARTO_TRANSFER_GUIDE.html`; refreshed TASK-120 status notes; appended this handoff.
+Completed behavior: The existing transfer document is now a presentation-ready beginner handbook while retaining all prior run, transfer, folder, secret, backup, and launcher guidance. It adds a plain-English product journey, current capability/limitation matrix, modular-monolith architecture flow, actual engine/tool explanations, dedicated Supabase authentication/authorization and role guidance, Docker/container/volume explanation, localhost port map, deterministic-versus-optional-AI boundary, export behavior, a 60-second presentation script, recommended demonstration order, accurate claims and claims to avoid, and an 18-term technical glossary.
+Validation commands: `corepack pnpm exec prettier --check CHARTO_TRANSFER_GUIDE.html`; duplicate-ID/headings inspection; installed-Chrome desktop render; Playwright installed-Chrome render at a true 390×1500 viewport with document-width assertion; `python scripts/validate_plan.py`; `git diff --check`; protected-reference diff review.
+Validation results: PASS — Prettier accepted the guide; all 10 navigation targets are unique; desktop layout rendered cleanly; the real 390 px Playwright viewport reported `innerWidth=390`, `scrollWidth=390`, and `bodyWidth=390` with no horizontal overflow; temporary screenshots were removed; plan and whitespace checks passed; `00_reference` has no diff.
+Contract approval: APPROVED. This follow-up changes explanatory documentation only and does not alter product behavior, credentials, data, authentication, Docker, dependencies, database structure, or protected reference assets.
+Known risks: The handbook describes the repository state as of 27 July 2026. It must be refreshed when chart coverage, user invitations, administration, containerization, authentication configuration, or deployment status changes.
+Known unfinished work: Real Supabase credentials and user accounts remain environment setup, shared-workspace invitations and a global administration UI are not implemented, only PostgreSQL is containerized, and Phase 22 public deployment remains separately authorized and unstarted.
+Recommended next action: Open `CHARTO_TRANSFER_GUIDE.html`, use the 60-second script and demo order for the presentation, and keep the capability limits visible when answering questions. Configure a real Supabase project separately before demonstrating login.
+Git checkpoint: Commit message `docs: expand beginner technology guide`; tag `checkpoint/beginner-technology-guide`.

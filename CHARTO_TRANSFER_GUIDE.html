@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Charto Designer — Folder, Transfer and Run Guide</title>
+    <title>
+      Charto Designer — Beginner, Technology, Transfer and Run Guide
+    </title>
     <style>
       :root {
         color-scheme: light;
@@ -24,6 +26,10 @@
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         background:
           radial-gradient(
@@ -41,6 +47,7 @@
         font-family: Inter, "Segoe UI", Arial, sans-serif;
         line-height: 1.55;
         margin: 0;
+        overflow-x: hidden;
       }
 
       header,
@@ -138,15 +145,40 @@
         max-width: 780px;
       }
 
+      a {
+        color: var(--teal);
+        font-weight: 750;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      .eyebrow {
+        color: var(--coral);
+        font-size: 12px;
+        font-weight: 950;
+        letter-spacing: 0.12em;
+        margin: 0 0 10px;
+        text-transform: uppercase;
+      }
+
       .hero-grid,
-      .cards {
+      .cards,
+      .feature-grid,
+      .stack-grid,
+      .two-column {
         display: grid;
         gap: 18px;
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
+      .two-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .stat,
       .card,
+      .feature,
+      .stack-card,
       section {
         background: rgb(255 255 255 / 88%);
         border: 1px solid rgb(255 255 255 / 94%);
@@ -169,6 +201,31 @@
         font-size: 13px;
         font-weight: 800;
         text-transform: uppercase;
+      }
+
+      .toc {
+        background: rgb(255 255 255 / 74%);
+        border: 1px solid rgb(1 75 99 / 10%);
+        border-radius: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+        padding: 12px;
+      }
+
+      .toc a {
+        background: var(--soft);
+        border-radius: 999px;
+        color: var(--deep);
+        font-size: 13px;
+        padding: 7px 12px;
+        text-decoration: none;
+      }
+
+      .toc a:hover,
+      .toc a:focus-visible {
+        background: var(--aqua);
       }
 
       section {
@@ -255,6 +312,152 @@
         border-color: rgb(204 47 103 / 28%);
       }
 
+      .feature,
+      .stack-card {
+        padding: 22px;
+      }
+
+      .feature-number {
+        align-items: center;
+        background: var(--aqua);
+        border-radius: 50%;
+        color: var(--deep);
+        display: flex;
+        font-size: 13px;
+        font-weight: 950;
+        height: 34px;
+        justify-content: center;
+        margin-bottom: 14px;
+        width: 34px;
+      }
+
+      .feature h3,
+      .stack-card h3 {
+        margin-bottom: 8px;
+      }
+
+      .feature p,
+      .stack-card p {
+        margin-bottom: 0;
+      }
+
+      .status {
+        border-radius: 999px;
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 950;
+        letter-spacing: 0.04em;
+        margin-bottom: 12px;
+        padding: 5px 9px;
+        text-transform: uppercase;
+      }
+
+      .status.core {
+        background: rgb(46 208 191 / 18%);
+        color: #056c66;
+      }
+
+      .status.optional {
+        background: rgb(255 203 30 / 22%);
+        color: #735900;
+      }
+
+      .status.external {
+        background: rgb(204 47 103 / 12%);
+        color: var(--coral);
+      }
+
+      .architecture {
+        align-items: stretch;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(7, minmax(0, auto));
+        margin: 26px 0;
+      }
+
+      .architecture-node {
+        align-content: center;
+        background: var(--soft);
+        border: 1px solid rgb(1 75 99 / 12%);
+        border-radius: 16px;
+        display: grid;
+        min-height: 120px;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .architecture-node strong {
+        color: var(--deep);
+        display: block;
+      }
+
+      .architecture-node span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .architecture-arrow {
+        align-items: center;
+        color: var(--coral);
+        display: flex;
+        font-size: 24px;
+        font-weight: 950;
+        justify-content: center;
+      }
+
+      .plain-table td:first-child {
+        font-family: inherit;
+        white-space: normal;
+      }
+
+      .plain-table td:first-child strong {
+        color: var(--deep);
+      }
+
+      .definition-list {
+        display: grid;
+        gap: 0 22px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 0;
+      }
+
+      .definition-list > div {
+        border-bottom: 1px solid #dbe6eb;
+        padding: 14px 0;
+      }
+
+      .definition-list dt {
+        color: var(--deep);
+        font-weight: 900;
+      }
+
+      .definition-list dd {
+        color: var(--muted);
+        margin: 3px 0 0;
+      }
+
+      .script-box {
+        background:
+          linear-gradient(135deg, rgb(1 75 99 / 97%), rgb(8 127 134 / 94%)),
+          var(--deep);
+        border-radius: 18px;
+        color: white;
+        padding: 24px;
+      }
+
+      .script-box h3 {
+        color: white;
+      }
+
+      .script-box p,
+      .script-box li {
+        color: rgb(255 255 255 / 85%);
+      }
+
+      .script-box strong {
+        color: white;
+      }
+
       .table-wrap {
         overflow-x: auto;
       }
@@ -337,9 +540,34 @@
       }
 
       @media (max-width: 800px) {
+        h1 {
+          font-size: clamp(34px, 10vw, 44px);
+          overflow-wrap: anywhere;
+        }
+
         .hero-grid,
-        .cards {
+        .cards,
+        .feature-grid,
+        .stack-grid,
+        .two-column {
           grid-template-columns: 1fr;
+        }
+
+        .architecture {
+          grid-template-columns: 1fr;
+        }
+
+        .architecture-arrow {
+          min-height: 20px;
+          transform: rotate(90deg);
+        }
+
+        .definition-list {
+          grid-template-columns: 1fr;
+        }
+
+        .toc a {
+          max-width: 100%;
         }
       }
 
@@ -362,27 +590,674 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span>Charto Designer</span>
       </div>
-      <h1>Folder, transfer and <span>easy-run guide.</span></h1>
+      <h1>Beginner, technology and <span>easy-run guide.</span></h1>
       <p class="lead">
-        This page explains what every repository folder contains, what must move
-        to another computer, what should stay behind, and how to run the
-        application by double-clicking one Windows batch file.
+        A plain-English explanation of what Charto Designer does, how its
+        engines work together, what authentication and Docker mean, how to
+        present the product honestly, and how to move and run it on another
+        computer.
       </p>
       <div class="hero-grid">
         <div class="stat">
-          <strong>≈ 5.1 GB</strong><span>.turbo cache alone</span>
+          <strong>22 / 22</strong><span>planned local phases complete</span>
         </div>
         <div class="stat">
-          <strong>≈ 1.9 GB</strong><span>other generated dependencies</span>
+          <strong>13</strong><span>production browser chart types</span>
         </div>
         <div class="stat">
           <strong>1 ZIP</strong><span>recommended transfer file</span>
         </div>
       </div>
+      <nav class="toc" aria-label="Guide contents">
+        <a href="#plain-english">60-second summary</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#architecture">How it connects</a>
+        <a href="#engines">Technology engines</a>
+        <a href="#authentication">Authentication</a>
+        <a href="#docker">Docker</a>
+        <a href="#presenting">Presentation guide</a>
+        <a href="#transfer">Transfer</a>
+        <a href="#folders">Folders</a>
+        <a href="#glossary">Glossary</a>
+      </nav>
     </header>
 
     <main>
-      <section class="answer">
+      <section id="plain-english">
+        <p class="eyebrow">Start here</p>
+        <h2>Charto Designer in plain English</h2>
+        <p>
+          Charto Designer is a data-to-presentation workspace. A user brings in
+          spreadsheet data, reviews and cleans it, receives explainable chart
+          recommendations, designs charts using a Brand Pack, arranges saved
+          charts in dashboards or presentation templates, and exports finished
+          work. The application keeps exact versions so a saved chart can be
+          reopened and reproduced later.
+        </p>
+        <div class="callout">
+          <strong>The central promise:</strong> turn ordinary business data into
+          consistent, branded and presentation-ready visuals without hiding the
+          evidence or requiring AI.
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-number">1</span>
+            <h3>Create a project</h3>
+            <p>
+              Sign in, open My Co-Workspace, create folders and projects, and
+              safely archive, restore, duplicate or resume work.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-number">2</span>
+            <h3>Define the brand</h3>
+            <p>
+              Save a project-specific logo, six-color palette, typography and
+              chart defaults in a versioned Brand Pack.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-number">3</span>
+            <h3>Add and review data</h3>
+            <p>
+              Paste a table or upload XLSX, XLS or CSV, inspect workbook sheets
+              and ranges, then map category, value and series columns.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-number">4</span>
+            <h3>Clean with approval</h3>
+            <p>
+              Review deterministic findings and explicitly approve or reject
+              changes before creating an immutable normalized dataset version.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-number">5</span>
+            <h3>Recommend or build</h3>
+            <p>
+              Choose a ranked, explained recommendation or manually map fields
+              and control chart type, palette, labels, axes and presentation.
+            </p>
+          </article>
+          <article class="feature">
+            <span class="feature-number">6</span>
+            <h3>Save, present and export</h3>
+            <p>
+              Save chart versions, build dashboards and slides, review
+              evidence-based insights, and export PNG, SVG, PDF, PPTX or HTML.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="capabilities">
+        <p class="eyebrow">What is already built</p>
+        <h2>Capabilities and honest limits</h2>
+        <p>
+          The table distinguishes working local product behavior from external
+          setup and future deployment work. This is useful when presenting the
+          product because it prevents promising functionality that is not yet
+          available.
+        </p>
+        <div class="table-wrap">
+          <table class="plain-table">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Current capability</th>
+                <th>Important limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Landing and design</strong></td>
+                <td>
+                  Branded responsive landing page, animated hero chart, Charto
+                  design system and reduced-motion support.
+                </td>
+                <td>The reference files remain read-only.</td>
+              </tr>
+              <tr>
+                <td><strong>Accounts</strong></td>
+                <td>
+                  Supabase email/password sign-in, secure session refresh,
+                  password recovery and protected application routes.
+                </td>
+                <td>
+                  A real Supabase project must be configured; there is no
+                  built-in default account or retrievable password.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Projects</strong></td>
+                <td>
+                  Persistent workspaces, project folders, search, filters,
+                  archive/restore, duplication, resume and activity history.
+                </td>
+                <td>
+                  Shared-workspace invitations and a user-management screen are
+                  not implemented.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Brand Pack</strong></td>
+                <td>
+                  Versioned logo, palette, typography, chart defaults, overrides
+                  and interactive color-wave preview.
+                </td>
+                <td>Each Brand Pack belongs to one authorized project.</td>
+              </tr>
+              <tr>
+                <td><strong>Data intake</strong></td>
+                <td>
+                  Copy/paste, XLSX, XLS and CSV; sheets, tables, named or
+                  detected ranges; previews, profiles and column mapping.
+                </td>
+                <td>
+                  Default upload maximum is 20 MiB. Macros and unsafe archives
+                  are rejected.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Data cleansing</strong></td>
+                <td>
+                  Fourteen deterministic rules, findings, approve/reject
+                  decisions, destructive-change confirmation, audit trail and
+                  immutable Parquet dataset versions.
+                </td>
+                <td>
+                  Cleansing never silently changes the original uploaded file.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Chart recommendations</strong></td>
+                <td>
+                  Deterministic profiling and ranked chart candidates with
+                  human-readable reasons and warnings.
+                </td>
+                <td>
+                  Recommendations use rules and normalized data, not an LLM.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Chart editor</strong></td>
+                <td>
+                  Thirteen live Chart.js types, nine visual presets, mapping,
+                  labels, axes, palette, shadows, sizing, help, Auto Design and
+                  60-step undo/redo.
+                </td>
+                <td>
+                  The catalog records 65 product concepts, but only 13 Tier 1
+                  types have the production browser adapter today.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Saved charts and dashboard</strong></td>
+                <td>
+                  Immutable chart versions, reopen, persistent dashboard order,
+                  size and exact-version layout.
+                </td>
+                <td>Access always follows project membership.</td>
+              </tr>
+              <tr>
+                <td><strong>Templates and slides</strong></td>
+                <td>
+                  Secure PPTX template import, published catalog, previews and a
+                  snapping 16:9 canvas for text, shapes, icons and charts.
+                </td>
+                <td>
+                  Template import needs a separate database administrator grant;
+                  there is no general admin console.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Exports</strong></td>
+                <td>
+                  PNG, SVG, PDF, editable/fallback PPTX, self-contained HTML,
+                  job history, retry and immutable downloads.
+                </td>
+                <td>
+                  Office-compatible charts stay editable; advanced charts use a
+                  high-resolution image with a visible warning.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Insights</strong></td>
+                <td>
+                  Offline deterministic trends, change, target, contribution,
+                  outlier and correlation evidence; optional remote/local LLM
+                  wording enhancement.
+                </td>
+                <td>
+                  AI is optional and cannot replace or alter the numerical
+                  evidence.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Persistence and quality</strong></td>
+                <td>
+                  Autosave, checkpoints, failure retry, security headers,
+                  authorization, rate limits, retention/deletion controls, tests
+                  and backup/restore checks.
+                </td>
+                <td>
+                  Local release-readiness is complete; public staging and
+                  production deployment have not started.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <p class="eyebrow">The big picture</p>
+        <h2>How the application parts connect</h2>
+        <p>
+          Charto uses a <strong>modular monolith</strong>: it is one product
+          repository with clear internal boundaries, not dozens of separately
+          deployed microservices. This keeps development manageable while
+          allowing data, chart, export and UI responsibilities to scale
+          independently later.
+        </p>
+        <div
+          class="architecture"
+          role="img"
+          aria-label="Browser connects to Next.js, then FastAPI, then PostgreSQL"
+        >
+          <div class="architecture-node">
+            <strong>Your browser</strong>
+            <span>screens, forms and interactive charts</span>
+          </div>
+          <div class="architecture-arrow" aria-hidden="true">→</div>
+          <div class="architecture-node">
+            <strong>Next.js web app</strong>
+            <span>React UI, sessions and trusted web server</span>
+          </div>
+          <div class="architecture-arrow" aria-hidden="true">→</div>
+          <div class="architecture-node">
+            <strong>FastAPI service</strong>
+            <span>data inspection, cleansing, insights and exports</span>
+          </div>
+          <div class="architecture-arrow" aria-hidden="true">→</div>
+          <div class="architecture-node">
+            <strong>PostgreSQL</strong>
+            <span>authorized and versioned durable records</span>
+          </div>
+        </div>
+        <div class="two-column">
+          <div class="card">
+            <h3>Supabase sits beside the flow</h3>
+            <p>
+              Supabase verifies email/password accounts. Next.js reads the
+              verified user identity and uses it when authorizing workspace and
+              project operations. Supabase does not replace the Charto
+              PostgreSQL project database.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Chart.js runs in the browser</h3>
+            <p>
+              The chart renderer receives only an approved chart specification
+              and normalized dataset projection. It does not parse the original
+              workbook or decide cleansing rules.
+            </p>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Why two servers?</strong> JavaScript/React is excellent for
+          interactive interfaces. Python has a mature ecosystem for spreadsheet
+          inspection, columnar data, statistics and binary exports. The shared
+          contracts keep both sides consistent.
+        </div>
+      </section>
+
+      <section id="engines">
+        <p class="eyebrow">Technology map</p>
+        <h2>Which engines and tools are used?</h2>
+        <p>
+          In software, an <strong>engine</strong> is the main technology that
+          performs a type of work. Charto intentionally uses several focused
+          engines instead of forcing one tool to do everything.
+        </p>
+        <div class="stack-grid">
+          <article class="stack-card">
+            <span class="status core">Core web engine</span>
+            <h3>Next.js 16 + React 19</h3>
+            <p>
+              Builds pages, server-rendered routes and browser interactions.
+              TypeScript 6 checks data shapes before code runs, while CSS
+              Modules and the shared design system control the visual language.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Chart engine</span>
+            <h3>Chart.js 4.5</h3>
+            <p>
+              Draws the thirteen supported interactive chart types. A private
+              typed adapter converts Charto's engine-independent chart
+              specification into Chart.js configuration.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">API engine</span>
+            <h3>FastAPI + Python 3.13</h3>
+            <p>
+              Provides documented HTTP endpoints and owns spreadsheet
+              inspection, cleansing, deterministic insights, template inspection
+              and export workloads.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Data engine</span>
+            <h3>pandas, Polars and PyArrow</h3>
+            <p>
+              pandas supports familiar tabular operations, Polars provides fast
+              columnar processing, and PyArrow writes efficient immutable
+              Parquet dataset versions.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Workbook readers</span>
+            <h3>openpyxl and xlrd</h3>
+            <p>
+              Inspect modern XLSX and legacy XLS workbooks on the server.
+              Formulas are treated as content and are never executed.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Database engine</span>
+            <h3>PostgreSQL 17</h3>
+            <p>
+              Stores users known to the app, workspaces, projects, uploads,
+              dataset/chart/presentation versions, exports, history and
+              governance records.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Database change tools</span>
+            <h3>SQLAlchemy + Alembic</h3>
+            <p>
+              SQLAlchemy defines Python database models. Alembic applies ordered
+              migrations so every PC creates the same database structure.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status external">Managed identity</span>
+            <h3>Supabase Auth</h3>
+            <p>
+              Handles email/password identity and recovery. Secure SSR cookies
+              carry sessions; passwords are hashed by the provider and are not
+              stored in the Charto project database.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Recommendation engine</span>
+            <h3>Deterministic rules</h3>
+            <p>
+              Profiles approved normalized columns and ranks chart candidates
+              with repeatable reasons and warnings. The same input produces the
+              same recommendation.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Insight engine</span>
+            <h3>Evidence-first mathematics</h3>
+            <p>
+              Calculates extrema, change, trend, targets, contribution, outliers
+              and correlations offline with stable formulas and source evidence.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status optional">Optional enhancement</span>
+            <h3>Remote or local LLM</h3>
+            <p>
+              May improve the wording of deterministic insights after explicit
+              consent. It receives bounded facts, not raw uploaded rows, and
+              cannot invent or change numbers.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Export engine</span>
+            <h3>Deterministic multi-format renderer</h3>
+            <p>
+              Produces SVG, PNG, PDF, PowerPoint and self-contained HTML.
+              Supported Office charts use native editable chart parts;
+              unsupported advanced types use a high-resolution image.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Build system</span>
+            <h3>pnpm + Turborepo</h3>
+            <p>
+              pnpm installs JavaScript packages efficiently. Turborepo
+              coordinates development, tests and builds across the web app and
+              shared packages.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Quality system</span>
+            <h3>Vitest, pytest and Playwright</h3>
+            <p>
+              Vitest checks TypeScript units and integrations, pytest checks
+              Python, and Playwright opens real browsers for responsive,
+              interaction, security and visual-regression checks.
+            </p>
+          </article>
+          <article class="stack-card">
+            <span class="status core">Validation</span>
+            <h3>Zod, Pydantic and strict types</h3>
+            <p>
+              Zod validates web inputs and API responses. Pydantic validates
+              Python settings and contracts. Strict TypeScript and mypy catch
+              mismatches during development.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="authentication">
+        <p class="eyebrow">Accounts and permissions</p>
+        <h2>How authentication works</h2>
+        <p>
+          <strong>Authentication</strong> answers “Who are you?”
+          <strong>Authorization</strong> answers “What are you allowed to do?”
+          Charto keeps these questions separate.
+        </p>
+        <div class="two-column">
+          <div class="card">
+            <h3>1. Supabase authenticates</h3>
+            <p>
+              A person signs in with an email and password. Supabase verifies
+              the password and returns a secure session. Charto reads verified
+              claims instead of trusting an ID typed by the browser.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Charto authorizes</h3>
+            <p>
+              PostgreSQL membership records decide whether that verified user is
+              an owner, editor or viewer for a workspace/project. Every
+              sensitive read and write is checked on the server.
+            </p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <div>
+              Create a Supabase project and place its public project URL and
+              publishable key in the local <code>.env</code> file.
+            </div>
+          </li>
+          <li>
+            <div>
+              Create or invite a user in Supabase Authentication. Do not send
+              people a shared password; each person should establish their own.
+            </div>
+          </li>
+          <li>
+            <div>
+              The person signs in at <code>/login</code>. Secure provider
+              cookies maintain the session and protected routes redirect
+              unauthenticated visitors.
+            </div>
+          </li>
+          <li>
+            <div>
+              On the first authorized workspace request, Charto creates the
+              matching application identity and a personal workspace with that
+              user as <strong>owner</strong>.
+            </div>
+          </li>
+        </ol>
+        <div class="callout warning">
+          <strong
+            >There is no default Charto administrator username or
+            password.</strong
+          >
+          Passwords cannot be read back because authentication providers store
+          secure hashes. Use <code>/forgot-password</code> for recovery. The
+          local <code>POSTGRES_PASSWORD</code> is a database service credential,
+          not a Charto login.
+        </div>
+        <div class="two-column">
+          <div class="card">
+            <h3>Workspace owner is not global admin</h3>
+            <p>
+              The first account owns its personal workspace. The schema reserves
+              editor/viewer roles, but Charto does not yet have a
+              shared-workspace invitation or user-management interface.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Template admin is a narrow grant</h3>
+            <p>
+              Importing and publishing PowerPoint templates requires a separate
+              <code>template_admins</code> database record. This is not a
+              site-wide administration dashboard.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="docker">
+        <p class="eyebrow">Local infrastructure</p>
+        <h2>What is Docker, and why does Charto use it?</h2>
+        <p>
+          Docker runs software in a predictable isolated
+          <strong>container</strong>. Think of a shipping container: the same
+          packaged database can run on different computers without manually
+          installing and configuring PostgreSQL on Windows.
+        </p>
+        <div class="two-column">
+          <div class="card">
+            <h3>What Docker runs here</h3>
+            <p>
+              The current <code>docker-compose.yml</code> starts
+              <strong>PostgreSQL 17 only</strong>. It exposes the database on
+              local port 5432 and waits for a health check before Charto
+              continues.
+            </p>
+          </div>
+          <div class="card">
+            <h3>What Docker does not run</h3>
+            <p>
+              The Next.js frontend and FastAPI backend currently run directly on
+              your computer in command windows. They are intentionally not
+              containerized yet.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Where the records live</h3>
+            <p>
+              Docker uses a named volume for persistent PostgreSQL data.
+              Stopping the container does not delete the volume, but copying the
+              source folder does not copy that volume.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Docker is not deployment</h3>
+            <p>
+              Running Docker Desktop makes the local database available. It does
+              not publish Charto to the internet, create a public domain or
+              provide production monitoring and backups.
+            </p>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Simple rule:</strong> start Docker Desktop first, then run
+          <code>RUN_CHARTO.bat</code>. Launcher option 4 stops PostgreSQL
+          without deleting its named volume.
+        </div>
+      </section>
+
+      <section id="presenting">
+        <p class="eyebrow">For your presentation</p>
+        <h2>A clear way to explain Charto Designer</h2>
+        <div class="two-column">
+          <div class="script-box">
+            <h3>Suggested 60-second introduction</h3>
+            <p>
+              “Charto Designer converts spreadsheets into trusted, branded
+              charts, dashboards and presentation assets. Users review their
+              data before any chart is created, and every cleansing decision,
+              chart version and export remains traceable. The core
+              recommendation and insight engines are deterministic, so the
+              product works without AI. Optional AI can improve wording, but it
+              cannot change the evidence. The interface uses Next.js and
+              Chart.js, while a Python FastAPI service handles safe data and
+              export workloads, with PostgreSQL preserving the workspace.”
+            </p>
+          </div>
+          <div class="card">
+            <h3>Recommended demo order</h3>
+            <ol>
+              <li>
+                Show the landing hero and explain the Charto visual brand.
+              </li>
+              <li>Open My Co-Workspace and a project.</li>
+              <li>
+                Show the Brand Pack and its palette-driven chart defaults.
+              </li>
+              <li>Upload/paste safe sample data and review the mapping.</li>
+              <li>Show recommendation reasons, then customize a chart.</li>
+              <li>Save it, place it in a dashboard or slide, and export it.</li>
+              <li>
+                Finish with deterministic insights and optional AI wording.
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="two-column">
+          <div class="card">
+            <h3>Strong points to emphasize</h3>
+            <ul>
+              <li>Brand consistency across charts and presentations.</li>
+              <li>Explainable recommendations instead of a black box.</li>
+              <li>Immutable versions and exact source traceability.</li>
+              <li>Editable PowerPoint where the chart type permits it.</li>
+              <li>AI is optional and separated from numerical evidence.</li>
+              <li>
+                Authorization is checked on the server, not only in the UI.
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Do not overstate</h3>
+            <ul>
+              <li>Do not say all 65 catalog chart concepts render today.</li>
+              <li>Do not call the product publicly deployed yet.</li>
+              <li>Do not say Charto can reveal or assign user passwords.</li>
+              <li>Do not promise shared-workspace invitations yet.</li>
+              <li>Do not say AI generates the source numbers or evidence.</li>
+              <li>Do not treat Docker Desktop as production hosting.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="answer" id="transfer">
         <h2>Which file should I take to the other PC?</h2>
         <p>
           Double-click <code>RUN_CHARTO.bat</code>, choose
@@ -449,7 +1324,7 @@
         </ol>
       </section>
 
-      <section>
+      <section id="folders">
         <h2>What each folder contains</h2>
         <div class="table-wrap">
           <table>
@@ -773,10 +1648,33 @@
           Closing those windows stops the frontend/backend. PostgreSQL remains
           in Docker until you choose launcher option 4.
         </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Frontend · port 3000</h3>
+            <p>
+              <code>http://localhost:3000</code> is the visual application you
+              use in the browser.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Backend · port 8000</h3>
+            <p>
+              <code>http://localhost:8000/docs</code> is interactive FastAPI
+              documentation for developers and technical demonstrations.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Database · port 5432</h3>
+            <p>
+              PostgreSQL listens locally for the application. It is not a
+              website and should not be exposed publicly from a development PC.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section>
-        <h2>Secrets, authentication, and current data</h2>
+        <h2>Secrets, transferred data, and environment settings</h2>
         <ul>
           <li>
             The portable ZIP deliberately excludes <code>.env</code>. Never send
@@ -805,6 +1703,139 @@
         </ul>
       </section>
 
+      <section id="glossary">
+        <p class="eyebrow">Beginner vocabulary</p>
+        <h2>Useful technical words</h2>
+        <dl class="definition-list">
+          <div>
+            <dt>Frontend</dt>
+            <dd>
+              The pages, buttons, forms and charts a person sees and interacts
+              with in the browser.
+            </dd>
+          </div>
+          <div>
+            <dt>Backend</dt>
+            <dd>
+              Server-side code that validates requests, processes data and
+              performs work that should not happen in the browser.
+            </dd>
+          </div>
+          <div>
+            <dt>API</dt>
+            <dd>
+              A documented set of addresses and message formats that lets one
+              software component request work from another.
+            </dd>
+          </div>
+          <div>
+            <dt>Database</dt>
+            <dd>
+              Durable structured storage. PostgreSQL keeps Charto records after
+              the application windows close.
+            </dd>
+          </div>
+          <div>
+            <dt>Authentication</dt>
+            <dd>
+              Proving identity, such as verifying an email and password through
+              Supabase.
+            </dd>
+          </div>
+          <div>
+            <dt>Authorization</dt>
+            <dd>
+              Checking whether an authenticated person is permitted to view or
+              change a particular workspace or project.
+            </dd>
+          </div>
+          <div>
+            <dt>BFF</dt>
+            <dd>
+              “Backend for frontend.” Charto's trusted Next.js server layer
+              verifies the browser session before calling the Python API.
+            </dd>
+          </div>
+          <div>
+            <dt>Migration</dt>
+            <dd>
+              A numbered, repeatable database-structure change applied by
+              Alembic so every environment has the same tables and rules.
+            </dd>
+          </div>
+          <div>
+            <dt>Immutable</dt>
+            <dd>
+              Cannot be edited after creation. Charto appends a new version
+              instead of silently rewriting approved originals.
+            </dd>
+          </div>
+          <div>
+            <dt>Deterministic</dt>
+            <dd>
+              The same valid input and rules produce the same result, making
+              recommendations and evidence explainable and testable.
+            </dd>
+          </div>
+          <div>
+            <dt>Dataset version</dt>
+            <dd>
+              A fixed normalized snapshot of approved data. Charts bind to its
+              identity so they can be reproduced.
+            </dd>
+          </div>
+          <div>
+            <dt>Chart specification</dt>
+            <dd>
+              Charto's engine-independent recipe describing chart type, fields,
+              content and style without saving private Chart.js options.
+            </dd>
+          </div>
+          <div>
+            <dt>LLM</dt>
+            <dd>
+              A large language model that can generate wording. In Charto it is
+              optional and subordinate to deterministic facts.
+            </dd>
+          </div>
+          <div>
+            <dt>Localhost</dt>
+            <dd>
+              This computer. Addresses beginning with
+              <code>http://localhost</code> are not public internet addresses.
+            </dd>
+          </div>
+          <div>
+            <dt>Dependency</dt>
+            <dd>
+              A third-party software package Charto uses. pnpm and pip install
+              dependencies from the lockfile and Python project definition.
+            </dd>
+          </div>
+          <div>
+            <dt>Cache</dt>
+            <dd>
+              Generated files that speed up later work. Caches can become large
+              and can be rebuilt, so they are excluded from transfer.
+            </dd>
+          </div>
+          <div>
+            <dt>Environment variable</dt>
+            <dd>
+              A configuration value supplied outside the source code, commonly
+              through <code>.env</code> during local development.
+            </dd>
+          </div>
+          <div>
+            <dt>Secret</dt>
+            <dd>
+              A credential or encryption value that must not be committed,
+              displayed in the browser or included in the portable source ZIP.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       <section>
         <h2>Manual commands if the launcher is unavailable</h2>
         <p>Run these from the extracted repository root in Command Prompt:</p>
@@ -825,8 +1856,8 @@ corepack pnpm dev:web</pre>
     </main>
 
     <footer>
-      Charto Designer local transfer guide · Generated 27 July 2026 · Protected
-      reference files remain read-only.
+      Charto Designer beginner, technology and transfer guide · Updated 27 July
+      2026 · Protected reference files remain read-only.
     </footer>
   </body>
 </html>
