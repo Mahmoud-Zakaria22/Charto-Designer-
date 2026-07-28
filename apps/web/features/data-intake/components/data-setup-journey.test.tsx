@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { WORKBOOK_FIXTURE } from "@/features/data-intake/test-fixture";
@@ -160,6 +166,13 @@ describe("Data Setup customer journey", () => {
     fireEvent.change(screen.getByLabelText("Pasted table"), {
       target: { value: pasted },
     });
+    const spreadsheet = screen.getByRole("table", {
+      name: "Pasted data spreadsheet preview",
+    });
+    expect(within(spreadsheet).getByText("Region")).toBeVisible();
+    expect(within(spreadsheet).getByText("Revenue")).toBeVisible();
+    expect(within(spreadsheet).getByText("North")).toBeVisible();
+    expect(screen.getByText("2 rows × 2 columns")).toBeVisible();
     fireEvent.click(
       screen.getByRole("button", { name: "Securely inspect data" }),
     );

@@ -139,30 +139,61 @@
 
 .paletteControls {
   display: grid;
-  gap: 0.6rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.paletteControls label {
+.paletteCard {
   background: var(--charto-color-surface-soft);
+  border: 1px solid var(--charto-color-border);
   border-radius: var(--charto-radius-sm);
+  display: grid;
+  gap: 0.5rem;
   padding: 0.65rem;
 }
 
-.paletteControls input {
+.paletteCard > label {
+  color: var(--charto-color-ink);
+  font-size: 0.7rem;
+  font-weight: 850;
+}
+
+.paletteInputRow {
+  align-items: center;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 2.7rem minmax(5.5rem, 1fr);
+}
+
+.paletteInputRow input[type="color"] {
   block-size: 2.6rem;
   border: 0;
   border-radius: var(--charto-radius-xs);
   cursor: pointer;
-  inline-size: 100%;
+  inline-size: 2.7rem;
   padding: 0;
 }
 
-.paletteControls code,
+.paletteInputRow input[type="text"] {
+  background: white;
+  border: 1px solid var(--charto-color-border-strong);
+  border-radius: var(--charto-radius-xs);
+  color: var(--charto-color-deep-navy);
+  font: 700 0.72rem/1 var(--charto-font-mono);
+  inline-size: 100%;
+  min-block-size: 2.6rem;
+  padding: 0.6rem;
+  text-transform: uppercase;
+}
+
+.paletteInputRow input[type="text"]:invalid:not(:placeholder-shown) {
+  border-color: var(--charto-color-coral);
+}
+
+.paletteCard small,
 .overrideColor code {
   color: var(--charto-color-muted);
-  font-size: 0.62rem;
-  text-align: center;
+  font-size: 0.58rem;
 }
 
 .twoColumns,

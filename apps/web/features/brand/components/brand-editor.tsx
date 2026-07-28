@@ -10,8 +10,8 @@ import {
 } from "react";
 
 import {
-  INITIAL_SAVE_BRAND_PACK_STATE,
   saveBrandPackAction,
+  type SaveBrandPackState,
 } from "@/features/brand/actions";
 import { BrandSubmitButton } from "@/features/brand/components/brand-submit-button";
 import { BrandWavePreview } from "@/features/brand/components/brand-wave-preview";
@@ -47,17 +47,26 @@ const placementLabels: Record<LogoPlacement, string> = {
   "top-right": "Top right",
 };
 
+const initialSaveBrandPackState = {
+  message: "",
+  status: "idle",
+} satisfies SaveBrandPackState;
+const completeHexColor = /^#[0-9A-F]{6}$/u;
+
 export function BrandEditor({ data }: BrandEditorProps) {
   const current = data.current;
   const canEdit = data.project.role !== "viewer";
   const [saveState, formAction] = useActionState(
     saveBrandPackAction,
-    INITIAL_SAVE_BRAND_PACK_STATE,
+    initialSaveBrandPackState,
   );
   const [name, setName] = useState(
     current?.name ?? `${data.project.name} Brand`,
   );
   const [palette, setPalette] = useState<string[]>([
+    ...(current?.palette ?? DEFAULT_BRAND_PALETTE),
+  ]);
+  const [paletteInputs, setPaletteInputs] = useState<string[]>([
     ...(current?.palette ?? DEFAULT_BRAND_PALETTE),
   ]);
   const [headingFont, setHeadingFont] = useState(
@@ -123,11 +132,36 @@ export function BrandEditor({ data }: BrandEditorProps) {
   };
 
   function updatePalette(index: number, color: string) {
+    const normalized = color.toUpperCase();
     setPalette((existing) =>
       existing.map((value, colorIndex) =>
-        colorIndex === index ? color.toUpperCase() : value,
+        colorIndex === index ? normalized : value,
       ),
     );
+    setPaletteInputs((existing) =>
+      existing.map((value, colorIndex) =>
+        colorIndex === index ? normalized : value,
+      ),
+    );
+  }
+
+  function updatePaletteCode(index: number, value: string) {
+    let normalized = value.trim().toUpperCase();
+    if (normalized && !normalized.startsWith("#")) {
+      normalized = `#${normalized}`;
+    }
+    setPaletteInputs((existing) =>
+      existing.map((color, colorIndex) =>
+        colorIndex === index ? normalized : color,
+      ),
+    );
+    if (completeHexColor.test(normalized)) {
+      setPalette((existing) =>
+        existing.map((color, colorIndex) =>
+          colorIndex === index ? normalized : color,
+        ),
+      );
+    }
   }
 
   function selectLogo(event: ChangeEvent<HTMLInputElement>) {
@@ -204,21 +238,44 @@ export function BrandEditor({ data }: BrandEditorProps) {
         <fieldset disabled={!canEdit}>
           <legend>Palette</legend>
           <p className={styles.fieldsetHint}>
-            The approved six-color Charto palette is your starting point.
+            Pick visually or enter an exact six-digit HEX code such as #454565.
+            Valid codes update every preview instantly.
           </p>
           <div className={styles.paletteControls}>
-            {palette.map((color, index) => (
-              <label key={`${index}-${color}`}>
-                <span>Color {index + 1}</span>
-                <input
-                  aria-label={`Brand color ${index + 1}`}
-                  name="palette"
-                  onChange={(event) => updatePalette(index, event.target.value)}
-                  type="color"
-                  value={color}
-                />
-                <code>{color}</code>
-              </label>
+            {paletteInputs.map((inputValue, index) => (
+              <div className={styles.paletteCard} key={index}>
+                <label htmlFor={`brand-color-picker-${index}`}>
+                  Color {index + 1}
+                </label>
+                <div className={styles.paletteInputRow}>
+                  <input
+                    aria-label={`Choose brand color ${index + 1} visually`}
+                    id={`brand-color-picker-${index}`}
+                    onChange={(event) =>
+                      updatePalette(index, event.target.value)
+                    }
+                    type="color"
+                    value={palette[index]}
+                  />
+                  <input
+                    aria-label={`Brand color ${index + 1}`}
+                    autoCapitalize="characters"
+                    inputMode="text"
+                    maxLength={7}
+                    name="palette"
+                    onChange={(event) =>
+                      updatePaletteCode(index, event.target.value)
+                    }
+                    pattern="#[0-9A-Fa-f]{6}"
+                    placeholder="#454565"
+                    required
+                    title="Enter six hexadecimal digits, for example #454565"
+                    type="text"
+                    value={inputValue}
+                  />
+                </div>
+                <small>HEX color code</small>
+              </div>
             ))}
           </div>
           <label className={styles.toggle}>

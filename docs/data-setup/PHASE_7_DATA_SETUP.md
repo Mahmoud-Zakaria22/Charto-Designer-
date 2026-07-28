@@ -9,8 +9,11 @@ Phase 7 adds the dedicated, project-scoped Data Setup customer journey at:
 ```
 
 It consumes the approved Phase 6 upload and workbook-inspection contracts. It
-does not parse spreadsheets in React, apply cleansing rules, create normalized
-datasets, recommend charts, or expose chart/design controls.
+does not authoritatively parse spreadsheet files in React, apply cleansing
+rules, create normalized datasets, recommend charts, or expose chart/design
+controls. The paste screen may split copied rows and delimiters for a bounded
+display-only grid; it never mutates the uploaded text or replaces the server
+inspector.
 
 ## Customer journey
 
@@ -19,9 +22,12 @@ datasets, recommend charts, or expose chart/design controls.
 The first screen preserves the three required source choices:
 
 1. **Copy and Paste** — accepts table text from Excel, Google Sheets, or a CSV
-   source. The browser UTF-8 encodes the entered text without parsing,
-   coercion, or delimiter conversion and sends it through the Phase 6 CSV
-   inspector.
+   source. A spreadsheet-style presentation provides workbook chrome, column
+   letters, row numbers, header emphasis, live dimensions, and a bounded
+   display-only grid so copied cells are immediately readable. The original
+   text remains the source of truth: the browser UTF-8 encodes it without
+   coercion or delimiter conversion and sends it unchanged through the Phase 6
+   CSV inspector.
 2. **Upload Excel or CSV** — accepts `.xlsx`, `.xls`, and `.csv` files up to
    20 MiB.
 3. **Download Data Template** — exposes ten downloadable CSV templates matching
@@ -148,7 +154,9 @@ instructions embedded in the data.
 - Back/forward navigation stays inside one controlled journey and retains file,
   paste, sheet, range, and mapping selections.
 - Every field has an accessible label.
-- Workbook and profile previews use semantic tables and captions.
+- Paste, workbook, and profile previews use semantic tables and captions.
+- The pasted-data grid remains horizontally scrollable inside its own frame on
+  narrow screens, without causing page-level overflow.
 - Errors use `role="alert"` and completed inspection uses `role="status"`.
 - Keyboard focus uses the approved aqua focus treatment.
 - Responsive layouts collapse source cards, review panels, mappings, templates,

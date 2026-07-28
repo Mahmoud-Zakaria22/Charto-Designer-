@@ -22,6 +22,12 @@ New Brand Packs begin with the approved Charto palette:
 #014B63  #087F86  #2ED0BF  #FFCB1E  #CC2F67  #FF8707
 ```
 
+Each palette slot provides both a visual color picker and a direct HEX field.
+Typing `#454565` updates the wave and chart previews immediately; entering the
+six digits without `#` is normalized automatically. Native form validation and
+the server schema both require exactly six hexadecimal digits before a version
+can be saved.
+
 Future charts can consume `resolveChartBrandDefaults` to inherit the current
 Brand Pack. A chart-level override is merged into a new result and never
 mutates the Brand Pack. The Phase 5 preview demonstrates this boundary without
@@ -37,6 +43,11 @@ version.
 When a version is saved without a replacement logo, it references the existing
 immutable logo asset. Reopening the route loads the latest version and the
 eight most recent version summaries.
+
+The Server Action module exports only the asynchronous save function. Initial
+client form state stays in the client editor, which satisfies the Next.js
+Server Action boundary and prevents save/reopen requests from falling into the
+route error screen.
 
 ## Original logo preservation
 

@@ -44,6 +44,9 @@ const stageCopy: Record<UploadStage, string> = {
   uploading: "Storing the immutable original",
 };
 
+const PASTE_PREVIEW_ROWS = 20;
+const PASTE_PREVIEW_COLUMNS = 12;
+
 export function DataSetupJourney({ project }: DataSetupJourneyProps) {
   const [step, setStep] = useState<JourneyStep>("source");
   const [sourceMode, setSourceMode] = useState<SourceMode | null>(null);
@@ -76,6 +79,10 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
   const mappingKey = mappingStorageKey(selectedSheet, selectedSource);
   const mapping = mappings[mappingKey] ?? createDefaultMapping(selectedRegion);
   const busy = uploadStage !== null;
+  const pastePreview = useMemo(
+    () => createPastedTablePreview(pasteText),
+    [pasteText],
+  );
 
   function chooseSource(mode: SourceMode) {
     setSourceMode(mode);
@@ -265,18 +272,110 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
             The text is sent unchanged to the server inspector. Charto does not
             coerce blanks, dates, or invalid numbers in your browser.
           </ScreenIntro>
-          <label className={styles.pasteField}>
-            <span>Pasted table</span>
-            <textarea
-              aria-label="Pasted table"
-              disabled={busy}
-              onChange={(event) => setPasteText(event.target.value)}
-              placeholder={"Region\tRevenue\tTarget\nNorth\t120000\t100000"}
-              rows={10}
-              value={pasteText}
-            />
-            <small>Include one header row and at least one data row.</small>
-          </label>
+          <section
+            aria-label="Spreadsheet paste workspace"
+            className={styles.pasteWorkspace}
+          >
+            <header className={styles.pasteToolbar}>
+              <div className={styles.sheetMark} aria-hidden="true">
+                X
+              </div>
+              <div>
+                <strong>Untitled data table</strong>
+                <span>Live spreadsheet preview</span>
+              </div>
+              <span
+                aria-live="polite"
+                className={styles.sheetStatus}
+                role="status"
+              >
+                {pastePreview.sourceRowCount
+                  ? `${pastePreview.sourceRowCount} rows × ${pastePreview.sourceColumnCount} columns`
+                  : "Ready for pasted data"}
+              </span>
+            </header>
+            <label className={styles.pasteInputBar}>
+              <span>Paste from Excel, Sheets, or CSV</span>
+              <textarea
+                aria-label="Pasted table"
+                disabled={busy}
+                onChange={(event) => setPasteText(event.target.value)}
+                placeholder={
+                  "Click here, then paste your copied cells\nRegion\tRevenue\tTarget\nNorth\t120000\t100000"
+                }
+                rows={5}
+                spellCheck={false}
+                value={pasteText}
+              />
+            </label>
+            <div className={styles.pasteGridWrap}>
+              <table
+                aria-label="Pasted data spreadsheet preview"
+                className={styles.pasteGrid}
+              >
+                <caption>
+                  Visual spreadsheet preview. The original pasted text remains
+                  unchanged for secure server inspection.
+                </caption>
+                <thead>
+                  <tr>
+                    <th aria-label="Row numbers" className={styles.gridCorner}>
+                      <span aria-hidden="true">▦</span>
+                    </th>
+                    {Array.from(
+                      { length: pastePreview.displayColumnCount },
+                      (_, columnIndex) => (
+                        <th key={columnIndex} scope="col">
+                          {spreadsheetColumnName(columnIndex)}
+                        </th>
+                      ),
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pastePreview.displayRows.map((row, rowIndex) => (
+                    <tr key={rowIndex}>
+                      <th scope="row">{rowIndex + 1}</th>
+                      {row.map((cell, columnIndex) => (
+                        <td
+                          className={
+                            pastePreview.sourceRowCount && rowIndex === 0
+                              ? styles.detectedHeader
+                              : undefined
+                          }
+                          key={columnIndex}
+                          title={cell || undefined}
+                        >
+                          {cell || (
+                            <span className={styles.emptyCell}>
+                              {pastePreview.sourceRowCount ? "—" : ""}
+                            </span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!pastePreview.sourceRowCount && (
+                <div className={styles.emptySheetPrompt}>
+                  <span aria-hidden="true">⌘V</span>
+                  <strong>Paste your copied cells above</strong>
+                  <small>Rows and columns will appear here immediately.</small>
+                </div>
+              )}
+            </div>
+            <footer className={styles.pasteFooter}>
+              <span>
+                Sheet 1
+                <i aria-hidden="true" />
+              </span>
+              <small>
+                Include one header row and at least one data row. Your original
+                text is uploaded unchanged.
+              </small>
+            </footer>
+          </section>
           <InputActions
             busy={busy}
             canInspect
@@ -957,6 +1056,53 @@ function formatCell(value: boolean | number | string | null): string {
   if (value === null || value === "") return "—";
   if (typeof value === "boolean") return value ? "True" : "False";
   return String(value);
+}
+
+interface PastedTablePreview {
+  displayColumnCount: number;
+  displayRows: string[][];
+  sourceColumnCount: number;
+  sourceRowCount: number;
+}
+
+function createPastedTablePreview(value: string): PastedTablePreview {
+  const normalized = value.replaceAll("\r\n", "\n").replaceAll("\r", "\n");
+  const sourceLines = normalized
+    ? normalized.split("\n").filter((line, index, lines) => {
+        return line.length > 0 || index < lines.length - 1;
+      })
+    : [];
+  const delimiter = sourceLines.some((line) => line.includes("\t"))
+    ? "\t"
+    : sourceLines.some((line) => line.includes(","))
+      ? ","
+      : null;
+  const sourceRows = sourceLines.map((line) =>
+    delimiter ? line.split(delimiter) : [line],
+  );
+  const sourceColumnCount = Math.max(0, ...sourceRows.map((row) => row.length));
+  const displayColumnCount = sourceRows.length
+    ? Math.min(Math.max(sourceColumnCount, 1), PASTE_PREVIEW_COLUMNS)
+    : 6;
+  const visibleRows = sourceRows.length
+    ? sourceRows.slice(0, PASTE_PREVIEW_ROWS)
+    : Array.from({ length: 7 }, () => []);
+  const displayRows = visibleRows.map((row) =>
+    Array.from({ length: displayColumnCount }, (_, index) =>
+      (row[index] ?? "").trim(),
+    ),
+  );
+
+  return {
+    displayColumnCount,
+    displayRows,
+    sourceColumnCount,
+    sourceRowCount: sourceRows.length,
+  };
+}
+
+function spreadsheetColumnName(index: number): string {
+  return String.fromCharCode(65 + index);
 }
 
 function friendlyWarning(value: string): string {

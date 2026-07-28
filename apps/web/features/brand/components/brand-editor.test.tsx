@@ -5,7 +5,6 @@ import { BrandEditor } from "@/features/brand/components/brand-editor";
 import { DEFAULT_BRAND_PALETTE } from "@/features/brand/types";
 
 vi.mock("@/features/brand/actions", () => ({
-  INITIAL_SAVE_BRAND_PACK_STATE: { message: "", status: "idle" },
   saveBrandPackAction: vi.fn(),
 }));
 
@@ -25,7 +24,7 @@ describe("BrandEditor", () => {
 
     expect(screen.getByDisplayValue("Quarterly Story Brand")).toBeVisible();
     expect(screen.getByLabelText("Brand color 1")).toHaveValue(
-      DEFAULT_BRAND_PALETTE[0].toLowerCase(),
+      DEFAULT_BRAND_PALETTE[0],
     );
     expect(screen.getByLabelText("Transparent logo upload")).toHaveAttribute(
       "accept",
@@ -60,6 +59,9 @@ describe("BrandEditor", () => {
       target: { value: "#123456" },
     });
     expect(firstBar).toHaveStyle({ background: "#123456" });
+    expect(screen.getByLabelText("Choose brand color 1 visually")).toHaveValue(
+      "#123456",
+    );
 
     fireEvent.click(
       screen.getByLabelText("Preview a chart-level primary-color override"),
@@ -69,5 +71,18 @@ describe("BrandEditor", () => {
     });
     expect(firstBar).toHaveStyle({ background: "#654321" });
     expect(screen.getByLabelText("Brand color 1")).toHaveValue("#123456");
+  });
+
+  it("accepts an exact hex code and normalizes a code without the hash", () => {
+    render(<BrandEditor data={data} />);
+    const colorCode = screen.getByLabelText("Brand color 1");
+    const firstBar = screen
+      .getByRole("img", { name: "Example branded bar chart" })
+      .querySelector("i");
+
+    fireEvent.change(colorCode, { target: { value: "454565" } });
+
+    expect(colorCode).toHaveValue("#454565");
+    expect(firstBar).toHaveStyle({ background: "#454565" });
   });
 });

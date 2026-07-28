@@ -18,11 +18,6 @@ export interface SaveBrandPackState {
   status: "error" | "idle" | "success";
 }
 
-export const INITIAL_SAVE_BRAND_PACK_STATE: SaveBrandPackState = {
-  message: "",
-  status: "idle",
-};
-
 export async function saveBrandPackAction(
   _previousState: SaveBrandPackState,
   formData: FormData,
