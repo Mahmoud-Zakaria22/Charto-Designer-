@@ -172,7 +172,7 @@
     "title": "Production Readiness",
     "owner": "QA/orchestrator",
     "status": "DONE",
-    "updated": "2026-07-27T00:10:38+00:00",
-    "notes": "Production readiness remains complete. The verified portability guide is now also a beginner-facing product and technology handbook covering implemented capabilities and limitations, system architecture, Next.js/React, Chart.js, FastAPI/Python data engines, PostgreSQL, Supabase authentication and roles, Docker, deterministic/optional-AI boundaries, exports, presentation talking points, transfer, startup, folders, and glossary."
+    "updated": "2026-07-28T00:08:45+00:00",
+    "notes": "Production readiness remains complete. Beginner operational documentation now includes a dedicated, visually validated startup lesson covering first-time prerequisites, daily batch-launcher flow, frontend/API/database windows and ports, success indicators, safe shutdown, Supabase login distinction, troubleshooting, and a technical fallback without changing application behavior."
   }
 ]

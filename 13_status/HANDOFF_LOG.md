@@ -751,3 +751,22 @@ Known risks: The handbook describes the repository state as of 27 July 2026. It 
 Known unfinished work: Real Supabase credentials and user accounts remain environment setup, shared-workspace invitations and a global administration UI are not implemented, only PostgreSQL is containerized, and Phase 22 public deployment remains separately authorized and unstarted.
 Recommended next action: Open `CHARTO_TRANSFER_GUIDE.html`, use the 60-second script and demo order for the presentation, and keep the capability limits visible when answering questions. Configure a real Supabase project separately before demonstrating login.
 Git checkpoint: Commit message `docs: expand beginner technology guide`; tag `checkpoint/beginner-technology-guide`.
+
+---
+
+Date: 2026-07-28
+Phase: Post-Phase 21 beginner startup lesson
+Task: TASK-120 follow-up
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: New root startup lesson and canonical task/status/handoff records. Application code, runtime configuration, dependencies, migrations, infrastructure definitions, and protected references were read-only.
+Changed files: Added `HOW_TO_START_CHARTO.html`; refreshed TASK-120 status notes; appended this handoff.
+Completed behavior: Added a self-contained beginner-focused Windows lesson centered on the supported Docker Desktop → `RUN_CHARTO.bat` → option 1 workflow. It explains one-time prerequisites, first-run downloads, normal daily startup, the Web/API/Docker windows, localhost ports, success indicators, safe shutdown without volume deletion, Supabase login as separate environment configuration, eight common error cases, and a technical manual fallback. Direct local links open the frontend and FastAPI documentation when the services are running.
+Validation commands: `corepack pnpm exec prettier --check HOW_TO_START_CHARTO.html`; duplicate navigation-ID inspection; Playwright with installed Chrome at 1440×1800 and 390×1500; computed width and contrast assertions; `python scripts/validate_plan.py`; `git diff --check`; protected-reference diff review.
+Validation results: PASS — formatting accepted; eight navigation IDs are unique; desktop and mobile layouts rendered cleanly; the true mobile viewport reported `innerWidth=390` and `scrollWidth=390`; the dark-panel step heading computed to white after contrast correction; temporary screenshots were removed; plan and whitespace validation passed; `00_reference` has no diff.
+Contract approval: APPROVED. Documentation only; no startup script, application feature, database, authentication, Docker configuration, dependency, secret, or protected reference changed.
+Known risks: The startup lesson assumes Windows, the existing root launcher, Node.js 24+, Python 3.13, Git, Docker Desktop, and internet access for first-time dependency installation. Real workspace login still requires separately managed Supabase configuration and user creation.
+Known unfinished work: None for the local startup lesson. Supabase environment setup, multi-user administration, and Phase 22 public deployment remain separate work and were not started.
+Recommended next action: Double-click `HOW_TO_START_CHARTO.html`, follow the three cards at the top, then keep the lesson open beside the app during the first launch.
+Git checkpoint: Commit message `docs: add beginner startup lesson`; tag `checkpoint/beginner-startup-lesson`.

@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Start Charto Designer — Beginner Lesson</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --aqua: #2ed0bf;
+        --coral: #cc2f67;
+        --deep: #014b63;
+        --gold: #ffcb1e;
+        --ink: #16313d;
+        --muted: #65738a;
+        --orange: #ff8707;
+        --page: #f3f8fa;
+        --soft: #e7f6f7;
+        --surface: #ffffff;
+        --teal: #087f86;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(
+            circle at 7% 0%,
+            rgb(46 208 191 / 24%),
+            transparent 28rem
+          ),
+          radial-gradient(
+            circle at 96% 12%,
+            rgb(255 203 30 / 18%),
+            transparent 24rem
+          ),
+          var(--page);
+        color: var(--ink);
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        line-height: 1.58;
+        margin: 0;
+        overflow-x: hidden;
+      }
+
+      header,
+      main,
+      footer {
+        margin: auto;
+        max-width: 1120px;
+        padding-inline: clamp(18px, 5vw, 58px);
+      }
+
+      header {
+        padding-block: clamp(46px, 8vw, 92px) 36px;
+      }
+
+      .brand {
+        align-items: center;
+        color: var(--deep);
+        display: flex;
+        font-weight: 950;
+        gap: 12px;
+      }
+
+      .mark {
+        background: conic-gradient(
+          var(--aqua) 0 38%,
+          transparent 38% 50%,
+          var(--deep) 50% 88%,
+          transparent 88%
+        );
+        border-radius: 50%;
+        height: 40px;
+        position: relative;
+        width: 40px;
+      }
+
+      .mark::before {
+        background: white;
+        border-radius: 50%;
+        content: "";
+        inset: 10px;
+        position: absolute;
+      }
+
+      .mark::after {
+        background: var(--gold);
+        border-radius: 50%;
+        box-shadow: 24px 23px 0 2px var(--aqua);
+        content: "";
+        height: 9px;
+        left: 27px;
+        position: absolute;
+        top: 1px;
+        width: 9px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--deep);
+        letter-spacing: -0.04em;
+        line-height: 1.08;
+      }
+
+      h1 {
+        font-size: clamp(42px, 7vw, 74px);
+        margin: 30px 0 18px;
+        max-width: 850px;
+      }
+
+      h1 span {
+        background: linear-gradient(
+          90deg,
+          var(--coral),
+          var(--orange),
+          var(--gold)
+        );
+        background-clip: text;
+        color: transparent;
+      }
+
+      h2 {
+        font-size: clamp(28px, 4vw, 42px);
+        margin: 0 0 16px;
+      }
+
+      h3 {
+        font-size: 20px;
+        margin: 0 0 8px;
+      }
+
+      p {
+        margin-top: 0;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 760px;
+      }
+
+      .quick-start,
+      .cards,
+      .ports {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .quick-step,
+      .card,
+      section {
+        background: rgb(255 255 255 / 90%);
+        border: 1px solid rgb(255 255 255 / 96%);
+        border-radius: 22px;
+        box-shadow: 0 18px 46px rgb(20 40 80 / 9%);
+      }
+
+      .quick-step,
+      .card {
+        padding: 22px;
+      }
+
+      .number {
+        align-items: center;
+        background: var(--aqua);
+        border-radius: 50%;
+        color: var(--deep);
+        display: flex;
+        font-weight: 950;
+        height: 36px;
+        justify-content: center;
+        margin-bottom: 14px;
+        width: 36px;
+      }
+
+      .quick-step p,
+      .card p {
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+
+      nav {
+        background: rgb(255 255 255 / 78%);
+        border: 1px solid rgb(1 75 99 / 10%);
+        border-radius: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+        padding: 12px;
+      }
+
+      nav a,
+      .button {
+        background: var(--soft);
+        border-radius: 999px;
+        color: var(--deep);
+        font-size: 13px;
+        font-weight: 850;
+        padding: 8px 13px;
+        text-decoration: none;
+      }
+
+      nav a:hover,
+      nav a:focus-visible,
+      .button:hover,
+      .button:focus-visible {
+        background: var(--aqua);
+      }
+
+      section {
+        margin-bottom: 24px;
+        padding: clamp(24px, 5vw, 44px);
+      }
+
+      .eyebrow {
+        color: var(--coral);
+        font-size: 12px;
+        font-weight: 950;
+        letter-spacing: 0.12em;
+        margin-bottom: 9px;
+        text-transform: uppercase;
+      }
+
+      .answer {
+        background:
+          radial-gradient(
+            circle at 100% 0%,
+            rgb(46 208 191 / 30%),
+            transparent 45%
+          ),
+          var(--deep);
+        color: white;
+      }
+
+      .answer h2,
+      .answer h3 {
+        color: white;
+      }
+
+      .answer p,
+      .answer li {
+        color: rgb(255 255 255 / 84%);
+      }
+
+      .steps {
+        counter-reset: start-step;
+        display: grid;
+        gap: 18px;
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+      }
+
+      .steps > li {
+        counter-increment: start-step;
+        display: grid;
+        gap: 14px;
+        grid-template-columns: 42px minmax(0, 1fr);
+      }
+
+      .steps > li::before {
+        align-items: center;
+        background: var(--aqua);
+        border-radius: 50%;
+        color: var(--deep);
+        content: counter(start-step);
+        display: flex;
+        font-weight: 950;
+        height: 42px;
+        justify-content: center;
+        width: 42px;
+      }
+
+      .steps strong {
+        color: var(--deep);
+        display: block;
+        font-size: 18px;
+        margin-bottom: 3px;
+      }
+
+      .answer .steps strong {
+        color: white;
+      }
+
+      code {
+        background: var(--soft);
+        border-radius: 6px;
+        color: var(--deep);
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.91em;
+        padding: 2px 6px;
+      }
+
+      .answer code {
+        background: rgb(255 255 255 / 13%);
+        color: white;
+      }
+
+      .callout {
+        background: rgb(255 203 30 / 16%);
+        border: 1px solid rgb(255 203 30 / 46%);
+        border-radius: 15px;
+        margin-top: 20px;
+        padding: 16px 18px;
+      }
+
+      .warning {
+        background: rgb(204 47 103 / 9%);
+        border-color: rgb(204 47 103 / 28%);
+      }
+
+      .port {
+        background: var(--soft);
+        border-radius: 16px;
+        padding: 18px;
+      }
+
+      .port strong {
+        color: var(--deep);
+        display: block;
+        font-size: 18px;
+      }
+
+      .port a {
+        color: var(--teal);
+        overflow-wrap: anywhere;
+      }
+
+      .status-list {
+        display: grid;
+        gap: 10px;
+        list-style: none;
+        padding: 0;
+      }
+
+      .status-list li {
+        align-items: start;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 24px minmax(0, 1fr);
+      }
+
+      .status-list li::before {
+        color: #087f63;
+        content: "✓";
+        font-size: 18px;
+        font-weight: 950;
+      }
+
+      .trouble {
+        border-bottom: 1px solid #dbe6eb;
+        padding: 16px 0;
+      }
+
+      .trouble:last-child {
+        border-bottom: 0;
+      }
+
+      .trouble h3 {
+        letter-spacing: -0.02em;
+      }
+
+      pre {
+        background: #0d2733;
+        border-radius: 15px;
+        color: #dffcf8;
+        overflow-x: auto;
+        padding: 18px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+        padding-block: 24px 54px;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        h1 {
+          font-size: clamp(36px, 11vw, 46px);
+          overflow-wrap: anywhere;
+        }
+
+        .quick-start,
+        .cards,
+        .ports {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        nav,
+        .actions {
+          display: none;
+        }
+
+        section,
+        .card,
+        .quick-step {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span>Charto Designer</span>
+      </div>
+      <h1>Learn how to <span>start the app.</span></h1>
+      <p class="lead">
+        You do not need PowerShell knowledge. This lesson shows the easiest
+        Windows method, explains what happens after each click, and helps you
+        recognize and fix common startup problems.
+      </p>
+      <div class="quick-start">
+        <article class="quick-step">
+          <span class="number">1</span>
+          <h3>Open Docker Desktop</h3>
+          <p>Wait until Docker says its engine is running.</p>
+        </article>
+        <article class="quick-step">
+          <span class="number">2</span>
+          <h3>Run the batch file</h3>
+          <p>Double-click <code>RUN_CHARTO.bat</code>.</p>
+        </article>
+        <article class="quick-step">
+          <span class="number">3</span>
+          <h3>Choose option 1</h3>
+          <p>Wait while Charto checks, prepares and opens the app.</p>
+        </article>
+      </div>
+      <nav aria-label="Lesson contents">
+        <a href="#daily">Daily startup</a>
+        <a href="#first-time">First-time setup</a>
+        <a href="#windows">What opens</a>
+        <a href="#success">Success signs</a>
+        <a href="#stop">How to stop</a>
+        <a href="#login">Login setup</a>
+        <a href="#problems">Common problems</a>
+        <a href="#manual">Manual method</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="answer" id="daily">
+        <p class="eyebrow">The easiest method</p>
+        <h2>Your normal daily startup</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Open Docker Desktop.</strong>
+              Find Docker Desktop in the Windows Start menu. Wait until it
+              reports that Docker is running. Leave it open in the background.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Open the Charto project folder.</strong>
+              The folder must contain <code>RUN_CHARTO.bat</code>,
+              <code>apps</code>, <code>services</code> and
+              <code>docker-compose.yml</code>.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Double-click RUN_CHARTO.bat.</strong>
+              A menu appears in a Command Prompt window. You do not need to type
+              any PowerShell commands.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Type 1 and press Enter.</strong>
+              Option 1 is “Set up if needed and start Charto Designer.” The same
+              choice works on the first run and every later run.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Wait for the two application windows.</strong>
+              Charto starts a backend window and a frontend window. Do not close
+              them while using the application.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Use Charto in your browser.</strong>
+              The launcher opens the app and API documentation automatically. If
+              it does not, use the links below.
+            </div>
+          </li>
+        </ol>
+        <div class="actions">
+          <a class="button" href="http://localhost:3000"
+            >Open Charto frontend</a
+          >
+          <a class="button" href="http://localhost:8000/docs">Open API docs</a>
+        </div>
+      </section>
+
+      <section id="first-time">
+        <p class="eyebrow">Only required once per computer</p>
+        <h2>First-time preparation</h2>
+        <p>
+          Before the batch launcher can prepare Charto, install these four
+          programs. Restart Windows after installation if any installer asks you
+          to do so.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <h3>Node.js 24 or newer</h3>
+            <p>
+              Runs the Next.js frontend and provides Corepack/pnpm for
+              JavaScript dependencies.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Python 3.13</h3>
+            <p>
+              Runs the FastAPI backend, data processing, insights and export
+              services.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Docker Desktop</h3>
+            <p>
+              Runs the local PostgreSQL 17 database in a predictable container.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Git for Windows</h3>
+            <p>
+              Preserves project history and lets the launcher create a safe,
+              small source ZIP.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Internet connection</h3>
+            <p>
+              The first run downloads JavaScript and Python dependencies. Later
+              starts normally reuse the installed copies.
+            </p>
+          </article>
+          <article class="card">
+            <h3>A writable folder</h3>
+            <p>
+              Extract the project ZIP before running it. Do not run Charto from
+              inside the compressed ZIP preview.
+            </p>
+          </article>
+        </div>
+        <div class="callout">
+          <strong>First run can take several minutes.</strong> The launcher
+          installs dependencies, creates a private Python environment, builds
+          shared packages, starts PostgreSQL and applies database migrations.
+          This is normal.
+        </div>
+      </section>
+
+      <section id="windows">
+        <p class="eyebrow">What you will see</p>
+        <h2>Understanding the windows and addresses</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Charto Designer Web</h3>
+            <p>
+              This command window runs Next.js. It serves the pages, React
+              interface and interactive Chart.js charts.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Charto Designer API</h3>
+            <p>
+              This command window runs FastAPI. It handles workbook inspection,
+              cleansing, insights, templates and exports.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Docker Desktop</h3>
+            <p>
+              This stays in the background and runs PostgreSQL, which stores
+              Charto's local workspace records.
+            </p>
+          </article>
+        </div>
+        <div class="ports">
+          <div class="port">
+            <strong>Frontend · port 3000</strong>
+            <a href="http://localhost:3000">http://localhost:3000</a>
+          </div>
+          <div class="port">
+            <strong>API docs · port 8000</strong>
+            <a href="http://localhost:8000/docs">http://localhost:8000/docs</a>
+          </div>
+          <div class="port">
+            <strong>Database · port 5432</strong>
+            <span>Used internally; it is not a browser page.</span>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>“localhost” means this computer.</strong> These addresses are
+          available only while the local app is running. They are not public
+          internet links and other people cannot use them from another PC.
+        </div>
+      </section>
+
+      <section id="success">
+        <p class="eyebrow">Know when it is ready</p>
+        <h2>Signs that startup succeeded</h2>
+        <ul class="status-list">
+          <li>Docker Desktop reports that its engine is running.</li>
+          <li>The launcher reports that PostgreSQL started successfully.</li>
+          <li>Database migrations finish without a red error message.</li>
+          <li>
+            Two new windows named Charto Designer Web and Charto Designer API
+            remain open.
+          </li>
+          <li>
+            <code>http://localhost:3000</code> displays the Charto landing page.
+          </li>
+          <li>
+            <code>http://localhost:8000/docs</code> displays FastAPI
+            documentation.
+          </li>
+        </ul>
+        <div class="callout warning">
+          A login configuration message does not necessarily mean the
+          application failed to start. The public landing page can run while
+          real workspace login still needs Supabase configuration.
+        </div>
+      </section>
+
+      <section id="stop">
+        <p class="eyebrow">Finish safely</p>
+        <h2>How to stop Charto Designer</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Save or wait for autosave.</strong>
+              Finish active edits before closing the application windows.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Close the Web and API command windows.</strong>
+              This stops the frontend and backend development servers.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Run RUN_CHARTO.bat again.</strong>
+              Choose option <strong>4</strong> to stop PostgreSQL without
+              deleting its saved Docker volume.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Optionally close Docker Desktop.</strong>
+              You may leave Docker running if you use it for other projects.
+            </div>
+          </li>
+        </ol>
+        <div class="callout warning">
+          Do not delete Docker volumes unless you intentionally want to erase
+          local database records. Launcher option 4 preserves the volume.
+        </div>
+      </section>
+
+      <section id="login">
+        <p class="eyebrow">Separate from basic startup</p>
+        <h2>Why login may not work yet</h2>
+        <p>
+          Charto uses <strong>Supabase email/password authentication</strong>. A
+          fresh copy contains placeholder values, not a default administrator
+          account. Starting the servers does not automatically create a real
+          Supabase project or user.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <h3>Public landing page</h3>
+            <p>
+              Works locally when the frontend starts and does not require a
+              logged-in user.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Workspace and projects</h3>
+            <p>
+              Require a configured Supabase URL, publishable key and a real
+              Supabase user.
+            </p>
+          </article>
+          <article class="card">
+            <h3>No default password</h3>
+            <p>
+              The PostgreSQL password is only a service credential. It is not a
+              Charto user password.
+            </p>
+          </article>
+        </div>
+        <div class="callout">
+          Read <code>CHARTO_TRANSFER_GUIDE.html</code> for the complete
+          authentication, role, engine, Docker, feature and presentation
+          explanation.
+        </div>
+      </section>
+
+      <section id="problems">
+        <p class="eyebrow">Troubleshooting</p>
+        <h2>Common startup problems</h2>
+        <div class="trouble">
+          <h3>“Docker Desktop is missing” or “Docker is not running”</h3>
+          <p>
+            Install/open Docker Desktop, wait for the engine to become ready,
+            then run the batch file again.
+          </p>
+        </div>
+        <div class="trouble">
+          <h3>“Node.js 24 or newer is required”</h3>
+          <p>
+            Install the current Node.js 24 release, close the old command
+            window, and start the launcher again.
+          </p>
+        </div>
+        <div class="trouble">
+          <h3>“Python 3.13 is missing”</h3>
+          <p>
+            Install Python 3.13 for Windows. Enable the installer option that
+            makes Python available to applications, then restart the launcher.
+          </p>
+        </div>
+        <div class="trouble">
+          <h3>The first run appears slow</h3>
+          <p>
+            Dependency installation and package builds can take several minutes.
+            Look for continuing text activity and wait unless a clear red error
+            appears.
+          </p>
+        </div>
+        <div class="trouble">
+          <h3>Port 3000 or 8000 is already in use</h3>
+          <p>
+            Close old Charto Web/API command windows. Only one local copy should
+            use those ports, then start again.
+          </p>
+        </div>
+        <div class="trouble">
+          <h3>The browser shows an old error overlay</h3>
+          <p>
+            Close old frontend windows, start Charto again, then press
+            <code>Ctrl+F5</code> in the browser for a hard refresh.
+          </p>
+        </div>
+        <div class="trouble">
+          <h3>“Authentication is not configured”</h3>
+          <p>
+            The servers are running, but the local <code>.env</code> still needs
+            a real Supabase project URL and publishable key.
+          </p>
+        </div>
+        <div class="trouble">
+          <h3>Windows warns about the batch file</h3>
+          <p>
+            Confirm that the file came from this trusted Charto repository.
+            Never bypass a Windows warning for an unknown downloaded batch file.
+          </p>
+        </div>
+      </section>
+
+      <section id="manual">
+        <p class="eyebrow">Technical fallback</p>
+        <h2>Manual startup if the batch file is unavailable</h2>
+        <p>
+          The batch file is recommended for beginners. These commands are shown
+          only so a technical helper can reproduce its main startup actions from
+          the project root:
+        </p>
+        <pre>
+docker compose up -d --wait
+.venv\Scripts\python.exe -m alembic -c database\alembic.ini upgrade head
+
+REM Command window 1 — backend
+.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir services/python-api --reload --host 127.0.0.1 --port 8000
+
+REM Command window 2 — frontend
+corepack pnpm dev:web</pre>
+        <div class="callout">
+          If <code>.venv</code> or <code>node_modules</code> does not exist, use
+          launcher option 1 instead. It performs the missing installation steps
+          automatically.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Charto Designer startup lesson · Updated 28 July 2026 · Open
+      CHARTO_TRANSFER_GUIDE.html for the complete product and technology guide.
+    </footer>
+  </body>
+</html>
