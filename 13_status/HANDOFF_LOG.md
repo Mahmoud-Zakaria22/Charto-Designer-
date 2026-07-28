@@ -770,3 +770,22 @@ Known risks: The startup lesson assumes Windows, the existing root launcher, Nod
 Known unfinished work: None for the local startup lesson. Supabase environment setup, multi-user administration, and Phase 22 public deployment remain separate work and were not started.
 Recommended next action: Double-click `HOW_TO_START_CHARTO.html`, follow the three cards at the top, then keep the lesson open beside the app during the first launch.
 Git checkpoint: Commit message `docs: add beginner startup lesson`; tag `checkpoint/beginner-startup-lesson`.
+
+---
+
+Date: 2026-07-28
+Phase: Post-Phase 21 localhost development owner access
+Task: TASK-020 / TASK-120 follow-up
+Agent: Orchestrator
+Status: DONE
+Branch or worktree: `phase-19-21-production-readiness`
+Allowed paths: Web authentication session/proxy/environment/tests and dev binding; root environment example/Turborepo allowlist; authentication/startup documentation; canonical task/status/handoff records. Protected references, database migrations, business features, and managed Supabase behavior were read-only.
+Changed files: Added the pure local-development auth boundary and tests; integrated it before Supabase in the server session and request proxy; validated the server-only flag; allowed only build/dev task forwarding; bound `next dev` to `127.0.0.1`; documented the identity and controls; updated the beginner HTML guides; refreshed TASK-020/TASK-120 and this handoff. The ignored local `.env` is enabled on this PC but is not committed.
+Completed behavior: When `CHARTO_LOCAL_DEV_AUTH=1`, `NODE_ENV=development`, the configured app URL is loopback, and both request URL and Host are loopback, Charto supplies fixed identity `local-admin@charto.local` / UUID `00000000-0000-4000-8000-00000000a001` without a password. Opening `/login` redirects to `/workspace`, whose normal repository provisions the identity as owner of `My Co-Workspace`. Every other mode continues through the existing managed Supabase boundary. The dev server listens only on `127.0.0.1`, preventing LAN access.
+Validation commands: Focused local-auth/proxy Vitest; web lint/typecheck/test/production build; PostgreSQL/Alembic head; live `next dev` with loopback/local login/workspace/spoofed-host/LAN probes; read-only owner/admin database query; complete `corepack pnpm check`; `git diff --check`; protected-reference diff review.
+Validation results: PASS — 8/8 focused auth tests; 39/39 web suites and 88/88 web tests; 84/84 Python tests; all shared-package tests/lint/typecheck/build tasks; four live web integration suites; strict mypy/Ruff/ESLint/TypeScript; optimized Next.js production build; performance and plan gates. Live `/login` returned 307 to `/workspace`, local `/workspace` returned 200, spoofed non-loopback Host returned the managed-auth redirect, the LAN address was unreachable, and PostgreSQL confirmed `local-admin@charto.local` as workspace `owner` with no separate `template_admin` grant. The first quality-gate attempt exposed a missing test Host header and was corrected before the final complete pass. Existing Starlette/httpx and sandbox pytest-cache warnings remain non-failing. `00_reference` has no diff.
+Contract approval: APPROVED for localhost development only. Normal Supabase authentication/recovery is unchanged; production and non-loopback behavior fail closed; no browser-visible flag, shared password, service-role key, migration, or universal administrator backdoor was added.
+Known risks: The local identity owns normal user-facing workspace features but is not the separate PowerPoint template-import administrator. Any process on the same PC can access a localhost application while the bypass is enabled. Disable the flag and restart before testing real authentication, sharing the PC, or preparing staging/production.
+Known unfinished work: A global administration console and shared-workspace user invitations remain unimplemented. Real user accounts still require Supabase. Phase 22 deployment remains separately authorized and unstarted.
+Recommended next action: Double-click `RUN_CHARTO.bat`, choose option 1, then open `http://localhost:3000/workspace`; no username or password entry is required. To restore real login, set `CHARTO_LOCAL_DEV_AUTH=0`, configure Supabase, and restart the frontend.
+Git checkpoint: Commit message `feat: add localhost development owner`; tag `checkpoint/localhost-development-owner`.

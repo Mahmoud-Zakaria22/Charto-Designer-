@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 
 import { AuthConfigurationError } from "@/lib/auth/config";
+import { getLocalDevelopmentIdentity } from "@/lib/auth/local-development";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export interface AuthIdentity {
@@ -12,6 +13,9 @@ export interface AuthIdentity {
 
 export const getOptionalIdentity = cache(
   async (): Promise<AuthIdentity | null> => {
+    const localIdentity = getLocalDevelopmentIdentity();
+    if (localIdentity) return localIdentity;
+
     try {
       const supabase = await createSupabaseServerClient();
       const { data, error } = await supabase.auth.getClaims();

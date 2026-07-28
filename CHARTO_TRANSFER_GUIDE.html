@@ -725,8 +725,8 @@
                   password recovery and protected application routes.
                 </td>
                 <td>
-                  A real Supabase project must be configured; there is no
-                  built-in default account or retrievable password.
+                  Real accounts require Supabase. A separate opt-in local
+                  development owner can bypass Supabase only on localhost.
                 </td>
               </tr>
               <tr>
@@ -1111,9 +1111,18 @@
             </div>
           </li>
         </ol>
+        <div class="callout">
+          <strong>Local development shortcut:</strong> setting
+          <code>CHARTO_LOCAL_DEV_AUTH=1</code> in <code>.env</code> while
+          running development on localhost provides
+          <code>local-admin@charto.local</code> with no password. It becomes the
+          owner of its personal local workspace. Production and non-loopback
+          requests ignore the shortcut and continue through managed
+          authentication.
+        </div>
         <div class="callout warning">
           <strong
-            >There is no default Charto administrator username or
+            >There is no default production Charto administrator username or
             password.</strong
           >
           Passwords cannot be read back because authentication providers store

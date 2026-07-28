@@ -3,10 +3,12 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "env": ["CHARTO_LOCAL_DEV_AUTH"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "dev": {
       "cache": false,
+      "env": ["CHARTO_LOCAL_DEV_AUTH"],
       "persistent": true
     },
     "lint": {

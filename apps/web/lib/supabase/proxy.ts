@@ -2,6 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { isAuthConfigured } from "@/lib/auth/config";
+import {
+  isLocalDevelopmentAuthRequest,
+  isLoopbackHostHeader,
+} from "@/lib/auth/local-development";
 import { getAuthRedirect, isProtectedPath } from "@/lib/auth/routes";
 
 function copyAuthResponse(
@@ -22,6 +26,19 @@ function copyAuthResponse(
 
 export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+
+  if (
+    isLocalDevelopmentAuthRequest(request.url) &&
+    isLoopbackHostHeader(request.headers.get("host"))
+  ) {
+    const redirectPath = getAuthRedirect(pathname, true);
+    if (!redirectPath) return NextResponse.next({ request });
+
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = redirectPath;
+    redirectUrl.search = "";
+    return NextResponse.redirect(redirectUrl);
+  }
 
   if (!isAuthConfigured()) {
     if (!isProtectedPath(pathname)) return NextResponse.next();

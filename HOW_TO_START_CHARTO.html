@@ -690,7 +690,7 @@
 
       <section id="login">
         <p class="eyebrow">Separate from basic startup</p>
-        <h2>Why login may not work yet</h2>
+        <h2>Local access or real login</h2>
         <p>
           Charto uses <strong>Supabase email/password authentication</strong>. A
           fresh copy contains placeholder values, not a default administrator
@@ -713,17 +713,19 @@
             </p>
           </article>
           <article class="card">
-            <h3>No default password</h3>
+            <h3>Local development owner</h3>
             <p>
-              The PostgreSQL password is only a service credential. It is not a
-              Charto user password.
+              Set <code>CHARTO_LOCAL_DEV_AUTH=1</code> to use
+              <code>local-admin@charto.local</code> on localhost with no
+              password.
             </p>
           </article>
         </div>
         <div class="callout">
-          Read <code>CHARTO_TRANSFER_GUIDE.html</code> for the complete
-          authentication, role, engine, Docker, feature and presentation
-          explanation.
+          <strong>Local shortcut:</strong> when the flag is enabled, restart the
+          frontend and open <code>http://localhost:3000/workspace</code>. This
+          shortcut is automatically disabled outside development and localhost.
+          The PostgreSQL password is only a database service credential.
         </div>
       </section>
 

@@ -28,8 +28,8 @@
     "title": "Landing and Authentication",
     "owner": "Landing/auth agent",
     "status": "DONE",
-    "updated": "2026-07-26T21:13:25+00:00",
-    "notes": "Preserved Charto landing hero, managed Supabase SSR authentication, recovery, protected workspace boundary, responsive/reduced-motion behavior, and production visual regressions; post-completion fidelity correction restores the original hero switch, hover color-bubble wave, radial lights, and mini-bars."
+    "updated": "2026-07-28T00:32:31+00:00",
+    "notes": "Landing and managed Supabase authentication remain complete. A follow-up adds an explicit passwordless local development owner for localhost demos only; production, non-loopback, disabled, malformed, and LAN access fail closed, while real Supabase login/recovery remains unchanged."
   },
   {
     "id": "TASK-025",
@@ -172,7 +172,7 @@
     "title": "Production Readiness",
     "owner": "QA/orchestrator",
     "status": "DONE",
-    "updated": "2026-07-28T00:08:45+00:00",
-    "notes": "Production readiness remains complete. Beginner operational documentation now includes a dedicated, visually validated startup lesson covering first-time prerequisites, daily batch-launcher flow, frontend/API/database windows and ports, success indicators, safe shutdown, Supabase login distinction, troubleshooting, and a technical fallback without changing application behavior."
+    "updated": "2026-07-28T00:32:31+00:00",
+    "notes": "Production readiness remains complete. Local demo access is now security-bounded to an explicit development flag, loopback app URL/request/Host, and a 127.0.0.1 dev-server bind; complete tests, production build, live owner provisioning, LAN-denial, and repository gates pass."
   }
 ]
