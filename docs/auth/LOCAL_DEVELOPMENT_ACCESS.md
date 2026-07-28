@@ -2,66 +2,80 @@
 
 ## Purpose
 
-Charto can bypass Supabase only for a local development demonstration. This is
-an explicit opt-in convenience for one developer PC, not a production
+Charto can use five credentialed workspace-owner accounts for a demonstration
+on one developer PC. This is an explicit local provider, not a production
 authentication method or a global administration system.
 
-## Local identity
+The existing email/password form remains in place. When the local provider is
+disabled, Charto continues to use Supabase Auth.
 
-- Email/label: `local-admin@charto.local`
-- Password: none
-- Application role: owner of its automatically provisioned personal workspace
-- Stable local UUID: `00000000-0000-4000-8000-00000000a001`
+## Private credentials
 
-The identity can use normal owner-authorized product features. It does not
-receive the separate `template_admins` grant used by the low-level PowerPoint
-template-import administration API.
+This PC's generated usernames and passwords are stored in:
+
+```text
+.local/LOCAL_ADMIN_CREDENTIALS.txt
+```
+
+The `.local` directory and active `.env` are ignored by Git and excluded from
+the portable source archive. Do not paste the passwords into source files,
+documentation, screenshots, tickets, or a public deployment.
+
+Each account has:
+
+- a unique email, password, and stable UUID;
+- its own automatically provisioned personal workspace;
+- the normal application role `owner`;
+- no separate `template_admins` grant.
 
 ## Enable
 
-Set this server-only value in the ignored local `.env` file:
+The ignored local `.env` needs:
 
 ```dotenv
 NODE_ENV=development
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 CHARTO_LOCAL_DEV_AUTH=1
+CHARTO_LOCAL_DEV_SESSION_SECRET=<private-random-secret>
+CHARTO_LOCAL_DEV_USERS_B64=<private-encoded-user-records>
 ```
 
-Restart the frontend after changing `.env`, then open:
+Restart the frontend after changing `.env`, open
+`http://localhost:3000/login`, and enter one of the private account pairs.
 
-```text
-http://localhost:3000/workspace
-```
-
-The login page redirects directly to the local workspace. No email or password
-form is submitted.
+The encoded user records contain UUIDs, salts, and PBKDF2-SHA256 password
+hashes—not plaintext passwords. The separate signing secret protects local
+session cookies.
 
 ## Safety boundary
 
-The bypass activates only when all of these conditions are true:
+Local authentication activates only when all of these conditions are true:
 
 1. `CHARTO_LOCAL_DEV_AUTH` is exactly `1`;
 2. `NODE_ENV` is exactly `development`;
-3. `NEXT_PUBLIC_APP_URL` has a loopback hostname;
-4. the incoming request URL and `Host` header use `localhost`, `127.0.0.1`, or
-   IPv6 loopback;
-5. the Next.js development server binds to `127.0.0.1`, not the LAN interface.
+3. the app URL, request URL, and `Host` header are loopback;
+4. the user configuration is valid and the signing secret is at least 32
+   characters;
+5. the Next.js development server is bound to `127.0.0.1`.
 
-Production mode, staging/public URLs, malformed configuration, non-loopback
-requests, and every value other than the explicit `1` fail closed and continue
-through normal managed authentication.
+Passwords use unique salts and PBKDF2-SHA256 with 210,000 iterations. Successful
+login creates an HMAC-SHA256 signed, HttpOnly, SameSite=Lax cookie that expires
+after eight hours. A changed or removed user record revokes that user's session.
+Invalid passwords, modified cookies, malformed configuration, public hosts, and
+production mode fail closed.
 
-The setting has no `NEXT_PUBLIC_` prefix and is not exposed as browser
-configuration. `.env.example` keeps it disabled by default, and the portable
-source ZIP excludes the active `.env`.
+This limits exposure but does not turn a development provider into a public
+identity service. Use Supabase Auth for real users, password recovery, and any
+deployment beyond this PC.
 
 ## Disable
 
-Change the local setting and restart the frontend:
+Set the following value and restart the frontend:
 
 ```dotenv
 CHARTO_LOCAL_DEV_AUTH=0
 ```
 
-Configure real Supabase values and create real users before testing genuine
-email/password login or deploying Charto beyond localhost.
+Configure real Supabase values and create a separate Supabase account for each
+person before testing staging or production. The local credential file cannot
+recover a Supabase password.

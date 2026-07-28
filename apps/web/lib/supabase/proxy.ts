@@ -5,6 +5,8 @@ import { isAuthConfigured } from "@/lib/auth/config";
 import {
   isLocalDevelopmentAuthRequest,
   isLoopbackHostHeader,
+  LOCAL_DEVELOPMENT_SESSION_COOKIE,
+  verifyLocalDevelopmentSession,
 } from "@/lib/auth/local-development";
 import { getAuthRedirect, isProtectedPath } from "@/lib/auth/routes";
 
@@ -31,12 +33,13 @@ export async function updateSession(request: NextRequest) {
     isLocalDevelopmentAuthRequest(request.url) &&
     isLoopbackHostHeader(request.headers.get("host"))
   ) {
-    const redirectPath = getAuthRedirect(pathname, true);
+    const identity = await verifyLocalDevelopmentSession(
+      request.cookies.get(LOCAL_DEVELOPMENT_SESSION_COOKIE)?.value,
+    );
+    const redirectPath = getAuthRedirect(pathname, Boolean(identity));
     if (!redirectPath) return NextResponse.next({ request });
 
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = redirectPath;
-    redirectUrl.search = "";
+    const redirectUrl = new URL(redirectPath, request.url);
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -83,10 +86,7 @@ export async function updateSession(request: NextRequest) {
 
   if (!redirectPath) return response;
 
-  const redirectUrl = request.nextUrl.clone();
-  redirectUrl.pathname = redirectPath;
-  redirectUrl.search = "";
-  if (!authenticated) redirectUrl.searchParams.set("next", pathname);
+  const redirectUrl = new URL(redirectPath, request.url);
 
   return copyAuthResponse(response, NextResponse.redirect(redirectUrl));
 }

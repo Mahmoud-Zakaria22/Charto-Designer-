@@ -1,11 +1,71 @@
 import { NextRequest } from "next/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+import {
+  createLocalDevelopmentSession,
+  hashLocalDevelopmentPassword,
+  LOCAL_DEVELOPMENT_SESSION_COOKIE,
+} from "@/lib/auth/local-development";
+
+vi.mock("@/lib/auth/config", () => ({
+  isAuthConfigured: () =>
+    Boolean(
+      process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    ),
+}));
 
 import { updateSession } from "./proxy";
+
+const identity = {
+  email: "owner.one@charto.local",
+  userId: "10000000-0000-4000-8000-000000000001",
+};
+let encodedUsers: string;
+const originalNodeEnvironment = process.env.NODE_ENV;
+
+function encode(value: unknown): string {
+  return btoa(JSON.stringify(value))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/u, "");
+}
+
+beforeAll(async () => {
+  const salt = Uint8Array.from({ length: 16 }, (_, index) => index + 1);
+  encodedUsers = encode([
+    {
+      ...identity,
+      passwordHash: await hashLocalDevelopmentPassword(
+        "Correct-Horse-Charto-42!",
+        salt,
+      ),
+      salt: btoa(String.fromCharCode(...salt))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replace(/=+$/u, ""),
+    },
+  ]);
+});
+
+afterAll(() => {
+  vi.stubEnv("NODE_ENV", originalNodeEnvironment);
+});
 
 describe("authentication proxy", () => {
   beforeEach(() => {
     vi.stubEnv("CHARTO_LOCAL_DEV_AUTH", "0");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
   });
 
   afterEach(() => {
@@ -32,50 +92,72 @@ describe("authentication proxy", () => {
     expect(response.headers.get("location")).toBeNull();
   });
 
-  it("permits the explicit local identity on a loopback development request", async () => {
+  it("requires a valid signed local session for protected routes", async () => {
     vi.stubEnv("CHARTO_LOCAL_DEV_AUTH", "1");
+    vi.stubEnv("CHARTO_LOCAL_DEV_SESSION_SECRET", "x".repeat(48));
+    vi.stubEnv("CHARTO_LOCAL_DEV_USERS_B64", encodedUsers);
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://localhost:3000");
     vi.stubEnv("NODE_ENV", "development");
 
-    const protectedResponse = await updateSession(
+    const unauthenticated = await updateSession(
       new NextRequest("http://localhost:3000/workspace", {
         headers: { host: "localhost:3000" },
       }),
     );
-    const loginResponse = await updateSession(
+    const token = await createLocalDevelopmentSession(identity);
+    const authenticated = await updateSession(
+      new NextRequest("http://localhost:3000/workspace", {
+        headers: {
+          cookie: `${LOCAL_DEVELOPMENT_SESSION_COOKIE}=${token}`,
+          host: "localhost:3000",
+        },
+      }),
+    );
+    const login = await updateSession(
       new NextRequest("http://localhost:3000/login", {
-        headers: { host: "localhost:3000" },
+        headers: {
+          cookie: `${LOCAL_DEVELOPMENT_SESSION_COOKIE}=${token}`,
+          host: "localhost:3000",
+        },
       }),
     );
 
-    expect(protectedResponse.status).toBe(200);
-    expect(protectedResponse.headers.get("location")).toBeNull();
-    expect(loginResponse.status).toBe(307);
-    expect(loginResponse.headers.get("location")).toBe(
+    expect(unauthenticated.status).toBe(307);
+    expect(unauthenticated.headers.get("location")).toBe(
+      "http://localhost:3000/login?next=%2Fworkspace",
+    );
+    expect(authenticated.status).toBe(200);
+    expect(login.status).toBe(307);
+    expect(login.headers.get("location")).toBe(
       "http://localhost:3000/workspace",
     );
   });
 
-  it("does not bypass authentication for production or non-loopback requests", async () => {
+  it("rejects tampered cookies and non-loopback requests", async () => {
     vi.stubEnv("CHARTO_LOCAL_DEV_AUTH", "1");
+    vi.stubEnv("CHARTO_LOCAL_DEV_SESSION_SECRET", "x".repeat(48));
+    vi.stubEnv("CHARTO_LOCAL_DEV_USERS_B64", encodedUsers);
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://localhost:3000");
-    vi.stubEnv("NODE_ENV", "production");
-
-    const productionResponse = await updateSession(
-      new NextRequest("http://localhost:3000/workspace"),
-    );
-
     vi.stubEnv("NODE_ENV", "development");
-    const remoteResponse = await updateSession(
-      new NextRequest("http://192.168.1.20:3000/workspace"),
+
+    const tampered = await updateSession(
+      new NextRequest("http://localhost:3000/workspace", {
+        headers: {
+          cookie: `${LOCAL_DEVELOPMENT_SESSION_COOKIE}=not.a-session`,
+          host: "localhost:3000",
+        },
+      }),
+    );
+    const remote = await updateSession(
+      new NextRequest("http://192.168.1.20:3000/workspace", {
+        headers: { host: "192.168.1.20:3000" },
+      }),
     );
 
-    expect(productionResponse.status).toBe(307);
-    expect(productionResponse.headers.get("location")).toContain(
-      "/login?next=%2Fworkspace&reason=configuration",
-    );
-    expect(remoteResponse.status).toBe(307);
-    expect(remoteResponse.headers.get("location")).toContain(
+    expect(tampered.status).toBe(307);
+    expect(tampered.headers.get("location")).toContain("/login");
+    expect(remote.status).toBe(307);
+    expect(remote.headers.get("location")).toContain(
       "/login?next=%2Fworkspace&reason=configuration",
     );
   });

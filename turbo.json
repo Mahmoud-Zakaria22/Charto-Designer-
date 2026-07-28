@@ -3,12 +3,20 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "env": ["CHARTO_LOCAL_DEV_AUTH"],
+      "env": [
+        "CHARTO_LOCAL_DEV_AUTH",
+        "CHARTO_LOCAL_DEV_SESSION_SECRET",
+        "CHARTO_LOCAL_DEV_USERS_B64"
+      ],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "dev": {
       "cache": false,
-      "env": ["CHARTO_LOCAL_DEV_AUTH"],
+      "env": [
+        "CHARTO_LOCAL_DEV_AUTH",
+        "CHARTO_LOCAL_DEV_SESSION_SECRET",
+        "CHARTO_LOCAL_DEV_USERS_B64"
+      ],
       "persistent": true
     },
     "lint": {

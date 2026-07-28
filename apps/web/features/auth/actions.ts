@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import {
@@ -15,6 +16,14 @@ import {
 } from "@/features/auth/services/auth-service";
 import type { AuthActionState } from "@/features/auth/types";
 import { AuthConfigurationError } from "@/lib/auth/config";
+import {
+  authenticateLocalDevelopmentUser,
+  createLocalDevelopmentSession,
+  isLocalDevelopmentAuthEnabled,
+  isLoopbackHostHeader,
+  LOCAL_DEVELOPMENT_SESSION_COOKIE,
+  localDevelopmentSessionCookieOptions,
+} from "@/lib/auth/local-development";
 import { safeNextPath } from "@/lib/auth/routes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { webEnvironment } from "@/src/environment";
@@ -37,6 +46,11 @@ function configurationErrorState(): AuthActionState {
   };
 }
 
+async function isLocalProviderRequest(): Promise<boolean> {
+  if (!isLocalDevelopmentAuthEnabled()) return false;
+  return isLoopbackHostHeader((await headers()).get("host"));
+}
+
 export async function loginAction(
   _state: AuthActionState,
   formData: FormData,
@@ -52,6 +66,29 @@ export async function loginAction(
       message: "Check the highlighted fields and try again.",
       status: "error",
     };
+  }
+
+  if (await isLocalProviderRequest()) {
+    const identity = await authenticateLocalDevelopmentUser(
+      parsed.data.email,
+      parsed.data.password,
+    );
+    if (!identity) {
+      return {
+        message: "Email or password is incorrect.",
+        status: "error",
+      };
+    }
+
+    const token = await createLocalDevelopmentSession(identity);
+    if (!token) return configurationErrorState();
+    const cookieStore = await cookies();
+    cookieStore.set(
+      LOCAL_DEVELOPMENT_SESSION_COOKIE,
+      token,
+      localDevelopmentSessionCookieOptions(),
+    );
+    redirect(safeNextPath(formData.get("next")?.toString()));
   }
 
   try {
@@ -92,6 +129,14 @@ export async function resetPasswordAction(
       fieldErrors: fieldErrors(parsed.error.flatten().fieldErrors),
       message: "Enter the email address connected to your account.",
       status: "error",
+    };
+  }
+
+  if (await isLocalProviderRequest()) {
+    return {
+      message:
+        "Local account passwords are managed in this PC's private credential file.",
+      status: "success",
     };
   }
 
@@ -173,6 +218,12 @@ export async function updatePasswordAction(
 }
 
 export async function signOutAction() {
+  if (await isLocalProviderRequest()) {
+    const cookieStore = await cookies();
+    cookieStore.delete(LOCAL_DEVELOPMENT_SESSION_COOKIE);
+    redirect("/login");
+  }
+
   try {
     const client = await createSupabaseServerClient();
     await client.auth.signOut();

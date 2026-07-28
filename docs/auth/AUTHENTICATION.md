@@ -33,18 +33,20 @@ The local equivalent is
 
 ## Local development access
 
-An explicit local-only owner identity is available for demonstrations that do
-not need real Supabase login:
+Five credentialed local-only owner identities are available for demonstrations
+that do not need real Supabase login:
 
 ```dotenv
 CHARTO_LOCAL_DEV_AUTH=1
 ```
 
-It is enabled only in development when both configuration and the incoming
-request use a loopback hostname. Production and non-loopback requests fail
-closed through the normal managed-authentication boundary. See
-`docs/auth/LOCAL_DEVELOPMENT_ACCESS.md` for the identity, limits, enable/disable
-steps, and security tests.
+The existing login form verifies salted PBKDF2 password hashes and issues
+signed, HttpOnly, eight-hour sessions. It is enabled only in development when
+configuration, the incoming request, and the Host header use loopback. The
+private credential list is kept in the ignored `.local` directory. Production
+and non-loopback requests fail closed through the normal managed-authentication
+boundary. See `docs/auth/LOCAL_DEVELOPMENT_ACCESS.md` for the limits,
+enable/disable steps, and security controls.
 
 ## Routes
 

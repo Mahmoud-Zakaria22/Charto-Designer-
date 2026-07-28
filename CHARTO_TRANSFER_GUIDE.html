@@ -1112,13 +1112,15 @@
           </li>
         </ol>
         <div class="callout">
-          <strong>Local development shortcut:</strong> setting
+          <strong>Local development accounts:</strong> setting
           <code>CHARTO_LOCAL_DEV_AUTH=1</code> in <code>.env</code> while
-          running development on localhost provides
-          <code>local-admin@charto.local</code> with no password. It becomes the
-          owner of its personal local workspace. Production and non-loopback
-          requests ignore the shortcut and continue through managed
-          authentication.
+          running development on localhost enables five credentialed owners.
+          Their private account pairs are in
+          <code>.local/LOCAL_ADMIN_CREDENTIALS.txt</code>; each receives a
+          separate personal workspace. Passwords are salted PBKDF2 hashes and
+          signed, HttpOnly sessions expire after eight hours. Production and
+          non-loopback requests ignore this provider and continue through
+          managed authentication.
         </div>
         <div class="callout warning">
           <strong
