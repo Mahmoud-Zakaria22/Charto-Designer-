@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { provisionDemoProject } from "@/features/demo-project/service";
 import {
   createFolderSchema,
   createProjectSchema,
@@ -64,6 +65,25 @@ export async function createProjectAction(formData: FormData) {
 
   revalidatePath("/workspace");
   redirect(`/projects/${projectId}`);
+}
+
+export async function createDemoProjectAction() {
+  const identity = await requireIdentity();
+  let projectId: string;
+
+  try {
+    const demo = await provisionDemoProject(identity);
+    projectId = demo.projectId;
+  } catch {
+    redirect(workspaceLocation("error", "demo-project-failed"));
+  }
+
+  revalidatePath("/workspace");
+  revalidatePath(`/projects/${projectId}`);
+  revalidatePath(`/projects/${projectId}/data`);
+  revalidatePath(`/projects/${projectId}/charts`);
+  revalidatePath(`/projects/${projectId}/showcase`);
+  redirect(`/projects/${projectId}/showcase`);
 }
 
 export async function renameProjectAction(

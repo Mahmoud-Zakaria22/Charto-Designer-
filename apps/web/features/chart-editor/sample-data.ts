@@ -1,8 +1,11 @@
 import {
   CHART_PRESET_DEFINITIONS,
+  NUMERIC_AXIS_CHART_TYPES,
+  RADIAL_CHART_TYPES,
+  TWO_MEASURE_CHART_TYPES,
   type ChartDataTable,
   type ChartEditorSnapshot,
-  type Tier1ChartType,
+  type SupportedChartType,
 } from "@charto/chart-core";
 import type { ChartSpecification } from "@charto/contracts";
 
@@ -12,26 +15,59 @@ export const MIGRATION_DATASET_VERSION_ID =
 export const MIGRATION_SAMPLE_DATA: ChartDataTable = {
   datasetVersionId: MIGRATION_DATASET_VERSION_ID,
   rows: [
-    { category: "Jan", margin: 42, revenue: 220, size: 12, x: 18 },
-    { category: "Feb", margin: 46, revenue: 260, size: 18, x: 29 },
-    { category: "Mar", margin: 51, revenue: 310, size: 24, x: 43 },
-    { category: "Apr", margin: 54, revenue: 380, size: 20, x: 57 },
-    { category: "May", margin: 58, revenue: 430, size: 28, x: 68 },
+    { category: "Jan", margin: 42, revenue: 220, share: 84, size: 12, x: 18 },
+    { category: "Feb", margin: 46, revenue: 260, share: 76, size: 18, x: 29 },
+    { category: "Mar", margin: 51, revenue: 310, share: 62, size: 24, x: 43 },
+    { category: "Apr", margin: 54, revenue: 380, share: 48, size: 20, x: 57 },
+    { category: "May", margin: 58, revenue: 430, share: 35, size: 28, x: 68 },
   ],
 };
 
+/** Wave 3 charts whose first measure is read as a 0–100 percentage. */
+const PERCENT_CHART_TYPES: readonly SupportedChartType[] = [
+  "batteryKpi",
+  "columnCapsule",
+  "gaugeSpeedometer",
+  "genderPercent",
+  "kpiTiles",
+  "multiRing",
+  "npsGauge",
+  "progressRing",
+  "thermoKpi",
+  "waffle",
+];
+
+/** Wave 3 charts that read more than one measure per row. */
+const MULTI_MEASURE_CHART_TYPES: readonly SupportedChartType[] = [
+  "bulletKpi",
+  "bumpChart",
+  "correlation",
+  "heatMapMatrix",
+  "marimekko",
+  "quartileBox",
+  "slopeRibbon",
+];
+
+function includes(
+  list: readonly SupportedChartType[] | readonly string[],
+  chartType: SupportedChartType,
+): boolean {
+  return list.some((entry) => entry === chartType);
+}
+
 export function createMigrationSpecification(
-  chartType: Tier1ChartType,
+  chartType: SupportedChartType,
   creative = false,
 ): ChartSpecification {
-  const relationship = chartType === "scatter" || chartType === "bubble";
+  const numericAxis = includes(NUMERIC_AXIS_CHART_TYPES, chartType);
   const multiple =
-    chartType === "bubble" ||
-    chartType === "combo" ||
-    chartType === "stackedBar";
+    includes(TWO_MEASURE_CHART_TYPES, chartType) ||
+    includes(MULTI_MEASURE_CHART_TYPES, chartType);
+  const percentage = includes(PERCENT_CHART_TYPES, chartType);
   const preset = creative
     ? CHART_PRESET_DEFINITIONS.creativeLab
     : CHART_PRESET_DEFINITIONS.executive;
+  const primary = percentage ? "share" : "revenue";
 
   return {
     chartType,
@@ -44,11 +80,11 @@ export function createMigrationSpecification(
     encoding: {
       series: null,
       x: {
-        field: relationship ? "x" : "category",
-        type: relationship ? "number" : "category",
+        field: numericAxis ? "x" : "category",
+        type: numericAxis ? "number" : "category",
       },
       y: [
-        { field: "revenue", type: "number" },
+        { field: primary, type: "number" },
         ...(multiple
           ? [
               {
@@ -63,9 +99,7 @@ export function createMigrationSpecification(
       lockBrandColors: true,
       palette: [...preset.palette],
       preset: preset.id,
-      showGrid: !["doughnut", "pie", "polarArea", "treemap"].includes(
-        chartType,
-      ),
+      showGrid: !includes(RADIAL_CHART_TYPES, chartType),
       showLabels: true,
       showLegend: multiple,
     },
@@ -74,7 +108,7 @@ export function createMigrationSpecification(
 }
 
 export function createMigrationSnapshot(
-  chartType: Tier1ChartType = "bar",
+  chartType: SupportedChartType = "bar",
   creative = false,
 ): ChartEditorSnapshot {
   return {

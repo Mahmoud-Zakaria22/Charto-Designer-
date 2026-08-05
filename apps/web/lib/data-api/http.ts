@@ -4,6 +4,30 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { DataApiRequestError, requestDataApi } from "@/lib/data-api/client";
 import { DataApiConfigurationError } from "@/lib/data-api/config";
+import { isLoopbackHostname } from "@/lib/auth/local-development";
+
+function isEquivalentDevelopmentLoopback(
+  candidate: URL,
+  expectedOrigins: Set<string>,
+  request: NextRequest,
+): boolean {
+  if (
+    process.env.NODE_ENV !== "development" ||
+    !isLoopbackHostname(request.nextUrl.hostname) ||
+    !isLoopbackHostname(candidate.hostname)
+  ) {
+    return false;
+  }
+
+  return Array.from(expectedOrigins).some((expectedOrigin) => {
+    const expected = new URL(expectedOrigin);
+    return (
+      isLoopbackHostname(expected.hostname) &&
+      candidate.protocol === expected.protocol &&
+      candidate.port === expected.port
+    );
+  });
+}
 
 export function isSameOriginMutation(request: NextRequest): boolean {
   const origin = request.headers.get("origin");
@@ -18,7 +42,16 @@ export function isSameOriginMutation(request: NextRequest): boolean {
       return false;
     }
   }
-  return allowed.has(origin);
+
+  try {
+    const candidate = new URL(origin);
+    return (
+      allowed.has(candidate.origin) ||
+      isEquivalentDevelopmentLoopback(candidate, allowed, request)
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function unauthorizedResponse(): NextResponse {

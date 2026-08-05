@@ -1,0 +1,68 @@
+.emptyPage {
+  background:
+    radial-gradient(
+      circle at 12% 10%,
+      rgba(46, 208, 191, 0.2),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(255, 203, 30, 0.15),
+      transparent 28rem
+    ),
+    var(--charto-color-page);
+  min-block-size: 100svh;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.emptyPage header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-inline-size: 82rem;
+}
+
+.emptyPage header a {
+  color: var(--charto-color-teal);
+  font-size: 0.8rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.emptyPage section {
+  background: white;
+  border: 1px solid rgba(1, 75, 99, 0.1);
+  border-radius: var(--charto-radius-hero);
+  box-shadow: var(--charto-shadow-lg);
+  margin: clamp(5rem, 12vw, 10rem) auto 0;
+  max-inline-size: 54rem;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+
+.emptyPage h1 {
+  color: var(--charto-color-deep-navy);
+  font-family: var(--charto-font-display);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  letter-spacing: -0.07em;
+  line-height: 0.94;
+  margin: 1rem 0;
+}
+
+.emptyPage p {
+  color: var(--charto-color-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-block-end: 2rem;
+}
+
+.emptyPage section > a {
+  background: var(--charto-gradient-brand);
+  border-radius: var(--charto-radius-pill);
+  color: white;
+  display: inline-flex;
+  font-weight: 850;
+  gap: 0.7rem;
+  padding: 0.9rem 1.3rem;
+  text-decoration: none;
+}

@@ -18,6 +18,10 @@ Status: approved for Phase 21 after the recorded validation gate.
   deterministic evidence.
 - Browser mutations enforce same-origin checks. Authentication cookies use the
   managed SSR flow; internal API credentials never reach the browser.
+- Development accepts `localhost`, `127.0.0.1`, and IPv6 loopback as equivalent
+  only when the request URL is also loopback and protocol and port match.
+  Production retains exact-origin matching; external hosts, different ports,
+  protocol changes, missing origins, and malformed origins fail closed.
 - Web and API responses set CSP/anti-framing, MIME-sniffing, referrer, and
   permissions headers. API responses include request IDs.
 - Workspace activity and deletion audits are durable and contain no raw data.

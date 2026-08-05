@@ -1,6 +1,6 @@
-# Charto Designer — Execution Plan
+# Charto Designer
 
-This folder is the source of truth for converting the existing single-file HTML prototype into a production-ready SaaS application.
+Charto Designer transforms spreadsheet data into professional, on-brand charts, dashboards, and PowerPoint presentations. This repository converts the original single-file HTML prototype into a production SaaS application.
 
 ## Non-negotiable direction
 
@@ -9,9 +9,7 @@ This folder is the source of truth for converting the existing single-file HTML 
 - Treat `00_reference/inspiration.html` as a **read-only visual and functional reference**.
 - Treat `00_reference/customer_journey_map.png` as the agreed user-flow reference.
 - Separate data ingestion and cleansing from visual design and chart rendering.
-- Begin with a modular monolith and explicit package boundaries.
-- Use one primary browser chart engine during the first implementation milestone.
-- Record every completed task, validation result, decision, and next action in the plan/status files.
+- Record material changes in `STATUS.md` and `CHANGELOG.md`.
 
 ## Recommended production stack
 
@@ -44,11 +42,9 @@ The product needs a strong HTML/React editor, but spreadsheet parsing, cleansing
 ## Start here
 
 1. Read `AGENTS.md`.
-2. Read `01_product/PRODUCT_REQUIREMENTS.md`.
-3. Read `02_architecture/SYSTEM_ARCHITECTURE.md`.
-4. Read `12_agent_tasks/TASK_OWNERSHIP_MATRIX.md`.
-5. Open `13_status/PLAN_STATUS.md`.
-6. Ask the orchestrator agent to execute `14_prompts/01_ORCHESTRATOR_START.md`.
+2. Read `STATUS.md` for current capability and what's next.
+3. Skim recent `CHANGELOG.md` entries for context.
+4. Read `PLANS.md` for product direction, architecture, and feature boundaries.
 
 ## Production foundation
 

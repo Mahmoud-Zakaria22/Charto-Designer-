@@ -1,3 +1,6 @@
+export * from "./adapters/canvas-core";
+export * from "./adapters/chart-plugins";
+export * from "./adapters/chart-style";
 export * from "./adapters/chartjs";
 export * from "./auto-design";
 export * from "./chart-help";

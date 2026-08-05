@@ -10,7 +10,7 @@ import {
   type ChartEditorHistory,
   type ChartEditorSnapshot,
   type ChartElementPart,
-  type Tier1ChartType,
+  type SupportedChartType,
 } from "./types";
 
 export const MAX_EDITOR_HISTORY = 60;
@@ -18,9 +18,14 @@ export const MAX_EDITOR_HISTORY = 60;
 export const DEFAULT_CHART_PRESENTATION = {
   axisNumberFormat: "standard",
   background: "#FFFFFF",
-  barRadius: 8,
+  barRadius: 12,
   chartSize: "ppt169",
+  colorStyle: "gradient",
+  columnShape: "rounded",
   columnWidth: 72,
+  labelPosition: "outside",
+  labelShadow: "none",
+  labelShape: "none",
   shadow: "soft",
 } as const;
 
@@ -121,7 +126,7 @@ export function updateChartStyle(
 
 export function updateChartType(
   snapshot: ChartEditorSnapshot,
-  chartType: Tier1ChartType,
+  chartType: SupportedChartType,
 ): ChartEditorSnapshot {
   return cloneEditorSnapshot({
     ...snapshot,

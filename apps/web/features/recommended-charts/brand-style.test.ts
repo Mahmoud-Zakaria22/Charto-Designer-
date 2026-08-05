@@ -26,4 +26,35 @@ describe("applyBrandPackToSpecification", () => {
     );
     expect(JSON.stringify(preview)).toBe(before);
   });
+
+  it("keeps a locked Brand Pack authoritative over chart-local colors", () => {
+    const preview = RECOMMENDED_CHARTS_FIXTURE.previews.find(
+      (item) => item.chartType === "combo",
+    )?.specification;
+    expect(preview).not.toBeNull();
+    if (!preview) return;
+
+    const branded = applyBrandPackToSpecification(
+      {
+        ...preview,
+        style: {
+          ...preview.style,
+          palette: ["#111111", "#222222"],
+          preset: "boldPop",
+        },
+      },
+      {
+        ...RECOMMENDED_CHARTS_FIXTURE.brandPack,
+        chartDefaults: {
+          ...RECOMMENDED_CHARTS_FIXTURE.brandPack.chartDefaults,
+          lockBrandColors: true,
+        },
+      },
+    );
+
+    expect(branded.style.palette).toEqual(
+      RECOMMENDED_CHARTS_FIXTURE.brandPack.palette,
+    );
+    expect(branded.style.preset).toBe("boldPop");
+  });
 });

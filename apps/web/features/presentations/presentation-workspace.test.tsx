@@ -3,7 +3,18 @@ import "@testing-library/jest-dom/vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { createFixturePresentation } from "./fixtures";
+vi.mock("@charto/chart-core", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@charto/chart-core")>();
+  return {
+    ...actual,
+    mountChartJs: vi.fn(() => ({
+      destroy: vi.fn(),
+      resize: vi.fn(),
+    })),
+  };
+});
+
+import { createFixturePresentation, PRESENTATION_CHART_DATA } from "./fixtures";
 import { PresentationWorkspace } from "./presentation-workspace";
 
 describe("PresentationWorkspace", () => {
@@ -23,9 +34,32 @@ describe("PresentationWorkspace", () => {
     ).toBeInTheDocument();
   });
 
+  it("renders a saved chart on the canvas as a real live chart, not a static mock", () => {
+    const { container } = render(
+      <PresentationWorkspace initialDocument={createFixturePresentation()} />,
+    );
+    expect(screen.getByLabelText("Revenue momentum")).toBeInTheDocument();
+    expect(container.querySelector("canvas")).toBeInTheDocument();
+  });
+
+  it("shows an explicit fallback when a chart's data can't be resolved", () => {
+    const { container } = render(
+      <PresentationWorkspace
+        chartData={{}}
+        initialDocument={createFixturePresentation()}
+      />,
+    );
+    expect(screen.getByLabelText("Revenue momentum")).toBeInTheDocument();
+    expect(screen.getByText(/Chart unavailable/)).toBeInTheDocument();
+    expect(container.querySelector("canvas")).not.toBeInTheDocument();
+  });
+
   it("inserts, moves, resizes, styles, and undoes a saved chart", () => {
     render(
-      <PresentationWorkspace initialDocument={createFixturePresentation()} />,
+      <PresentationWorkspace
+        chartData={PRESENTATION_CHART_DATA}
+        initialDocument={createFixturePresentation()}
+      />,
     );
     fireEvent.click(screen.getByRole("button", { name: /Growth trajectory/ }));
     expect(screen.getByLabelText("Growth trajectory")).toBeInTheDocument();

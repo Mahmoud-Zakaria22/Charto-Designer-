@@ -39,3 +39,6 @@ storage/uploads/
 
 # Docker data is held in named volumes
 postgres-data/
+
+# Ignored inspiration files
+Old charto version for inspiration.html

@@ -57,7 +57,9 @@ describe("RecommendedChartsWorkspace", () => {
       name: "Open in Manual Editor",
     });
     fireEvent.click(manualButtons[2]!);
-    expect(screen.getByText(/Phase 13 manual-editor handoff/u)).toBeVisible();
+    expect(
+      screen.getByText(/selected and ready for the manual designer/u),
+    ).toBeVisible();
 
     const saveButtons = screen.getAllByRole("button", {
       name: "Save Chart Draft",
@@ -65,6 +67,30 @@ describe("RecommendedChartsWorkspace", () => {
     fireEvent.click(saveButtons[2]!);
     expect(screen.getByText("Draft Ready ✓")).toBeVisible();
     expect(screen.getByText(/in-session, save-ready draft/u)).toBeVisible();
+  });
+
+  it("links supported production recommendations to the manual designer", () => {
+    render(
+      <RecommendedChartsWorkspace
+        {...RECOMMENDED_CHARTS_FIXTURE}
+        navigation={{
+          dataHref: "/projects/project/data",
+          editorHref: "/projects/project/charts/editor",
+          projectHref: "/projects/project",
+        }}
+      />,
+    );
+
+    const links = screen.getAllByRole("link", {
+      name: "Open in Manual Editor",
+    });
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute(
+      "href",
+      expect.stringContaining(
+        "/projects/project/charts/editor?datasetVersion=",
+      ),
+    );
   });
 
   it("lets users reject and restore suggestions without re-ranking", () => {

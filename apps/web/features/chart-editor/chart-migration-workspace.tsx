@@ -2,7 +2,7 @@
 
 import {
   CHART_PRESET_DEFINITIONS,
-  TIER_1_CHART_TYPES,
+  SUPPORTED_CHART_TYPES,
   applyAutoDesign,
   canRedoEditorHistory,
   canUndoEditorHistory,
@@ -21,7 +21,7 @@ import {
   type ChartEditorHistory,
   type ChartEditorSnapshot,
   type ChartElementPart,
-  type Tier1ChartType,
+  type SupportedChartType,
 } from "@charto/chart-core";
 import { BrandLogo, Button, Modal, Select } from "@charto/design-system";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -30,21 +30,9 @@ import { ChartCanvas } from "./chart-canvas";
 import styles from "./chart-migration-workspace.module.css";
 import { MIGRATION_SAMPLE_DATA, createMigrationSnapshot } from "./sample-data";
 
-const CHART_NAMES: Record<Tier1ChartType, string> = {
-  area: "Area",
-  bar: "Column",
-  bubble: "Bubble",
-  combo: "Column + line",
-  doughnut: "Doughnut",
-  horizontalBar: "Horizontal bar",
-  line: "Line",
-  pie: "Pie",
-  polarArea: "Polar area",
-  radar: "Radar",
-  scatter: "Scatter",
-  stackedBar: "Stacked column",
-  treemap: "Treemap",
-};
+function chartTypeName(chartType: SupportedChartType): string {
+  return getChartHelp(chartType).name;
+}
 
 const ELEMENT_LABELS: Record<ChartElementPart, string> = {
   grid: "Grid",
@@ -68,7 +56,7 @@ function ComparisonCard({
   chartType,
   creative,
 }: {
-  chartType: Tier1ChartType;
+  chartType: SupportedChartType;
   creative: boolean;
 }) {
   const snapshot = useMemo(
@@ -85,15 +73,15 @@ function ComparisonCard({
     >
       <header className={styles.comparisonHeader}>
         <div>
-          <span>Tier 1 · Chart.js</span>
-          <h3>{CHART_NAMES[chartType]}</h3>
+          <span>Chart.js adapter</span>
+          <h3>{chartTypeName(chartType)}</h3>
         </div>
         <i style={{ background: preset.palette[0] }} />
       </header>
       <div className={styles.miniCanvas}>
         <ChartCanvas
           data={MIGRATION_SAMPLE_DATA}
-          label={`${CHART_NAMES[chartType]} comparison chart`}
+          label={`${chartTypeName(chartType)} comparison chart`}
           snapshot={snapshot}
         />
       </div>
@@ -111,7 +99,7 @@ export function ChartMigrationWorkspace() {
     "Shared specification loaded from an immutable dataset version.",
   );
   const snapshot = currentEditorSnapshot(history);
-  const chartType = snapshot.specification.chartType as Tier1ChartType;
+  const chartType = snapshot.specification.chartType as SupportedChartType;
   const preset = getChartPreset(snapshot.specification.style.preset);
   const help = getChartHelp(chartType);
 
@@ -164,7 +152,9 @@ export function ChartMigrationWorkspace() {
           <strong>Chart engine migration</strong>
           <span>Phase 10 review surface · specification v1</span>
         </div>
-        <span className={styles.statusPill}>13 Tier 1 charts</span>
+        <span className={styles.statusPill}>
+          {SUPPORTED_CHART_TYPES.length} migrated charts
+        </span>
       </header>
 
       <section className={styles.intro}>
@@ -179,7 +169,7 @@ export function ChartMigrationWorkspace() {
         </div>
         <div className={styles.introStats}>
           <span>
-            <b>13</b> Tier 1 types
+            <b>{SUPPORTED_CHART_TYPES.length}</b> chart types
           </span>
           <span>
             <b>60</b> undo snapshots
@@ -203,15 +193,15 @@ export function ChartMigrationWorkspace() {
               commit(
                 updateChartType(
                   snapshot,
-                  event.currentTarget.value as Tier1ChartType,
+                  event.currentTarget.value as SupportedChartType,
                 ),
               )
             }
             value={chartType}
           >
-            {TIER_1_CHART_TYPES.map((type) => (
+            {SUPPORTED_CHART_TYPES.map((type) => (
               <option key={type} value={type}>
-                {CHART_NAMES[type]}
+                {chartTypeName(type)}
               </option>
             ))}
           </Select>
@@ -326,7 +316,7 @@ export function ChartMigrationWorkspace() {
             <header className={styles.chartHeading}>
               <div>
                 {!snapshot.visibility.hiddenParts.includes("typeBadge") && (
-                  <span>{CHART_NAMES[chartType]}</span>
+                  <span>{chartTypeName(chartType)}</span>
                 )}
                 {!snapshot.visibility.hiddenParts.includes("title") && (
                   <h2>{snapshot.specification.content.title}</h2>
@@ -371,7 +361,7 @@ export function ChartMigrationWorkspace() {
             <div className={styles.mainCanvas}>
               <ChartCanvas
                 data={MIGRATION_SAMPLE_DATA}
-                label={`${CHART_NAMES[chartType]} chart preview`}
+                label={`${chartTypeName(chartType)} chart preview`}
                 snapshot={snapshot}
               />
             </div>
@@ -405,15 +395,16 @@ export function ChartMigrationWorkspace() {
         <div className={styles.comparisonTitle}>
           <div>
             <span className={styles.eyebrow}>Visual comparison matrix</span>
-            <h2>Every Tier 1 adapter, one visual language.</h2>
+            <h2>Every migrated adapter, one visual language.</h2>
           </div>
           <p>
             Executive foundations alternate with Creative Lab cards to prove
-            palette and dark-surface behavior across the complete first tier.
+            palette and dark-surface behavior across every migrated chart
+            family.
           </p>
         </div>
         <div className={styles.comparisonGrid}>
-          {TIER_1_CHART_TYPES.map((type, index) => (
+          {SUPPORTED_CHART_TYPES.map((type, index) => (
             <ComparisonCard
               chartType={type}
               creative={index % 4 === 3}

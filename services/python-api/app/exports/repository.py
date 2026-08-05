@@ -310,7 +310,8 @@ class ExportRepository:
             self.session.execute(
                 text(
                     """
-                    SELECT cv.id, c.name, cv.specification_json, dv.parquet_content
+                    SELECT cv.id, c.name, cv.specification_json,
+                           cv.editor_state_json, dv.parquet_content
                     FROM chart_versions cv
                     JOIN charts c ON c.id = cv.chart_id
                     JOIN dataset_versions dv ON dv.id = cv.dataset_version_id
@@ -339,6 +340,7 @@ class ExportRepository:
             results.append(
                 ChartExportInput(
                     chart_version_id=row["id"],
+                    editor_state=row["editor_state_json"],
                     name=row["name"],
                     rows=table.to_pylist(),
                     specification=ChartSpecification.model_validate(row["specification_json"]),

@@ -5,6 +5,10 @@ import { type ChangeEvent, useMemo, useState } from "react";
 
 import { inspectBrowserFile } from "@/features/data-intake/services/browser-upload";
 import {
+  prepareDatasetVersion,
+  type PreparedDatasetVersion,
+} from "@/features/data-intake/services/dataset-version";
+import {
   createDefaultMapping,
   getSourceOptions,
   mappingStorageKey,
@@ -59,6 +63,9 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
   const [selectedSourceId, setSelectedSourceId] = useState("");
   const [mappings, setMappings] = useState<Record<string, ColumnMapping>>({});
   const [reviewConfirmed, setReviewConfirmed] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  const [preparedVersion, setPreparedVersion] =
+    useState<PreparedDatasetVersion | null>(null);
 
   const selectedSheet = inspection?.sheets.find(
     (sheet) => sheet.name === selectedSheetName,
@@ -78,7 +85,7 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
     : null;
   const mappingKey = mappingStorageKey(selectedSheet, selectedSource);
   const mapping = mappings[mappingKey] ?? createDefaultMapping(selectedRegion);
-  const busy = uploadStage !== null;
+  const busy = uploadStage !== null || preparing;
   const pastePreview = useMemo(
     () => createPastedTablePreview(pasteText),
     [pasteText],
@@ -180,6 +187,45 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
     }
     setError(null);
     setStep("profile");
+  }
+
+  async function prepareReviewedDataset() {
+    if (
+      !inspection ||
+      !selectedSheet ||
+      !selectedSource ||
+      !selectedRegion ||
+      mapping.categoryColumn === null ||
+      mapping.valueColumns.length === 0
+    ) {
+      setError("Review the source and column mapping before continuing.");
+      return;
+    }
+    setError(null);
+    setPreparing(true);
+    try {
+      const version = await prepareDatasetVersion(project.id, {
+        headerRow: selectedRegion.headerRow,
+        mapping: {
+          categoryColumn: mapping.categoryColumn,
+          seriesColumn: mapping.seriesColumn,
+          valueColumns: mapping.valueColumns,
+        },
+        sourceRange: selectedSource.range,
+        sourceSheet: selectedSheet.name,
+        uploadId: inspection.uploadId,
+      });
+      setPreparedVersion(version);
+      setStep("complete");
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? caught.message
+          : "The reviewed dataset could not be prepared.",
+      );
+    } finally {
+      setPreparing(false);
+    }
   }
 
   const warnings = [
@@ -713,10 +759,11 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
         <div className={styles.screen}>
           <ScreenIntro
             eyebrow="Cleansing review"
-            title="Review first. Correct nothing automatically."
+            title="Keep the source values. Create a chart-ready version."
           >
-            Phase 7 records your review only. No blanks, dates, duplicates,
-            outliers, or invalid values are changed here.
+            Charto records deterministic findings but applies no correction
+            unless you explicitly approve it. Continuing here keeps every source
+            value and creates an immutable normalized version.
           </ScreenIntro>
           <div className={styles.cleaningGrid}>
             <article className={styles.cleaningStatus}>
@@ -734,8 +781,9 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
               <div>
                 <strong>No transformations applied</strong>
                 <p>
-                  Deterministic findings and approved corrections begin in the
-                  separately authorized cleansing phase.
+                  Every actionable finding is recorded as rejected for this
+                  version, so the normalization is auditable without silently
+                  changing your data.
                 </p>
               </div>
             </article>
@@ -765,6 +813,7 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
               profile.
             </span>
           </label>
+          <JourneyMessage error={error} />
           <div className={styles.navigation}>
             <button
               className={styles.secondaryButton}
@@ -775,26 +824,29 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
             </button>
             <button
               className={styles.primaryButton}
-              disabled={!reviewConfirmed}
-              onClick={() => setStep("complete")}
+              disabled={!reviewConfirmed || preparing}
+              onClick={() => void prepareReviewedDataset()}
               type="button"
             >
-              Mark dataset reviewed
+              {preparing
+                ? "Preparing chart-ready data…"
+                : "Create chart-ready dataset"}
             </button>
           </div>
         </div>
       )}
 
-      {step === "complete" && (
+      {step === "complete" && preparedVersion && (
         <div className={`${styles.screen} ${styles.completeScreen}`}>
           <span aria-hidden="true" className={styles.completeMark}>
             ✓
           </span>
-          <span className="charto-eyebrow">Review complete</span>
-          <h2>Dataset reviewed.</h2>
+          <span className="charto-eyebrow">Dataset version ready</span>
+          <h2>Your charts are ready to open.</h2>
           <p>
-            Your source selection and mapping are ready for the later
-            cleansing-and-versioning phase. No chart was created.
+            Charto preserved the original upload, kept your source values, and
+            created the normalized version used by recommendations and the
+            designer.
           </p>
           <dl>
             <div>
@@ -813,6 +865,14 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
               <dt>Range</dt>
               <dd>{selectedSource?.range ?? selectedRegion?.range}</dd>
             </div>
+            <div>
+              <dt>Rows</dt>
+              <dd>{preparedVersion.rowCount}</dd>
+            </div>
+            <div>
+              <dt>Review findings kept unchanged</dt>
+              <dd>{preparedVersion.keptSourceValueCount}</dd>
+            </div>
           </dl>
           <div className={styles.navigation}>
             <button
@@ -824,9 +884,9 @@ export function DataSetupJourney({ project }: DataSetupJourneyProps) {
             </button>
             <Link
               className={styles.primaryLink}
-              href={`/projects/${project.id}`}
+              href={`/projects/${project.id}/charts?datasetVersion=${preparedVersion.datasetVersionId}`}
             >
-              Return to project
+              Open recommended charts →
             </Link>
           </div>
         </div>

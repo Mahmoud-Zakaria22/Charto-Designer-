@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { BrandLogo } from "@/components/ui/charto";
+import { signOutAction } from "@/features/auth/actions";
 import { ChartCanvas } from "@/features/chart-editor/chart-canvas";
 
 import { applyBrandPackToSpecification } from "./brand-style";
@@ -41,6 +42,7 @@ function createSnapshot(
 export function RecommendedChartsWorkspace({
   brandPack,
   data,
+  navigation,
   previews,
   project,
   response,
@@ -89,7 +91,7 @@ export function RecommendedChartsWorkspace({
   function requestCustomization(chartType: ChartType) {
     selectChart(chartType);
     setNotice(
-      `${chartName(chartType)} is ready for the Phase 13 manual-editor handoff. No editor behavior has been started here.`,
+      `${chartName(chartType)} is selected and ready for the manual designer.`,
     );
   }
 
@@ -129,6 +131,9 @@ export function RecommendedChartsWorkspace({
           <b aria-current="step">Recommend</b>
           <span>Design</span>
         </div>
+        <form action={signOutAction} className={styles.sessionAction}>
+          <button type="submit">Sign out</button>
+        </form>
       </header>
 
       <section className={styles.hero}>
@@ -305,16 +310,25 @@ export function RecommendedChartsWorkspace({
                       >
                         Use This Chart
                       </button>
-                      <button
-                        className={styles.secondaryAction}
-                        disabled={!specification}
-                        onClick={() =>
-                          requestCustomization(candidate.chartType)
-                        }
-                        type="button"
-                      >
-                        Open in Manual Editor
-                      </button>
+                      {navigation && specification ? (
+                        <Link
+                          className={styles.secondaryAction}
+                          href={`${navigation.editorHref}?datasetVersion=${encodeURIComponent(response.datasetVersionId)}&chartType=${encodeURIComponent(candidate.chartType)}`}
+                        >
+                          Open in Manual Editor
+                        </Link>
+                      ) : (
+                        <button
+                          className={styles.secondaryAction}
+                          disabled={!specification}
+                          onClick={() =>
+                            requestCustomization(candidate.chartType)
+                          }
+                          type="button"
+                        >
+                          Open in Manual Editor
+                        </button>
+                      )}
                       <button
                         className={styles.saveAction}
                         disabled={!specification}
@@ -354,7 +368,12 @@ export function RecommendedChartsWorkspace({
           <b>{draft ? "Draft checkpoint ready" : "Review checkpoint"}</b>
           <span>{notice}</span>
         </p>
-        <Link href={`/projects/${project.id}/data`}>Back to Data Setup</Link>
+        <Link href={navigation?.dataHref ?? `/projects/${project.id}/data`}>
+          Back to Data Setup
+        </Link>
+        {navigation ? (
+          <Link href={navigation.projectHref}>Project overview</Link>
+        ) : null}
       </aside>
     </main>
   );

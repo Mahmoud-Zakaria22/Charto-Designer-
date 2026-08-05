@@ -2,6 +2,8 @@ import type {
   PresentationDocument,
   PresentationElement,
   PublishedTemplateCatalogItem,
+  TemplateSlideLayout,
+  TemplateSlot,
 } from "@charto/template-core";
 import type { Sql } from "postgres";
 
@@ -31,6 +33,88 @@ export interface ReopenedPresentation {
   versionId: string;
 }
 
+const TEMPLATE_SLOT_TYPES = new Set(["chart", "image", "shape", "text"]);
+
+/**
+ * Parses one raw slot from a template version's `layout_json` (written
+ * directly by the Python PPTX importer — flat `x/y/width/height`, not the
+ * nested `bounds` shape `@charto/template-core` uses elsewhere). Returns
+ * null for a malformed entry rather than throwing, so one corrupt slot
+ * cannot make an entire template unusable.
+ */
+function parseTemplateSlot(value: unknown): TemplateSlot | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  if (
+    typeof raw.id !== "string" ||
+    typeof raw.name !== "string" ||
+    typeof raw.type !== "string" ||
+    !TEMPLATE_SLOT_TYPES.has(raw.type) ||
+    typeof raw.sampleText !== "string" ||
+    (raw.placeholder !== null && typeof raw.placeholder !== "string") ||
+    typeof raw.x !== "number" ||
+    typeof raw.y !== "number" ||
+    typeof raw.width !== "number" ||
+    typeof raw.height !== "number"
+  ) {
+    return null;
+  }
+  return {
+    bounds: { height: raw.height, width: raw.width, x: raw.x, y: raw.y },
+    id: raw.id,
+    name: raw.name,
+    placeholder: raw.placeholder,
+    sampleText: raw.sampleText,
+    type: raw.type as TemplateSlot["type"],
+  };
+}
+
+/** Parses `template_versions.layout_json` into ordered per-slide slot layouts. */
+export function parseTemplateSlideLayouts(
+  value: unknown,
+): TemplateSlideLayout[] {
+  if (!value || typeof value !== "object") return [];
+  const slides = (value as Record<string, unknown>).slides;
+  if (!Array.isArray(slides)) return [];
+  const layouts: TemplateSlideLayout[] = [];
+  for (const candidate of slides) {
+    if (!candidate || typeof candidate !== "object") continue;
+    const slide = candidate as Record<string, unknown>;
+    if (
+      typeof slide.index !== "number" ||
+      typeof slide.previewAssetId !== "string" ||
+      !Array.isArray(slide.slots)
+    ) {
+      continue;
+    }
+    layouts.push({
+      index: slide.index,
+      previewAssetId: slide.previewAssetId,
+      slots: slide.slots
+        .map(parseTemplateSlot)
+        .filter((slot): slot is TemplateSlot => slot !== null),
+    });
+  }
+  return layouts.sort((a, b) => a.index - b.index);
+}
+
+function isSlot(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  const slot = value as Record<string, unknown>;
+  const bounds = slot.bounds as Record<string, unknown> | undefined;
+  return (
+    typeof slot.id === "string" &&
+    typeof slot.name === "string" &&
+    ["chart", "image", "shape", "text"].includes(String(slot.type)) &&
+    (slot.placeholder === null || typeof slot.placeholder === "string") &&
+    typeof slot.sampleText === "string" &&
+    !!bounds &&
+    ["height", "width", "x", "y"].every(
+      (key) => typeof bounds[key] === "number" && Number.isFinite(bounds[key]),
+    )
+  );
+}
+
 function isElement(value: unknown): value is PresentationElement {
   if (!value || typeof value !== "object") return false;
   const element = value as Record<string, unknown>;
@@ -41,6 +125,7 @@ function isElement(value: unknown): value is PresentationElement {
     typeof element.id === "string" &&
     typeof element.name === "string" &&
     typeof element.locked === "boolean" &&
+    (element.slotId === null || typeof element.slotId === "string") &&
     !!bounds &&
     ["height", "width", "x", "y"].every(
       (key) => typeof bounds[key] === "number" && Number.isFinite(bounds[key]),
@@ -84,7 +169,9 @@ export function parsePresentationDocument(
       typeof slide.name !== "string" ||
       typeof slide.templateSlideIndex !== "number" ||
       !Array.isArray(slide.elements) ||
-      !slide.elements.every(isElement)
+      !slide.elements.every(isElement) ||
+      !Array.isArray(slide.slots) ||
+      !slide.slots.every(isSlot)
     ) {
       throw new Error("Presentation slide contract is invalid.");
     }
@@ -161,6 +248,29 @@ export class PostgresPresentationRepository {
         : [],
       templateVersionId: row.template_version_id,
     }));
+  }
+
+  /**
+   * Reads the per-slide slot layout for a template version, so a
+   * presentation can be seeded with real slot geometry instead of the
+   * freeform placeholder used before slot-aware placement existed. Only
+   * resolves for a template's current, published version — matching the
+   * same public-read authorization boundary as `listPublishedTemplates`.
+   * Returns null when the version doesn't exist or isn't published.
+   */
+  async getTemplateVersionLayout(
+    templateVersionId: string,
+  ): Promise<TemplateSlideLayout[] | null> {
+    const [row] = await this.sql<Array<{ layout_json: unknown }>>`
+      SELECT tv.layout_json
+      FROM template_versions tv
+      JOIN templates t
+        ON t.id = tv.template_id
+        AND t.current_version_id = tv.id
+        AND t.status = 'published'
+      WHERE tv.id = ${templateVersionId}::uuid
+    `;
+    return row ? parseTemplateSlideLayouts(row.layout_json) : null;
   }
 
   async createPresentation(

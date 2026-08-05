@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { BrandLogo } from "@/components/ui/charto";
+import { PostgresChartRepository } from "@/features/saved-charts/repositories/postgres-chart-repository";
 import { projectIdSchema } from "@/features/workspace/schemas";
 import { PostgresWorkspaceRepository } from "@/features/workspace/repositories/postgres-workspace-repository";
 import { getOptionalIdentity } from "@/lib/auth/session";
@@ -31,6 +32,9 @@ export default async function ProjectResumePage({
   );
   if (resumeLocation && resumeLocation !== `/projects/${parsedId.data}`)
     redirect(resumeLocation);
+  const savedCharts = await new PostgresChartRepository(
+    getDatabaseClient(),
+  ).listCharts(identity, parsedId.data);
 
   return (
     <main className={styles.projectPage}>
@@ -77,9 +81,9 @@ export default async function ProjectResumePage({
           <span className="charto-eyebrow">Project resume checkpoint</span>
           <h2>Your project is ready.</h2>
           <p>
-            The workspace, authorization, and Brand Pack foundation are ready.
-            Continue with this project’s visual identity or return to your
-            project library.
+            Continue from data preparation into deterministic chart
+            recommendations and the manual designer, or update this project’s
+            visual identity.
           </p>
           <div className={styles.resumeSteps}>
             <span>01</span>
@@ -105,6 +109,26 @@ export default async function ProjectResumePage({
               href={`/projects/${project.id}/brand`}
             >
               Configure Brand Pack <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              className={styles.workspaceLink}
+              href={`/projects/${project.id}/charts`}
+            >
+              Open charts & design <span aria-hidden="true">→</span>
+            </Link>
+            {savedCharts.length ? (
+              <Link
+                className={styles.workspaceLink}
+                href={`/projects/${project.id}/showcase`}
+              >
+                Open saved chart showcase <span aria-hidden="true">→</span>
+              </Link>
+            ) : null}
+            <Link
+              className={styles.workspaceLink}
+              href={`/tour?project=${project.id}`}
+            >
+              Open beginner tour <span aria-hidden="true">?</span>
             </Link>
             <Link className={styles.workspaceLink} href="/workspace">
               Return to projects <span aria-hidden="true">→</span>

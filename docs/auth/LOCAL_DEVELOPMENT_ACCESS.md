@@ -42,6 +42,11 @@ CHARTO_LOCAL_DEV_USERS_B64=<private-encoded-user-records>
 
 Restart the frontend after changing `.env`, open
 `http://localhost:3000/login`, and enter one of the private account pairs.
+Opening `http://127.0.0.1:3000/login` is also supported. In development, Charto
+treats these two loopback names as equivalent for protected data mutations only
+when their protocol and port match. This prevents an upload opened through the
+bound `127.0.0.1` address from conflicting with the configured `localhost`
+address without allowing a public or cross-port origin.
 
 The encoded user records contain UUIDs, salts, and PBKDF2-SHA256 password
 hashes—not plaintext passwords. The separate signing secret protects local

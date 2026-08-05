@@ -6,6 +6,14 @@ export function applyBrandPackToSpecification(
   specification: ChartSpecification,
   brandPack: Pick<BrandPackVersion, "chartDefaults" | "palette">,
 ): ChartSpecification {
+  const chartOverride = brandPack.chartDefaults.lockBrandColors
+    ? {
+        ...specification.style,
+        lockBrandColors: true,
+        palette: brandPack.palette,
+      }
+    : specification.style;
+
   return {
     ...specification,
     encoding: {
@@ -21,7 +29,7 @@ export function applyBrandPackToSpecification(
         ...brandPack.chartDefaults,
         palette: brandPack.palette,
       },
-      specification.style,
+      chartOverride,
     ),
     content: { ...specification.content },
   };

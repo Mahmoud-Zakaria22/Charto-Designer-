@@ -38,6 +38,11 @@ export interface RecommendationPreview {
 export interface RecommendedChartsModel {
   brandPack: BrandPackVersion;
   data: ChartDataTable;
+  navigation?: {
+    dataHref: string;
+    editorHref: string;
+    projectHref: string;
+  };
   previews: RecommendationPreview[];
   project: {
     id: string;

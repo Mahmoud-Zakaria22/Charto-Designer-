@@ -18,9 +18,19 @@ from app.exports.contracts import (
 from app.exports.renderers import render_export
 
 
-def _chart(chart_type: str = "bar") -> ChartExportInput:
+def _chart(
+    chart_type: str = "bar",
+    *,
+    hidden_parts: list[str] | None = None,
+) -> ChartExportInput:
     return ChartExportInput(
         chart_version_id=uuid.UUID("10000000-0000-0000-0000-000000000001"),
+        editor_state={
+            "visibility": {
+                "hiddenDataIndices": [],
+                "hiddenParts": hidden_parts or [],
+            }
+        },
         name="Revenue momentum",
         rows=[
             {"period": "Q1", "revenue": 10},
@@ -110,9 +120,24 @@ def test_supported_powerpoint_chart_is_native_and_editable() -> None:
         chart_xml = archive.read("ppt/charts/chart1.xml")
         assert b"<c:chartSpace" in chart_xml
         assert b"<c:externalData" in chart_xml
+        assert b'<a:srgbClr val="014B63"' in chart_xml
         with ZipFile(io.BytesIO(archive.read("ppt/embeddings/chart-data-1.xlsx"))) as book:
             assert "xl/worksheets/sheet1.xml" in book.namelist()
     assert hashlib.sha256(first.content).hexdigest() == hashlib.sha256(second.content).hexdigest()
+
+
+def test_hidden_chart_elements_remain_hidden_in_exported_assets() -> None:
+    chart = _chart(hidden_parts=["title", "subtitle", "xAxis", "dataLabels"])
+    svg = render_export(_source(chart), ExportFormat.SVG, ExportOptions())
+    assert b"Revenue momentum</text>" not in svg.content
+    assert b"FY 2026</text>" not in svg.content
+    assert b"Q1</text>" not in svg.content
+
+    powerpoint = render_export(_source(chart), ExportFormat.PPTX, ExportOptions())
+    with ZipFile(io.BytesIO(powerpoint.content)) as archive:
+        chart_xml = archive.read("ppt/charts/chart1.xml")
+        assert b"<c:title>" not in chart_xml
+        assert b"<c:dLbls>" not in chart_xml
 
 
 def test_advanced_powerpoint_chart_uses_high_resolution_image_with_warning() -> None:

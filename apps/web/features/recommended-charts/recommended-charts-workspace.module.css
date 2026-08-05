@@ -67,6 +67,26 @@
   color: white;
 }
 
+.sessionAction {
+  display: flex;
+  margin: 0;
+}
+
+.sessionAction button {
+  padding: 8px 13px;
+  border: 1px solid rgba(1, 75, 99, 0.16);
+  border-radius: 999px;
+  background: white;
+  color: var(--charto-color-deep-navy);
+  cursor: pointer;
+  font: 800 0.72rem/1 var(--charto-font-sans);
+}
+
+.sessionAction button:hover {
+  border-color: rgba(1, 75, 99, 0.34);
+  background: rgba(46, 208, 191, 0.08);
+}
+
 .hero {
   display: grid;
   max-width: 1480px;
@@ -464,13 +484,19 @@
   grid-template-columns: 1fr 1fr;
 }
 
-.actions button {
+.actions button,
+.actions a {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
   min-height: 42px;
   padding: 10px 12px;
   border-radius: 12px;
   cursor: pointer;
   font-size: 0.74rem;
   font-weight: 850;
+  text-align: center;
+  text-decoration: none;
 }
 
 .actions button:disabled {
@@ -626,6 +652,10 @@
   .stepper span,
   .stepper b {
     padding: 7px 8px;
+  }
+
+  .sessionAction button {
+    padding-inline: 9px;
   }
 
   .hero {

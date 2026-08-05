@@ -38,6 +38,7 @@ export default async function DataSetupPage({
         <nav aria-label="Project navigation">
           <Link href={`/projects/${project.id}`}>Project overview</Link>
           <Link href={`/projects/${project.id}/brand`}>Brand Pack</Link>
+          <Link href={`/projects/${project.id}/charts`}>Charts & design</Link>
           <Link href="/workspace">My Co-Workspace</Link>
         </nav>
       </header>

@@ -323,6 +323,20 @@ describe("PostgresChartRepository", () => {
       { chartId: secondId, height: 1, position: 0, width: 2 },
       { chartId: firstId, height: 2, position: 1, width: 1 },
     ]);
+    await expect(
+      chartRepository.findDashboardByTitle(
+        owner,
+        projectId,
+        "Executive performance",
+      ),
+    ).resolves.toEqual(expect.objectContaining({ id: dashboardId }));
+    await expect(
+      chartRepository.findDashboardByTitle(
+        owner,
+        projectId,
+        "Missing dashboard",
+      ),
+    ).resolves.toBeNull();
 
     const manifest = await chartRepository.exportDashboardManifest(
       owner,

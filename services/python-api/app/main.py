@@ -5,6 +5,7 @@ from app.api.routes.exports import router as exports_router
 from app.api.routes.governance import router as governance_router
 from app.api.routes.health import router as health_router
 from app.api.routes.insights import router as insights_router
+from app.api.routes.recommendations import router as recommendations_router
 from app.api.routes.templates import router as templates_router
 from app.api.routes.uploads import router as uploads_router
 from app.api.routes.workspace_state import router as workspace_state_router
@@ -27,6 +28,7 @@ app.add_middleware(
 app.include_router(health_router)
 app.include_router(uploads_router)
 app.include_router(datasets_router)
+app.include_router(recommendations_router)
 app.include_router(templates_router)
 app.include_router(exports_router)
 app.include_router(insights_router)

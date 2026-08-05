@@ -29,6 +29,7 @@ vi.mock(
 
 vi.mock("@/features/workspace/actions", () => ({
   archiveProjectAction: vi.fn(),
+  createDemoProjectAction: vi.fn(),
   createFolderAction: vi.fn(),
   createProjectAction: vi.fn(),
   duplicateProjectAction: vi.fn(),
@@ -88,6 +89,10 @@ describe("My Co-Workspace page", () => {
       screen.getByRole("heading", { name: "Create a project" }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole("button", { name: /create or repair client demo/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/eight saved charts/i)).toBeInTheDocument();
+    expect(
       screen.getByRole("link", { name: /board reports/i }),
     ).toHaveAttribute(
       "href",
@@ -101,6 +106,14 @@ describe("My Co-Workspace page", () => {
       "/projects/00000000-0000-4000-8000-000000000030",
     );
     expect(screen.getByPlaceholderText("Search projects")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: /take the step-by-step product tour/i,
+      }),
+    ).toHaveAttribute(
+      "href",
+      "/tour?project=00000000-0000-4000-8000-000000000030",
+    );
   });
 
   it("validates and passes bounded query filters to persistence", async () => {

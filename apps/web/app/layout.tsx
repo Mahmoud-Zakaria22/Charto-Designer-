@@ -16,9 +16,15 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
+  // Browser extensions (accessibility helpers, Material Design Lite shims and
+  // similar) mutate the document element class list before React hydrates.
+  // Suppressing the attribute warning on the document shell keeps the console
+  // clean without hiding real mismatches inside the application tree.
   return (
-    <html lang="en">
-      <body className="charto-theme">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className="charto-theme" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

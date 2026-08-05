@@ -50,6 +50,7 @@ class CreateExportRequest(ContractModel):
 
 class ChartExportInput(ContractModel):
     chart_version_id: uuid.UUID
+    editor_state: dict[str, Any] = Field(default_factory=dict)
     name: str
     specification: ChartSpecification
     rows: list[dict[str, Any]]

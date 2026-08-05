@@ -14,6 +14,8 @@ asset or a useful failure. Failed jobs can be reset to `pending` and retried.
 - PPTX uses native editable Office chart parts plus an embedded workbook for
   supported chart types. Advanced types without a native equivalent are
   embedded as a high-resolution 2400×1350 PNG and return a visible warning.
+- Native PowerPoint charts receive the exact shared-specification Brand Pack
+  palette instead of relying on the Office default theme.
 - HTML is self-contained: chart SVG, styles, the exact source contract, and
   interaction marker are embedded without external scripts or network assets.
 - Dashboard exports preserve item order and exact chart-version identity.
@@ -34,3 +36,25 @@ errors, warnings, timestamps, filename, media type, and digest.
 Every route requires the trusted application identity. Creation requires an
 owner/editor; project members can inspect history and download. Cross-workspace
 access fails closed.
+
+## Manual chart editor integration
+
+The authenticated project manual editor exposes the production export boundary
+directly:
+
+- **PNG** downloads at 1600×900 and offers an explicit transparent-background
+  option;
+- **PowerPoint** downloads the native editable chart plus workbook for the 13
+  Office-compatible chart families;
+- the other audited chart families retain the documented high-resolution image
+  fallback and surface its compatibility warning;
+- export always persists the current chart state as an immutable version
+  first;
+- element visibility saved in `editor_state_json` is loaded with the export
+  source so supported outputs do not reintroduce a hidden title, subtitle,
+  X-axis label, data label, or legend.
+
+The browser talks only to same-origin project routes. Those routes validate the
+signed-in identity and project ID, then call the existing Python export API
+with the trusted application identity. Export failures do not discard the
+editor state.

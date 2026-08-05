@@ -12,9 +12,19 @@ export interface ManualEditorField {
 }
 
 export interface ManualEditorModel {
+  brandPack: {
+    lockBrandColors: boolean;
+    name: string;
+    palette: string[];
+    version: number;
+  };
   data: ChartDataTable;
   fields: ManualEditorField[];
   initialSnapshot: ChartEditorSnapshot;
+  navigation?: {
+    projectHref: string;
+    recommendationsHref: string;
+  };
   project: {
     id: string;
     name: string;

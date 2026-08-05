@@ -9,7 +9,10 @@ import { PostgresWorkspaceRepository } from "@/features/workspace/repositories/p
 import type { WorkspaceIdentity } from "@/features/workspace/types";
 import { createDatabaseClient } from "@/lib/database/client";
 
-import { PostgresPresentationRepository } from "./postgres-presentation-repository";
+import {
+  PostgresPresentationRepository,
+  parseTemplateSlideLayouts,
+} from "./postgres-presentation-repository";
 
 const sql = createDatabaseClient();
 const workspaceRepository = new PostgresWorkspaceRepository(sql);
@@ -24,14 +27,51 @@ function identity(label: string): WorkspaceIdentity {
   return { email: `${label}@example.test`, userId };
 }
 
-async function createTemplate(owner: WorkspaceIdentity) {
+const TEMPLATE_LAYOUT = {
+  slides: [
+    {
+      index: 0,
+      previewAssetId: randomUUID(),
+      slots: [
+        {
+          height: 1,
+          id: "slide-slot-1",
+          name: "Title 1",
+          placeholder: "title",
+          sampleText: "Quarterly performance",
+          type: "text",
+          width: 6,
+          x: 1,
+          y: 0.4,
+        },
+        {
+          height: 4,
+          id: "slide-slot-2",
+          name: "Content Placeholder 2",
+          placeholder: "chart",
+          sampleText: "",
+          type: "chart",
+          width: 8,
+          x: 1,
+          y: 2,
+        },
+      ],
+    },
+    { index: 1, previewAssetId: randomUUID(), slots: [] },
+  ],
+};
+
+async function createTemplate(
+  owner: WorkspaceIdentity,
+  status: "draft" | "published" = "published",
+) {
   const source = Buffer.from("phase-16-template");
   const hash = createHash("sha256").update(source).digest("hex");
   const [template] = await sql<{ id: string }[]>`
     INSERT INTO templates (name, status, category, tags_json, created_by)
     VALUES (
       'Executive Review',
-      'published',
+      ${status},
       'Executive',
       ${sql.json(["leadership", "quarterly"])},
       ${owner.userId}::uuid
@@ -57,7 +97,7 @@ async function createTemplate(owner: WorkspaceIdentity) {
     VALUES (
       ${template!.id}::uuid, ${asset!.id}::uuid, 1, 2,
       12192000, 6858000, ${sql.json({ colors: ["#014B63"] })},
-      ${sql.json({ slides: [{ index: 0 }, { index: 1 }] })},
+      ${sql.json(TEMPLATE_LAYOUT)},
       ${owner.userId}::uuid
     )
     RETURNING id
@@ -168,6 +208,7 @@ function document(
             id: "chart-1",
             locked: false,
             name: "Revenue",
+            slotId: null,
             style: {
               fill: "#FFFFFF",
               fontSize: 16,
@@ -180,6 +221,7 @@ function document(
         ],
         id: "slide-1",
         name: "Overview",
+        slots: [],
         templateSlideIndex: 0,
       },
     ],
@@ -329,4 +371,107 @@ it("rejects unauthorized reopen and foreign chart bindings", async () => {
   await expect(
     repository.autosave(owner, presentationId!, initial),
   ).resolves.toBeNull();
+});
+
+it("reads real slot geometry only for a published template's current version", async () => {
+  const owner = identity("presentation-slots-owner");
+  await workspaceRepository.ensurePersonalWorkspace(owner);
+  const publishedVersionId = await createTemplate(owner, "published");
+  const draftVersionId = await createTemplate(owner, "draft");
+
+  const layout = await repository.getTemplateVersionLayout(publishedVersionId);
+  expect(layout).toEqual([
+    {
+      index: 0,
+      previewAssetId: TEMPLATE_LAYOUT.slides[0]!.previewAssetId,
+      slots: [
+        {
+          bounds: { height: 1, width: 6, x: 1, y: 0.4 },
+          id: "slide-slot-1",
+          name: "Title 1",
+          placeholder: "title",
+          sampleText: "Quarterly performance",
+          type: "text",
+        },
+        {
+          bounds: { height: 4, width: 8, x: 1, y: 2 },
+          id: "slide-slot-2",
+          name: "Content Placeholder 2",
+          placeholder: "chart",
+          sampleText: "",
+          type: "chart",
+        },
+      ],
+    },
+    {
+      index: 1,
+      previewAssetId: TEMPLATE_LAYOUT.slides[1]!.previewAssetId,
+      slots: [],
+    },
+  ]);
+
+  await expect(
+    repository.getTemplateVersionLayout(draftVersionId),
+  ).resolves.toBeNull();
+  await expect(
+    repository.getTemplateVersionLayout(randomUUID()),
+  ).resolves.toBeNull();
+});
+
+it("drops malformed slot entries instead of failing the whole layout", () => {
+  expect(
+    parseTemplateSlideLayouts({
+      slides: [
+        {
+          index: 0,
+          previewAssetId: "preview-1",
+          slots: [
+            {
+              id: "ok",
+              name: "Ok",
+              placeholder: null,
+              sampleText: "",
+              type: "text",
+              x: 1,
+              y: 1,
+              width: 2,
+              height: 1,
+            },
+            {
+              id: "bad-type",
+              name: "Bad",
+              placeholder: null,
+              sampleText: "",
+              type: "video",
+              x: 0,
+              y: 0,
+              width: 1,
+              height: 1,
+            },
+            "not-an-object",
+            { id: "missing-fields" },
+          ],
+        },
+        { index: 1, previewAssetId: "preview-2" },
+        "not-a-slide",
+      ],
+    }),
+  ).toEqual([
+    {
+      index: 0,
+      previewAssetId: "preview-1",
+      slots: [
+        {
+          bounds: { height: 1, width: 2, x: 1, y: 1 },
+          id: "ok",
+          name: "Ok",
+          placeholder: null,
+          sampleText: "",
+          type: "text",
+        },
+      ],
+    },
+  ]);
+  expect(parseTemplateSlideLayouts(null)).toEqual([]);
+  expect(parseTemplateSlideLayouts({ slides: "not-an-array" })).toEqual([]);
 });

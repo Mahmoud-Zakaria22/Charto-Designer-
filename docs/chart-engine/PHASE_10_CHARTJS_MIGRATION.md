@@ -32,9 +32,9 @@ be serialized into the shared specification.
 | `polarArea`             | polar area                             |
 | `treemap`               | treemap extension with safe labels     |
 
-The shared registry still contains all 65 audited product identifiers. This
-adapter deliberately advertises only these 13. Unsupported identifiers fail
-closed instead of being silently changed to another chart.
+The shared registry contains all 65 audited product identifiers. Subsequent
+approved chart-engine follow-ups added a renderer and chart-help entry for
+every identifier while preserving the original Tier 1 names and contracts.
 
 ## Data boundary
 
@@ -45,9 +45,32 @@ closed instead of being silently changed to another chart.
 - no upload metadata or workbook bytes.
 
 The adapter rejects a table whose version identifier differs from the
-specification. It reads only the declared x and y fields. Missing, nonnumeric,
-hidden, or non-finite values become safe gaps. The saved specification remains
-unchanged while a private render configuration is created.
+specification. It reads only the declared x, y, and optional series fields.
+When a series is declared, repeated x categories are grouped into aligned
+datasets in source order instead of being drawn as repeated, crossing
+categories. Missing, nonnumeric, hidden, or non-finite values become safe gaps.
+The saved specification remains unchanged while a private render configuration
+is created.
+
+## Responsive geometry follow-up
+
+The private adapter keeps relationship, radial, and trend charts readable
+inside recommendation cards, the three-zone editor, and the saved-chart
+showcase:
+
+- line and area charts use monotone interpolation to avoid cubic overshoot,
+  reduce point and stroke density for crowded series, and suppress overlapping
+  data labels when several series are visible;
+- area charts use a soft three-stop translucent gradient so overlapping
+  regional shapes remain distinguishable;
+- radar charts reserve balanced radial padding, scale point-label typography,
+  use circular grids, and remove unsuitable value labels;
+- bubble charts normalize the selected size measure to a bounded 7–22 pixel
+  radius instead of saturating every large business value at the maximum;
+- bubble/scatter axes receive measured 10% bounds and plot padding so edge
+  points are not clipped;
+- the editor canvas has a readable minimum layout height at intermediate
+  widths and releases the fixed aspect ratio on small screens.
 
 ## Presets and visual language
 

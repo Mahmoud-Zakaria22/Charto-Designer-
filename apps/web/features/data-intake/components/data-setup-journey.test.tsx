@@ -9,12 +9,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { WORKBOOK_FIXTURE } from "@/features/data-intake/test-fixture";
 
-const { inspectBrowserFile } = vi.hoisted(() => ({
+const { inspectBrowserFile, prepareDatasetVersion } = vi.hoisted(() => ({
   inspectBrowserFile: vi.fn(),
+  prepareDatasetVersion: vi.fn(),
 }));
 
 vi.mock("@/features/data-intake/services/browser-upload", () => ({
   inspectBrowserFile,
+}));
+vi.mock("@/features/data-intake/services/dataset-version", () => ({
+  prepareDatasetVersion,
 }));
 
 import { DataSetupJourney } from "./data-setup-journey";
@@ -39,9 +43,16 @@ describe("Data Setup customer journey", () => {
         return WORKBOOK_FIXTURE;
       },
     );
+    prepareDatasetVersion.mockReset();
+    prepareDatasetVersion.mockResolvedValue({
+      datasetVersionId: "10000000-0000-4000-8000-000000000008",
+      findingCount: 2,
+      keptSourceValueCount: 2,
+      rowCount: 3,
+    });
   });
 
-  it("reaches a reviewed dataset without creating a chart", async () => {
+  it("creates a reviewed dataset version and opens real charts", async () => {
     render(<DataSetupJourney project={project} />);
 
     expect(screen.getByText("Copy and Paste")).toBeVisible();
@@ -111,16 +122,28 @@ describe("Data Setup customer journey", () => {
     expect(screen.getByText("No transformations applied")).toBeVisible();
     fireEvent.click(screen.getByLabelText(/i reviewed the selected source/i));
     fireEvent.click(
-      screen.getByRole("button", { name: "Mark dataset reviewed" }),
+      screen.getByRole("button", { name: "Create chart-ready dataset" }),
     );
 
     expect(
-      screen.getByRole("heading", { name: "Dataset reviewed." }),
+      await screen.findByRole("heading", {
+        name: "Your charts are ready to open.",
+      }),
     ).toBeVisible();
-    expect(screen.getByText(/No chart was created\./)).toBeVisible();
+    expect(prepareDatasetVersion).toHaveBeenCalledWith(
+      project.id,
+      expect.objectContaining({
+        sourceRange: "A1:C4",
+        sourceSheet: "Sales",
+        uploadId: WORKBOOK_FIXTURE.uploadId,
+      }),
+    );
     expect(
-      screen.queryByRole("button", { name: /create chart/i }),
-    ).not.toBeInTheDocument();
+      screen.getByRole("link", { name: /open recommended charts/i }),
+    ).toHaveAttribute(
+      "href",
+      `/projects/${project.id}/charts?datasetVersion=10000000-0000-4000-8000-000000000008`,
+    );
   });
 
   it("keeps mappings when moving backward and forward", async () => {

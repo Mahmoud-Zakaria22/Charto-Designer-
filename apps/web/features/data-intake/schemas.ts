@@ -110,3 +110,40 @@ export const dataApiErrorSchema = z.object({
   code: z.string().min(1),
   message: z.string().min(1),
 });
+
+export const prepareDatasetRequestSchema = z.object({
+  headerRow: z.number().int().positive().nullable(),
+  mapping: z.object({
+    categoryColumn: z.number().int().positive(),
+    seriesColumn: z.number().int().positive().nullable(),
+    valueColumns: z.array(z.number().int().positive()).min(1).max(128),
+  }),
+  sourceRange: z.string().regex(/^[A-Z]{1,3}[1-9]\d*:[A-Z]{1,3}[1-9]\d*$/u),
+  sourceSheet: z.string().trim().min(1).max(120),
+  uploadId: z.uuid(),
+});
+
+export const datasetResponseSchema = z.object({
+  datasetId: z.uuid(),
+});
+
+export const cleaningRunResponseSchema = z.object({
+  cleaningRunId: z.uuid(),
+  findings: z
+    .array(
+      z.object({
+        actionable: z.boolean(),
+        destructive: z.boolean(),
+        id: z.uuid(),
+        suggestedAction: z.string(),
+      }),
+    )
+    .max(10_000),
+});
+
+export const preparedDatasetVersionSchema = z.object({
+  datasetVersionId: z.uuid(),
+  findingCount: z.number().int().nonnegative(),
+  keptSourceValueCount: z.number().int().nonnegative(),
+  rowCount: z.number().int().nonnegative(),
+});

@@ -4,6 +4,13 @@ import type {
   SavedChartLibraryItem,
 } from "@charto/template-core";
 
+import {
+  createMigrationSnapshot,
+  MIGRATION_SAMPLE_DATA,
+} from "@/features/chart-editor/sample-data";
+
+import type { ResolvedPresentationChart } from "./presentation-chart-element";
+
 export const TEMPLATE_CATALOG: PublishedTemplateCatalogItem[] = [
   {
     category: "Executive",
@@ -49,6 +56,21 @@ export const SAVED_CHART_LIBRARY: SavedChartLibraryItem[] = [
   },
 ];
 
+/** Resolved specification + data for each `SAVED_CHART_LIBRARY` entry, reusing the chart-editor's real sample-data generators rather than inventing new fixture data. */
+export const PRESENTATION_CHART_DATA: Record<
+  string,
+  ResolvedPresentationChart
+> = {
+  "chart-version-growth": {
+    data: MIGRATION_SAMPLE_DATA,
+    snapshot: createMigrationSnapshot("line"),
+  },
+  "chart-version-revenue": {
+    data: MIGRATION_SAMPLE_DATA,
+    snapshot: createMigrationSnapshot("bar"),
+  },
+};
+
 export function createFixturePresentation(
   template: PublishedTemplateCatalogItem = TEMPLATE_CATALOG[0]!,
 ): PresentationDocument {
@@ -65,6 +87,7 @@ export function createFixturePresentation(
             id: "title",
             locked: false,
             name: "Executive title",
+            slotId: null,
             style: {
               fill: "transparent",
               fontSize: 34,
@@ -81,6 +104,7 @@ export function createFixturePresentation(
             id: "hero-chart",
             locked: false,
             name: "Revenue momentum",
+            slotId: null,
             style: {
               fill: "#FFFFFF",
               fontSize: 16,
@@ -96,6 +120,7 @@ export function createFixturePresentation(
             locked: false,
             name: "Brand accent",
             shape: "rectangle",
+            slotId: null,
             style: {
               fill: "#FFCB1E",
               fontSize: 16,
@@ -108,12 +133,14 @@ export function createFixturePresentation(
         ],
         id: "slide-cover",
         name: "Executive overview",
+        slots: [],
         templateSlideIndex: 0,
       },
       {
         elements: [],
         id: "slide-detail",
         name: "Performance detail",
+        slots: [],
         templateSlideIndex: 1,
       },
     ],

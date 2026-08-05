@@ -19,6 +19,12 @@ const data: ChartDataTable = {
 };
 
 export const MANUAL_EDITOR_FIXTURE: ManualEditorModel = {
+  brandPack: {
+    lockBrandColors: true,
+    name: "Revenue Story Brand",
+    palette: ["#014B63", "#2ED0BF", "#FFCB1E", "#CC2F67", "#FF8707"],
+    version: 3,
+  },
   data,
   fields: [
     {
@@ -43,7 +49,10 @@ export const MANUAL_EDITOR_FIXTURE: ManualEditorModel = {
     },
   ],
   initialSnapshot: {
-    presentation: { ...DEFAULT_CHART_PRESENTATION },
+    presentation: {
+      ...DEFAULT_CHART_PRESENTATION,
+      colorStyle: "solid",
+    },
     specification: {
       chartType: "combo",
       content: {

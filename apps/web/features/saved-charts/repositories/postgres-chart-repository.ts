@@ -382,6 +382,26 @@ export class PostgresChartRepository {
     return dashboard?.id ?? null;
   }
 
+  async findDashboardByTitle(
+    identity: WorkspaceIdentity,
+    projectId: string,
+    title: string,
+  ): Promise<DashboardRecord | null> {
+    const [dashboard] = await this.sql<{ id: string }[]>`
+      SELECT d.id
+      FROM dashboards d
+      JOIN projects p ON p.id = d.project_id
+      JOIN workspace_memberships m
+        ON m.workspace_id = p.workspace_id
+        AND m.user_id = ${identity.userId}::uuid
+      WHERE d.project_id = ${projectId}::uuid
+        AND d.title = ${title}
+      ORDER BY d.updated_at DESC
+      LIMIT 1
+    `;
+    return dashboard ? this.getDashboard(identity, dashboard.id) : null;
+  }
+
   async saveDashboardItems(
     identity: WorkspaceIdentity,
     dashboardId: string,

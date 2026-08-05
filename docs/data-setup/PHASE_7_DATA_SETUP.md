@@ -101,6 +101,13 @@ the source, mapping, and profile were reviewed. It states:
 Completion ends at **Dataset reviewed** and explicitly confirms that no chart
 was created.
 
+> **Post-phase integration (2026-07-28):** this section records the original
+> Phase 7 acceptance boundary. The authenticated project workflow now continues
+> with **Create chart-ready dataset**, which records keep-source cleaning
+> decisions, creates an immutable normalized version, and links to Recommended
+> Charts. See
+> `docs/recommended-charts/PROJECT_WORKFLOW_INTEGRATION.md`.
+
 ## BFF security boundary
 
 The browser calls same-origin endpoints:

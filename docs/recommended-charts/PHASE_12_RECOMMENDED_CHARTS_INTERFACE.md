@@ -7,6 +7,10 @@ renders the approved Phase 11 result without reproducing its rules in React.
 The visual-review route is available only when `CHARTO_VISUAL_TEST=1`; normal
 production builds return not found for `/recommended-charts`.
 
+The fixture route remains protected. Normal authenticated use is now available
+at `/projects/{projectId}/charts`; see
+`PROJECT_WORKFLOW_INTEGRATION.md`.
+
 The implementation deliberately stops at a save-ready in-session chart draft.
 Persistent saved charts and dashboards remain Phase 14 (`TASK-080`), while the
 manual editor remains Phase 13 (`TASK-077`).

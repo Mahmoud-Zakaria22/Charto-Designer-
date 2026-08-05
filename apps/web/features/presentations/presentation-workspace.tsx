@@ -19,9 +19,14 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   createFixturePresentation,
+  PRESENTATION_CHART_DATA,
   SAVED_CHART_LIBRARY,
   TEMPLATE_CATALOG,
 } from "./fixtures";
+import {
+  PresentationChartElement,
+  type ResolvedPresentationChart,
+} from "./presentation-chart-element";
 import styles from "./presentation-workspace.module.css";
 
 const SLIDE_WIDTH = 13.333;
@@ -29,6 +34,8 @@ const SLIDE_HEIGHT = 7.5;
 const BRAND_COLORS = ["#014B63", "#087F86", "#2ED0BF", "#FFCB1E", "#CC2F67"];
 
 interface PresentationWorkspaceProps {
+  /** Resolved specification + bound data rows for each placeable chartVersionId, keyed by that id. */
+  chartData?: Record<string, ResolvedPresentationChart>;
   initialDocument?: PresentationDocument;
   onAutosave?: (document: PresentationDocument) => Promise<void> | void;
   savedCharts?: SavedChartLibraryItem[];
@@ -39,6 +46,7 @@ function elementBase(id: string, name: string) {
   return {
     bounds: { height: 1, width: 2.5, x: 1, y: 1 },
     id,
+    slotId: null,
     locked: false,
     name,
     style: {
@@ -52,6 +60,7 @@ function elementBase(id: string, name: string) {
 }
 
 export function PresentationWorkspace({
+  chartData = PRESENTATION_CHART_DATA,
   initialDocument,
   onAutosave,
   savedCharts = SAVED_CHART_LIBRARY,
@@ -353,13 +362,9 @@ export function PresentationWorkspace({
             >
               {element.type === "text" && element.text}
               {element.type === "chart" && (
-                <span className={styles.chartMock}>
-                  <i style={{ height: "38%" }} />
-                  <i style={{ height: "64%" }} />
-                  <i style={{ height: "50%" }} />
-                  <i style={{ height: "84%" }} />
-                  <em>{element.name}</em>
-                </span>
+                <PresentationChartElement
+                  chart={chartData[element.chartVersionId]}
+                />
               )}
               {element.type === "icon" && "✦"}
               {selectedElementId === element.id && (

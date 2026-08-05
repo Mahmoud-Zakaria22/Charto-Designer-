@@ -3,11 +3,53 @@ import {
   type CanvasBounds,
   type PresentationDocument,
   type PresentationElement,
+  type PresentationElementType,
   type PresentationHistory,
+  type PresentationSlide,
+  type SlotType,
+  type TemplateSlot,
 } from "./types";
 
 const GRID_INCHES = 0.125;
 const MIN_ELEMENT_SIZE = 0.25;
+
+/**
+ * Which element types may occupy which slot types. Image slots have no
+ * compatible element type yet — Charto has no image-upload element kind —
+ * so image slots remain unfillable until that element type exists.
+ */
+export const SLOT_COMPATIBLE_ELEMENT_TYPES: Readonly<
+  Record<SlotType, readonly PresentationElementType[]>
+> = {
+  chart: ["chart"],
+  image: [],
+  shape: ["icon", "shape"],
+  text: ["text"],
+};
+
+export function isElementCompatibleWithSlot(
+  elementType: PresentationElementType,
+  slotType: SlotType,
+): boolean {
+  return SLOT_COMPATIBLE_ELEMENT_TYPES[slotType].includes(elementType);
+}
+
+export function findPresentationSlot(
+  slide: PresentationSlide,
+  slotId: string,
+): TemplateSlot | undefined {
+  return slide.slots.find((slot) => slot.id === slotId);
+}
+
+/** Slots on this slide with no element currently bound to them. */
+export function getUnoccupiedSlots(slide: PresentationSlide): TemplateSlot[] {
+  const occupied = new Set(
+    slide.elements
+      .map((element) => element.slotId)
+      .filter((slotId): slotId is string => slotId !== null),
+  );
+  return slide.slots.filter((slot) => !occupied.has(slot.id));
+}
 
 export function clonePresentationDocument(
   document: PresentationDocument,
@@ -19,25 +61,60 @@ export function snapCanvasValue(value: number): number {
   return Math.round(value / GRID_INCHES) * GRID_INCHES;
 }
 
+/** Rounds to 1/10,000th of an inch — enough precision for EMU-derived slot geometry, without floating-point drift artifacts (e.g. `0.4 - 1 + 1` rendering as `0.3999999999999999`). */
+function roundInches(value: number): number {
+  return Math.round(value * 10000) / 10000;
+}
+
+function clampBoundsWithin(
+  bounds: CanvasBounds,
+  region: CanvasBounds,
+): CanvasBounds {
+  const width = Math.min(
+    region.width,
+    Math.max(MIN_ELEMENT_SIZE, snapCanvasValue(bounds.width)),
+  );
+  const height = Math.min(
+    region.height,
+    Math.max(MIN_ELEMENT_SIZE, snapCanvasValue(bounds.height)),
+  );
+  return {
+    height: roundInches(height),
+    width: roundInches(width),
+    x: roundInches(
+      Math.min(
+        region.x + region.width - width,
+        Math.max(region.x, snapCanvasValue(bounds.x)),
+      ),
+    ),
+    y: roundInches(
+      Math.min(
+        region.y + region.height - height,
+        Math.max(region.y, snapCanvasValue(bounds.y)),
+      ),
+    ),
+  };
+}
+
 export function constrainBounds(
   bounds: CanvasBounds,
   slideWidth: number,
   slideHeight: number,
 ): CanvasBounds {
-  const width = Math.min(
-    slideWidth,
-    Math.max(MIN_ELEMENT_SIZE, snapCanvasValue(bounds.width)),
-  );
-  const height = Math.min(
-    slideHeight,
-    Math.max(MIN_ELEMENT_SIZE, snapCanvasValue(bounds.height)),
-  );
-  return {
-    height,
-    width,
-    x: Math.min(slideWidth - width, Math.max(0, snapCanvasValue(bounds.x))),
-    y: Math.min(slideHeight - height, Math.max(0, snapCanvasValue(bounds.y))),
-  };
+  return clampBoundsWithin(bounds, {
+    height: slideHeight,
+    width: slideWidth,
+    x: 0,
+    y: 0,
+  });
+}
+
+/** Clamps bounds to a slot's rect instead of the whole slide. */
+export function constrainToSlot(
+  bounds: CanvasBounds,
+  slot: TemplateSlot,
+): CanvasBounds {
+  return clampBoundsWithin(bounds, slot.bounds);
 }
 
 export function updatePresentationElement(
@@ -51,8 +128,14 @@ export function updatePresentationElement(
   const element = slide?.elements.find(
     (candidate) => candidate.id === elementId,
   );
-  if (!element || element.locked) return document;
-  if (update.bounds) element.bounds = { ...element.bounds, ...update.bounds };
+  if (!slide || !element || element.locked) return document;
+  if (update.bounds) {
+    const merged = { ...element.bounds, ...update.bounds };
+    const slot = element.slotId
+      ? findPresentationSlot(slide, element.slotId)
+      : undefined;
+    element.bounds = slot ? constrainToSlot(merged, slot) : merged;
+  }
   if (update.name !== undefined) element.name = update.name;
   if (update.style) element.style = { ...element.style, ...update.style };
   next.revision += 1;
@@ -73,7 +156,15 @@ export function addPresentationElement(
   ) {
     return document;
   }
-  slide.elements.push(structuredClone(element));
+  const placed = structuredClone(element);
+  if (placed.slotId) {
+    const slot = findPresentationSlot(slide, placed.slotId);
+    if (!slot || !isElementCompatibleWithSlot(placed.type, slot.type)) {
+      return document;
+    }
+    placed.bounds = constrainToSlot(placed.bounds, slot);
+  }
+  slide.elements.push(placed);
   next.revision += 1;
   next.updatedAt = new Date().toISOString();
   return next;

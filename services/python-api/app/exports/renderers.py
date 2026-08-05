@@ -109,8 +109,19 @@ def _palette(specification: ChartSpecification) -> list[str]:
     return specification.style.palette or ["#014B63", "#2ED0BF", "#FFCB1E"]
 
 
+def _hidden_parts(chart: ChartExportInput) -> set[str]:
+    visibility = chart.editor_state.get("visibility")
+    if not isinstance(visibility, dict):
+        return set()
+    hidden_parts = visibility.get("hiddenParts")
+    if not isinstance(hidden_parts, list):
+        return set()
+    return {str(part) for part in hidden_parts}
+
+
 def render_svg(chart: ChartExportInput, options: ExportOptions) -> str:
     series = _series(chart)
+    hidden_parts = _hidden_parts(chart)
     width, height = options.width, options.height
     background = "none" if options.transparent_background else options.background
     palette = _palette(chart.specification)
@@ -130,21 +141,31 @@ def render_svg(chart: ChartExportInput, options: ExportOptions) -> str:
             f'<rect x="{x:.2f}" y="{y:.2f}" width="{gap * 0.7:.2f}" '
             f'height="{bar_height:.2f}" rx="8" fill="{palette[index % len(palette)]}"/>'
         )
-        labels.append(
-            f'<text x="{x + gap * 0.35:.2f}" y="{plot_y + plot_height + 28:.2f}" '
-            f'text-anchor="middle" font-size="14" fill="#496A75">'
-            f"{html.escape(category)}</text>"
-        )
+        if "xAxis" not in hidden_parts:
+            labels.append(
+                f'<text x="{x + gap * 0.35:.2f}" y="{plot_y + plot_height + 28:.2f}" '
+                f'text-anchor="middle" font-size="14" fill="#496A75">'
+                f"{html.escape(category)}</text>"
+            )
     title = html.escape(chart.specification.content.title)
     subtitle = html.escape(chart.specification.content.subtitle)
+    title_element = (
+        f'<text x="{plot_x:.2f}" y="{height * 0.09:.2f}" '
+        f'font-family="Arial" font-weight="700" font-size="32" fill="#014B63">{title}</text>'
+        if "title" not in hidden_parts
+        else ""
+    )
+    subtitle_element = (
+        f'<text x="{plot_x:.2f}" y="{height * 0.14:.2f}" '
+        f'font-family="Arial" font-size="17" fill="#496A75">{subtitle}</text>'
+        if "subtitle" not in hidden_parts
+        else ""
+    )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-label="{title}">'
         f'<rect width="100%" height="100%" fill="{background}"/>'
-        f'<text x="{plot_x:.2f}" y="{height * 0.09:.2f}" '
-        f'font-family="Arial" font-weight="700" font-size="32" fill="#014B63">{title}</text>'
-        f'<text x="{plot_x:.2f}" y="{height * 0.14:.2f}" '
-        f'font-family="Arial" font-size="17" fill="#496A75">{subtitle}</text>'
+        f"{title_element}{subtitle_element}"
         f'<g font-family="Arial">{"".join(bars)}{"".join(labels)}</g></svg>'
     )
 
@@ -423,15 +444,27 @@ def _write_editable_chart_slide(
         for item_index, value in enumerate(series.categories)
     )
     chart_group = _powerpoint_chart_group(chart, series, categories, points)
+    hidden_parts = _hidden_parts(chart)
+    chart_title = (
+        "<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:r>"
+        f"<a:t>{html.escape(chart.specification.content.title)}</a:t>"
+        "</a:r></a:p></c:rich></c:tx></c:title>"
+        if "title" not in hidden_parts
+        else ""
+    )
+    legend = (
+        '<c:legend><c:legendPos val="r"/><c:overlay val="0"/></c:legend>'
+        if chart.specification.style.show_legend and "legend" not in hidden_parts
+        else ""
+    )
     _zip_write(
         archive,
         f"ppt/charts/chart{index}.xml",
         '<?xml version="1.0" encoding="UTF-8"?>'
-        '<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" '
+        '<c:chartSpace xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+        'xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" '
         'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-        f'<c:chart><c:title><c:tx><c:rich><a:bodyPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/>'
-        f'<a:lstStyle xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"/><a:p xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:r><a:t>{html.escape(chart.specification.content.title)}</a:t></a:r></a:p>'
-        f"</c:rich></c:tx></c:title><c:plotArea>{chart_group}</c:plotArea></c:chart>"
+        f"<c:chart>{chart_title}<c:plotArea>{chart_group}</c:plotArea>{legend}</c:chart>"
         '<c:externalData r:id="rId1"><c:autoUpdate val="0"/></c:externalData></c:chartSpace>',
     )
     _zip_write(
@@ -486,7 +519,25 @@ def _powerpoint_chart_group(
             f'<c:cat><c:strLit><c:ptCount val="{count}"/>{categories}</c:strLit></c:cat>'
             f'<c:val><c:numLit><c:ptCount val="{count}"/>{points}</c:numLit></c:val>'
         )
-    return f'<c:{tag}>{settings}<c:ser><c:idx val="0"/><c:order val="0"/>{values}</c:ser></c:{tag}>'
+    palette = _palette(chart.specification)
+    point_colors = "".join(
+        "<c:dPt>"
+        f'<c:idx val="{index}"/>'
+        "<c:spPr><a:solidFill>"
+        f'<a:srgbClr val="{palette[index % len(palette)][1:]}"/>'
+        "</a:solidFill></c:spPr></c:dPt>"
+        for index in range(count)
+    )
+    data_labels = (
+        '<c:dLbls><c:showVal val="1"/><c:showLegendKey val="0"/>'
+        '<c:showCatName val="0"/><c:showSerName val="0"/></c:dLbls>'
+        if chart.specification.style.show_labels and "dataLabels" not in _hidden_parts(chart)
+        else ""
+    )
+    return (
+        f'<c:{tag}>{settings}<c:ser><c:idx val="0"/><c:order val="0"/>'
+        f"{point_colors}{values}{data_labels}</c:ser></c:{tag}>"
+    )
 
 
 def _write_image_slide(

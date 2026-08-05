@@ -13,16 +13,19 @@ vi.mock("@charto/chart-core", async (importOriginal) => {
 });
 
 import { ChartMigrationWorkspace } from "./chart-migration-workspace";
+import { SUPPORTED_CHART_TYPES } from "@charto/chart-core";
 
 describe("ChartMigrationWorkspace", () => {
-  it("renders the complete Tier 1 comparison surface", () => {
+  it("renders the complete migrated comparison surface", () => {
     const { container } = render(<ChartMigrationWorkspace />);
 
     expect(
       screen.getByRole("heading", { name: "Existing behavior, now typed." }),
     ).toBeInTheDocument();
-    expect(container.querySelectorAll("canvas")).toHaveLength(14);
-    expect(screen.getByText("13 Tier 1 charts")).toBeInTheDocument();
+    expect(container.querySelectorAll("canvas")).toHaveLength(
+      SUPPORTED_CHART_TYPES.length + 1,
+    );
+    expect(screen.getByText("65 migrated charts")).toBeInTheDocument();
   });
 
   it("keeps type, help, visibility, element, and history controls functional", () => {
@@ -33,7 +36,9 @@ describe("ChartMigrationWorkspace", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /explain chart/i }));
     expect(
-      screen.getByRole("heading", { name: "Line chart" }),
+      within(screen.getByRole("dialog")).getByRole("heading", {
+        name: "Line chart",
+      }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Return to chart" }));
 

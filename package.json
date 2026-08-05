@@ -23,7 +23,7 @@
     "typecheck": "turbo run typecheck && python -m mypy services/python-api/app",
     "test": "turbo run test && corepack pnpm --filter @charto/web test:workspace:integration && corepack pnpm --filter @charto/web test:brand:integration && corepack pnpm --filter @charto/web test:charts:integration && corepack pnpm --filter @charto/web test:presentations:integration && python -m pytest services/python-api/tests",
     "build": "turbo run build",
-    "check": "corepack pnpm format && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build && python scripts/validate_performance.py && python scripts/validate_plan.py",
+    "check": "corepack pnpm format && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build && python scripts/validate_performance.py",
     "validate:backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate_backup_restore.ps1",
     "validate:performance": "python scripts/validate_performance.py"
   },

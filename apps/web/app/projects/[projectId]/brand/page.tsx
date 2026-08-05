@@ -38,6 +38,9 @@ export default async function BrandPackPage({
         </Link>
         <nav aria-label="Project navigation">
           <Link href={`/projects/${data.project.id}`}>Project overview</Link>
+          <Link href={`/projects/${data.project.id}/charts`}>
+            Charts & design
+          </Link>
           <Link href="/workspace">My Co-Workspace</Link>
         </nav>
       </header>

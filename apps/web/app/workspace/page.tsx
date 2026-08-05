@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { BrandLogo, Button } from "@/components/ui/charto";
 import { signOutAction } from "@/features/auth/actions";
 import {
+  createDemoProjectAction,
   createFolderAction,
   createProjectAction,
 } from "@/features/workspace/actions";
@@ -23,6 +24,7 @@ interface WorkspacePageProps {
 }
 
 const notices: Record<string, string> = {
+  "demo-project-ready": "The client demo project is ready.",
   "folder-created": "Folder ready.",
   "project-archived": "Project moved to the archive.",
   "project-renamed": "Project name updated.",
@@ -30,6 +32,8 @@ const notices: Record<string, string> = {
 };
 
 const errors: Record<string, string> = {
+  "demo-project-failed":
+    "The demo project could not be prepared. Confirm that PostgreSQL and the data API are running, then try again.",
   "folder-failed": "That folder could not be created.",
   "invalid-folder": "Enter a folder name up to 80 characters.",
   "invalid-name": "Enter a project name up to 120 characters.",
@@ -87,6 +91,17 @@ export default async function WorkspacePage({
             Projects, folders, and recent work stay organized and ready for the
             next decision.
           </p>
+          <Link
+            className={styles.tourLink}
+            href={
+              overview.projects[0]
+                ? `/tour?project=${overview.projects[0].id}`
+                : "/tour"
+            }
+          >
+            <span aria-hidden="true">?</span>
+            Take the step-by-step product tour
+          </Link>
         </div>
         <div className={styles.workspaceMetric}>
           <strong>{overview.projects.length}</strong>
@@ -164,6 +179,50 @@ export default async function WorkspacePage({
         </aside>
 
         <div className={styles.workspaceContent}>
+          <section
+            aria-labelledby="demo-project-title"
+            className={styles.demoProject}
+          >
+            <div className={styles.demoCopy}>
+              <span className={styles.sectionKicker}>Client-ready example</span>
+              <h2 id="demo-project-title">Open a polished Charto showcase.</h2>
+              <p>
+                One click creates or repairs a numeric growth dataset, a premium
+                Brand Pack, eight saved charts, and a guided client story with
+                embedded data and direct exports.
+              </p>
+              <ul>
+                <li>24 presentation-ready regional records</li>
+                <li>Exact saved chart versions and responsive layouts</li>
+                <li>Safe to reopen — the installer does not duplicate it</li>
+              </ul>
+            </div>
+            <div className={styles.demoVisual} aria-hidden="true">
+              <span className={styles.demoRadar}>
+                <i />
+              </span>
+              <span className={styles.demoLine}>
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className={styles.demoBubbles}>
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+            <form action={createDemoProjectAction}>
+              <SubmitButton
+                className={styles.demoButton}
+                pendingLabel="Preparing the showcase…"
+              >
+                Create or repair client demo <span aria-hidden="true">→</span>
+              </SubmitButton>
+            </form>
+          </section>
+
           <section
             aria-labelledby="new-project-title"
             className={styles.newProject}

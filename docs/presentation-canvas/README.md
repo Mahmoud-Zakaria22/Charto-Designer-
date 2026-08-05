@@ -4,6 +4,11 @@ Phase 16 introduces a published template catalog and a versioned presentation
 document. A presentation always binds to one immutable template version and
 each chart element binds to one immutable chart version.
 
+For the current effort to turn this into a real, live, slot-constrained
+presentation builder — vision, differentiators, page-by-page plan, and V1
+build checklist — see
+[`VISION_AND_IMPLEMENTATION_PLAN.md`](./VISION_AND_IMPLEMENTATION_PLAN.md).
+
 ## Editor behavior
 
 - Catalog search and category filters operate only on published templates.
